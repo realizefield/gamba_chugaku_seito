@@ -299,7 +299,7 @@ function pBag(id,o){const kuji=!!o.kuji;const nm=o.names||(kuji?['当たり','�
   steps.push(`余事象「2つとも${lab(X)}」の確率：${d1}×${d2}＝${F(s.num,s.den)}${redTxt(s.num,s.den)}`);
   const rr=R(s.num,s.den);steps.push(`求める確率＝1−${F(rr[0],rr[1])}＝${F(val[0],val[1])}`)}
  else{h2=`${d1}×${d2}（かけ算）`;h3=`分子どうし ${s.a1}×${s.a2}＝${s.num}、分母どうし ${n1}×${nn}＝${s.den}。${F(s.num,s.den)}を約分してみましょう。`;
-  steps.push(`1回目（または1つ目）に${lab(e[0])}：${d1}`);steps.push(`2回目（または2つ目）に${lab(e[1])}：${d2}`);steps.push(`かけ算：${d1}×${d2}＝${F(s.num,s.den)}${redTxt(s.num,s.den)}`)}
+  steps.push(`${sim?'1つ目':'1回目'}に${lab(e[0])}：${d1}`);steps.push(`${sim?'2つ目':'2回目'}に${lab(e[1])}：${d2}`);steps.push(`かけ算：${d1}×${d2}＝${F(s.num,s.den)}${redTxt(s.num,s.den)}`)}
  const alt=bagVal({...o,mode:o.mode==='back'?'noback':'back'}).val;
  return{id,src:o.src,q,fig:o.nofig?null:{t:'bag',items:bagItems(o.r,o.w,nm,kuji).map((it,i)=>({...it,label:nm[i]})),kind:kuji?'stick':'ball',cnt},v:val,wrong:wrongs(val,[alt,R(s.a1,s.n1),R(s.num,s.n1*s.n1),R(1,val[1])]),hints:[h1,h2,h3],sol:steps}}
 /* --- 場合を書き出して数える --- */
@@ -449,6 +449,26 @@ mk('u11','⑪','応用問題にチャレンジ！',G5,
   enumP('u11i',{src:'＜定期テスト＞',q:'10円、50円、100円の3枚の硬貨を同時に投げるとき、<b>表が出た硬貨の金額の合計が100円以下</b>になる確率は？',all:(()=>coinsAll(3).map(o=>({...o,sum:[10,50,100].reduce((a,v,i)=>a+(o.h[i]?v:0),0)})))(),pred:o=>o.sum<=100,exp:R(5,8),allTxt:'左から10円・50円・100円。表を○、裏を×',h1:'8通りを樹形図で書き出し、表が出た硬貨の合計を1つずつ求めます。',h2:'合計が100円より大きくなるのは？（10＋100、50＋100、10＋50＋100）'}),
   enumP('u11j',{src:'＜定期テスト＞',q:'正方形ABCDの頂点Aに石を置き、サイコロを2回投げます。出た目の<b>和だけ</b>、A→B→C→D→A…の向きに石を進めます。石が<b>頂点Bに止まる</b>確率は？',fig:{t:'sq'},all:D2,pred:o=>(o.a+o.b)%4===1,exp:R(2,9),allTxt:'6×6',solFig:AP((a,b)=>(a+b)%4===1,sumTxt),h1:'Aから進むと、1,5,9個進んだときにBに止まります（4で割って1あまる）。',h2:'和が5になる場合と、和が9になる場合を表で数えましょう。'})]);
 /* sol 内の src 表示用 */
+/* ===== 確認問題（各単元2題） ===== */
+const CK=(id,arr)=>{U.find(u=>u.id===id).checks=arr};
+CK('u1',[pOne('c1a',{r:5,w:3,target:0,exp:R(5,8)}),pCompare('c1b',{bags:[{r:1,w:4},{r:2,w:5},{r:3,w:8}]})]);
+CK('u2',[enumP('c2a',{q:'サイコロを1回ころがすとき、<b>4以下</b>の目が出る確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>o.v<=4,exp:R(2,3)}),
+ enumP('c2b',{q:'サイコロを1回ころがすとき、<b>2の倍数でも3の倍数でもない</b>目が出る確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>o.v%2!==0&&o.v%3!==0,exp:R(1,3),h1:'1〜6の目を1つずつ「2の倍数？ 3の倍数？」と調べて、どちらでもない目を探します。'})]);
+CK('u3',[enumP('c3a',{q:'1〜9の数字を書いたカードから1枚ひくとき、<b>素数</b>をひく確率は？',fig:{t:'row',arr:[1,2,3,4,5,6,7,8,9]},all:cards(9),pred:o=>isP(o.v),exp:R(4,9),h1:'素数＝1とその数でしか割り切れない数。1は素数ではありません。'}),
+ enumP('c3b',{q:'1〜8の数字を書いたカードから1枚ひくとき、<b>4の倍数</b>をひく確率は？',fig:{t:'row',arr:[1,2,3,4,5,6,7,8]},all:cards(8),pred:o=>o.v%4===0,exp:R(1,4)})]);
+CK('u4',[enumP('c4a',{q:'3枚のコインを同時に投げるとき、<b>3枚とも裏</b>が出る確率は？',all:coinsAll(3),pred:o=>o.heads===0,exp:R(1,8),allTxt:'表を○、裏を×',solFig:treeFig(3,s=>s==='×××')}),
+ enumP('c4b',{q:'4枚のコインを同時に投げるとき、<b>4枚とも表</b>が出る確率は？',all:coinsAll(4),pred:o=>o.heads===4,exp:R(1,16),allTxt:'2×2×2×2',h1:'コインが1枚ふえるごとに、場合の数は2倍になります。2×2×2×2＝16通り。'})]);
+CK('u5',[enumP('c5a',{q:'2つのサイコロA,Bを同時に投げるとき、出た目の<b>和が8</b>になる確率は？',all:D2,pred:o=>o.a+o.b===8,exp:R(5,36),allTxt:'6×6',solFig:g36((a,b)=>a+b===8,sumTxt),h1:'表をかいて、全部の場合の数を数えます。6×6＝36通り。'}),
+ enumP('c5b',{q:'2つのサイコロA,Bを同時に投げるとき、出た目の<b>差が1</b>になる確率は？',all:D2,pred:o=>Math.abs(o.a-o.b)===1,exp:R(5,18),allTxt:'6×6',solFig:g36((a,b)=>Math.abs(a-b)===1,difTxt),listMax:0,h1:'差が1 ＝ となり合う数。(1,2)も(2,1)も数えます。'})]);
+CK('u6',[pBag('c6a',{r:4,w:1,mode:'back',ev:'RR',exp:R(16,25)}),pBag('c6b',{r:3,w:3,mode:'back',ev:'RW',exp:R(1,4)})]);
+CK('u7',[pBag('c7a',{r:3,w:3,mode:'noback',ev:'RR',exp:R(1,5)}),pBag('c7b',{r:5,w:2,mode:'noback',ev:'RW',exp:R(5,21)})]);
+CK('u8',[pBag('c8a',{r:4,w:2,mode:'simul',ev:'RR',exp:R(2,5)}),pBag('c8b',{r:3,w:3,mode:'simul',ev:'mix',exp:R(3,5)})]);
+CK('u9',[enumP('c9a',{q:'2つのサイコロA,Bを同時に投げるとき、目の和が<b>4にならない</b>確率は？',all:D2,pred:o=>o.a+o.b!==4,comp:{txt:'和が4になる',k:3},exp:R(11,12),allTxt:'6×6',solFig:g36((a,b)=>a+b===4,sumTxt)}),
+ enumP('c9b',{q:'サイコロを1回ころがすとき、<b>5の倍数でない</b>目が出る確率は？',all:DI,pred:o=>o.v%5!==0,comp:{txt:'5の倍数が出る',k:1},exp:R(5,6),allTxt:'目は1〜6'})]);
+CK('u10',[pBag('c10a',{r:2,w:4,mode:'simul',ev:'atleastR',exp:R(3,5)}),
+ enumP('c10b',{q:'2枚のコインを同時に投げるとき、<b>少なくとも1枚は裏</b>が出る確率は？',all:coinsAll(2),pred:o=>o.heads<=1,comp:{txt:'2枚とも表',k:1},exp:R(3,4),allTxt:'表を○、裏を×',h1:'「少なくとも1枚は裏」の反対は「2枚とも表」です。'})]);
+CK('u11',[enumP('c11a',{src:'＜確認＞',q:'2つのサイコロを同時に投げるとき、出た目の<b>積が6</b>になる確率は？',all:D2,pred:o=>o.a*o.b===6,exp:R(1,9),allTxt:'6×6',solFig:g36((a,b)=>a*b===6,(a,b)=>a*b),h1:'積が6になる組は、(1,6)(2,3)…と、大小を入れかえたものも数えます。'}),
+ enumP('c11b',{src:'＜確認＞',q:'A,B2つのサイコロを同時に投げるとき、<b>A,Bとも奇数</b>の目が出る確率は？',all:D2,pred:o=>o.a%2===1&&o.b%2===1,exp:R(1,4),allTxt:'6×6',solFig:g36((a,b)=>a%2===1&&b%2===1),h1:'奇数は1,3,5の3通り。A,Bそれぞれ3通りです。'})]);
 /* ===== 画面組み立て ===== */
 const idx=document.getElementById('index'),us=document.getElementById('units');let lastGrp='';
 U.forEach((u,i)=>{
@@ -463,6 +483,7 @@ function build(u){const d=document.getElementById('unit_'+u.id);if(d._built)retu
  const exs=Array.isArray(u.ex)?u.ex:(u.ex?[u.ex]:[]);if(exs.length){const h=document.createElement('h3');h.textContent='【例題】ステップで見よう';d.appendChild(h);exs.forEach(e=>stepBox(d,e.title,e.steps,e.fig))}
  const h2=document.createElement('h3');h2.textContent='練習問題　（ヒント1・2・3、解き方がついています）';d.appendChild(h2);
  const box=document.createElement('div');d.appendChild(box);renderProblems(box,u.id,u.problems,u.lab||'練習');
+ if(u.checks){const hc=document.createElement('h3');hc.textContent='確認問題　（理解できたか、2題でチェック！）';d.appendChild(hc);const bx=document.createElement('div');d.appendChild(bx);renderProblems(bx,u.id+'c',u.checks,'確認問題')}
  d.querySelector('.back').onclick=()=>showIndex();
  const obs=new MutationObserver(()=>refreshCard(u.id));obs.observe(box,{subtree:true,childList:true,characterData:true,attributes:true});}
 function refreshCard(id){const st=prog[id];if(!st)return;const u=U.find(x=>x.id===id);const n=Object.keys(st.done).length;const c=document.getElementById('card_'+id);const s=c.querySelector('.st');

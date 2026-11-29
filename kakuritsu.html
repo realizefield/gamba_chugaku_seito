@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中学数学 確率｜江原予備校 GAMBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--main:#1f6f8b;--main2:#e8f4f8;--acc:#e07a1f;--ok:#2e9e5b;--ng:#d64545;--ink:#222;--line:#cfd8dc;--hint:#fff6df;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"BIZ UDPGothic","BIZ UDGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);background:#f6f9fb;line-height:1.75;font-size:17px}
+header{background:var(--main);color:#fff;padding:16px 20px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;font-size:14px;opacity:.9}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+#index{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0}
+.card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s}
+.card:hover{border-color:var(--main);transform:translateY(-2px)}
+.card .no{font-size:13px;color:var(--main);font-weight:700}
+.card .tt{font-weight:700}
+.card .st{font-size:13px;color:#667}
+.card.done{border-color:var(--ok);background:#f0fbf4}
+.card.done .st{color:var(--ok);font-weight:700}
+.grp{font-weight:700;color:var(--main);margin:18px 0 -4px;border-left:6px solid var(--main);padding-left:8px}
+.unit{display:none}
+.unit.on{display:block}
+.back{display:inline-block;margin:8px 0;padding:6px 14px;background:#fff;border:2px solid var(--main);color:var(--main);border-radius:20px;cursor:pointer;font-weight:700;font-family:inherit;font-size:15px}
+h2{background:var(--main);color:#fff;padding:8px 14px;border-radius:8px;font-size:21px;margin:10px 0}
+h3{border-bottom:3px solid var(--main);padding-bottom:2px;margin:26px 0 8px;color:var(--main);font-size:19px}
+.point{background:#fffbe6;border:2px solid #f0c040;border-radius:10px;padding:10px 16px;margin:10px 0}
+.point b.t{background:#f0c040;padding:1px 10px;border-radius:12px;font-size:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.demo{background:var(--main2);border:2px dashed var(--main);border-radius:12px;padding:12px;margin:12px 0}
+.demo .ttl{font-weight:700;color:var(--main)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sl{display:flex;align-items:center;gap:8px;margin:4px 0;flex-wrap:wrap}
+.sl input[type=range]{width:200px}
+.sl .val{min-width:62px;font-weight:700;color:var(--acc)}
+svg{max-width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
+button.b{font-family:inherit;font-size:15px;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:700;background:var(--main);color:#fff;margin:3px 2px}
+button.b.sub{background:#fff;color:var(--main);border:2px solid var(--main)}
+button.b.h{background:var(--acc)}
+button.b.sol{background:#6a4fb3}
+button.b:disabled{opacity:.4;cursor:default}
+.step{display:none;background:#fff;border-left:6px solid var(--acc);padding:6px 12px;margin:6px 0;border-radius:6px;animation:fi .4s}
+.step.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.q{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0}
+.q.ok{border-color:var(--ok);background:#f4fcf7}
+.q .qh{font-weight:700;color:var(--main)}
+.q .qt{margin:4px 0}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ch button{font-family:inherit;font-size:18px;padding:8px 18px;border:2px solid var(--main);background:#fff;border-radius:10px;cursor:pointer;min-width:90px}
+.ch button:hover{background:var(--main2)}
+.ch button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ch button.wrong{background:#fde8e8;border-color:var(--ng);color:var(--ng);text-decoration:line-through}
+.msg{font-weight:700;min-height:1.4em}
+.msg.ok{color:var(--ok)} .msg.ng{color:var(--ng)}
+.katex{font-size:1.08em}
+.eqn .katex,.point .katex{font-size:1.15em}
+button .katex{font-size:1em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px;font-size:.85em}
+.fr i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr b{font-weight:400;padding:0 3px}
+.prog{font-weight:700;margin:6px 0;color:var(--main)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.on{display:flex}
+#modal .in{background:var(--hint);border:3px solid var(--acc);border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:16px 20px}
+#modal .in.sv{background:#f5f1ff;border-color:#6a4fb3}
+#modal h4{margin:0 0 6px;color:var(--acc);font-size:19px}
+#modal .in.sv h4{color:#6a4fb3}
+#modal .cl{float:right}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:99}
+.legend span{display:inline-block;padding:0 8px;border-radius:6px;color:#fff;font-size:14px;margin-right:6px}
+.eqn{font-size:19px;margin:6px 0;line-height:2.3}
+.point div,.step,.demo .out div,.q .qt,#modal .in div{line-height:2.1}
+.red{color:#d64545;font-weight:700}.blue{color:#1f6fcf;font-weight:700}.grn{color:#2e9e5b;font-weight:700}
+.note{font-size:14px;color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>中学数学　確率</h1>
+<p>江原予備校 GAMBA｜確率の基本から、取り出す問題・余事象、入試問題まで</p>
+</header>
+<div class="wrap">
+<div id="index"></div>
+<div id="units"></div>
+</div>
+<div id="modal"><div class="in" id="mi"></div></div>
+<canvas id="cv"></canvas>
+
+<script>
+/* ===== 分数ユーティリティ ===== */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function R(n,d){d=d||1;if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}
+function same(a,b){if(typeof a==='string'||typeof b==='string')return a===b;return a[0]===b[0]&&a[1]===b[1]}
+function tex(s){s=String(s).replace(/＝/g,'=').replace(/²/g,'^{2}').replace(/³/g,'^{3}');
+ s=s.replace(/[぀-ヿ一-鿿]+/g,m=>'\\text{'+m+'}');
+ return s.replace(/×/g,'\\times ').replace(/÷/g,'\\div ').replace(/π/g,'\\pi ').replace(/ℓ/g,'\\ell ').replace(/θ/g,'\\theta ')}
+function kx1(t){try{return window.katex?katex.renderToString(t,{throwOnError:true,strict:false}):null}catch(e){return null}}
+function frac(n,d){const h=kx1('\\dfrac{'+tex(n)+'}{'+tex(d)+'}');return h||`<span class="fr"><i>${n}</i><b>${d}</b></span>`}
+function fmt(v,pi){if(typeof v==='string')return v;const[n,d]=v;if(d===1)return n+(pi?'π':'');return frac(n,d)+(pi?'π':'')}
+function unitStr(u){return u==='cm2'?'cm²':u==='cm3'?'cm³':u}
+
+const C={ink:'#222',a:'#e07a1f',b:'#1f6fcf',g:'#2e9e5b',r:'#d64545',fill:'#cfe8f3'};
+function svg(w,h,body){return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" font-family="BIZ UDPGothic,sans-serif" font-size="14">${body}</svg>`}
+function tx(x,y,t,col,anchor,sz){return `<text x="${x}" y="${y}" fill="${col||C.ink}" text-anchor="${anchor||'middle'}" ${sz?`font-size="${sz}"`:''}>${t}</text>`}
+function ln(x1,y1,x2,y2,col,w,dash){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col||C.ink}" stroke-width="${w||2}" ${dash?'stroke-dasharray="5 4"':''}/>`}
+
+/* ===== 図 ===== */
+const COL={R:'#d64545',W:'#ffffff',K:'#333',B:'#4a7fd6'};
+const F=(a,b)=>frac(a,b);
+function ballsFlat(items){const a=[];items.forEach(it=>{for(let i=0;i<it.n;i++)a.push(it)});return a}
+function bagBody(o){
+ let b=`<path d="M48,20 C42,40 24,52 24,86 C24,118 52,130 100,130 C148,130 176,118 176,86 C176,52 158,40 152,20" fill="#fbf7ee" stroke="${C.ink}" stroke-width="3"/>`;
+ if(o.kind==='stick'){const n=o.items[0].n+o.items[1].n;const st=Math.min(24,120/Math.max(1,n-1));const x0=100-(n-1)*st/2;let k=0;
+  o.items.forEach(it=>{for(let i=0;i<it.n;i++){const x=x0+k*st;b+=ln(x,30,x,100,C.ink,2)+`<circle cx="${x}" cy="108" r="7" fill="${it.fill}" stroke="${C.ink}" stroke-width="2"/>`;k++}})}
+ else{const fl=ballsFlat(o.items),n=fl.length;const cols=n<=3?n:n<=6?3:n<=10?5:6;const rows=Math.ceil(n/cols);const rr=n>10?9:11;
+  fl.forEach((it,i)=>{const rw=Math.floor(i/cols),cl=i%cols;const inRow=rw===rows-1?n-rw*cols:cols;const x=100+(cl-(inRow-1)/2)*(rr*2+6);const y=72+rw*(rr*2+6)-(rows-1)*(rr+3);
+   b+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${it.fill}" stroke="${C.ink}" stroke-width="2"/>`;if(it.text!=null)b+=tx(x,y+5,it.text,C.ink,'middle',13)})}
+ return b}
+function bagLabels(o){const cnt=o.cnt||'個';let b='';if(o.items.length===2&&o.items[0].label){b+=tx(4,14,o.items[0].label+o.items[0].n+cnt,C.r,'start')+tx(196,14,o.items[1].label+o.items[1].n+cnt,C.b,'end')}return b}
+function bagFig(o){return svg(200,135,bagBody(o)+bagLabels(o))}
+function bags3(o){let b='';o.bags.forEach((g,k)=>{const it=bagItems(g.r,g.w,o.names,o.kuji);b+=`<g transform="translate(${k*212+4},26) scale(1)">${bagBody({items:it,kind:o.kuji?'stick':'ball'})}</g>`+tx(k*212+104,20,'ABC'[k],C.a,'middle',18)});return svg(640,170,b)}
+function bagItems(r,w,names,kuji){names=names||(kuji?['当たり','はずれ']:['赤','白']);return[{n:r,fill:COL.R,label:names[0]},{n:w,fill:COL.W,label:names[1]}]}
+function gridFig(o){const cs=30,x0=44,y0=44;let b=tx(x0+3*cs,16,'A（大）',C.b)+tx(20,y0-10,'B（小）',C.a,'middle',12);
+ for(let i=1;i<=6;i++){b+=tx(x0+(i-.5)*cs,y0-8,i,C.b)+tx(x0-12,y0+(i-.5)*cs+5,i,C.a)}
+ for(let a=1;a<=6;a++)for(let c=1;c<=6;c++){const on=o.f?o.f(a,c):false;b+=`<rect x="${x0+(a-1)*cs}" y="${y0+(c-1)*cs}" width="${cs}" height="${cs}" fill="${on?'#ffd9a8':'#fff'}" stroke="#889"/>`;if(o.txt)b+=tx(x0+(a-.5)*cs,y0+(c-.5)*cs+5,o.txt(a,c),on?C.r:'#aaa','middle',13)}
+ return svg(x0+6*cs+10,y0+6*cs+10,b)}
+function treeFig(n,f){const L=1<<n,dy=26,top=28,X=j=>26+j*66,lx=X(n)+12;let b='';
+ for(let j=0;j<n;j++)b+=tx(X(j+1),14,'ABC'[j],C.b);
+ const yOf=(j,i)=>{const sp=L>>j;return top+(i*sp+(sp-1)/2)*dy};
+ b+=`<circle cx="${X(0)}" cy="${yOf(0,0)}" r="3" fill="${C.ink}"/>`;
+ for(let j=0;j<n;j++)for(let i=0;i<(1<<j);i++)for(let c=0;c<2;c++){const ci=i*2+c;b+=ln(X(j),yOf(j,i),X(j+1),yOf(j+1,ci),C.ink,1.5)+tx((X(j)+X(j+1))/2,(yOf(j,i)+yOf(j+1,ci))/2-3,c?'×':'○',c?C.b:C.r,'middle',12)}
+ for(let i=0;i<L;i++){let s='';for(let j=0;j<n;j++)s+=((i>>(n-1-j))&1)?'×':'○';const on=f?f(s):false;b+=`<rect x="${lx-2}" y="${top+i*dy-12}" width="${n*17+40}" height="23" rx="4" fill="${on?'#ffd9a8':'none'}"/>`+tx(lx,top+i*dy+5,s+' …'+'①②③④⑤⑥⑦⑧'[i],on?C.r:C.ink,'start',14)}
+ return svg(lx+n*17+48,top+L*dy,b)}
+function rowFig(arr,hl){const w=38;let b='';arr.forEach((v,i)=>{const on=hl&&hl(v);b+=`<rect x="${4+i*(w+4)}" y="4" width="${w}" height="${w}" rx="6" fill="${on?'#ffd9a8':'#fff'}" stroke="${C.ink}" stroke-width="2"/>`+tx(4+i*(w+4)+w/2,4+w/2+6,v,on?C.r:C.ink,'middle',18)});return svg(arr.length*(w+4)+6,w+8,b)}
+function sqFig(){return svg(200,150,`<rect x="50" y="20" width="100" height="100" fill="#fff" stroke="${C.ink}" stroke-width="2.5"/>`+tx(42,18,'A',C.a)+tx(158,18,'B',C.a)+tx(158,138,'C',C.a)+tx(42,138,'D',C.a)+tx(100,76,'A→B→C→D→A…',C.b,'middle',12)+tx(100,148,'（矢印の向きに進む）',C.ink,'middle',11))}
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d}
+function mkSlider(box,label,min,max,step,val,unit,cb){const d=document.createElement('div');d.className='sl';d.innerHTML=`<span>${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}"><span class="val"></span>`;
+ const inp=d.querySelector('input'),vv=d.querySelector('.val');const upd=()=>{vv.textContent=inp.value+(unit||'');cb(+inp.value)};inp.addEventListener('input',upd);box.appendChild(d);upd();return inp}
+function demoShell(parent,title){const d=document.createElement('div');d.className='demo';d.innerHTML=`<div class="ttl">🖱 動かして確かめよう：${title}</div><div class="ctl"></div><div class="out" style="margin-top:6px"></div>`;parent.appendChild(d);return{ctl:d.querySelector('.ctl'),out:d.querySelector('.out')}}
+function stepBox(parent,title,steps,fig){const d=document.createElement('div');d.className='box';let h=`<b>${title}</b>`;if(fig)h+=`<div style="margin:6px 0">${fig}</div>`;
+ h+=steps.map((s,i)=>`<div class="step ${i===0?'on':''}">${s}</div>`).join('');h+=`<button class="b">次のstepへ ▶</button> <button class="b sub">もう一度</button>`;d.innerHTML=h;
+ const st=d.querySelectorAll('.step');let n=1;const nx=d.querySelectorAll('button')[0],rs=d.querySelectorAll('button')[1];
+ nx.onclick=()=>{if(n<st.length){st[n].classList.add('on');n++}if(n>=st.length)nx.disabled=true};
+ rs.onclick=()=>{st.forEach((s,i)=>s.classList.toggle('on',i===0));n=1;nx.disabled=false};
+ if(st.length<=1)nx.disabled=true;parent.appendChild(d)}
+/* ===== デモ ===== */
+function sim(parent,title){const s=demoShell(parent,title);return s}
+function demoRatio(p){const s=demoShell(p,'赤と白の数を変えて、赤が出る確率を見よう');let r=2,w=3,t=0,h=0;
+ const fig=document.createElement('div'),info=document.createElement('div');s.out.appendChild(fig);s.out.appendChild(info);
+ const bt=document.createElement('div');bt.innerHTML='<button class="b">1個ひく</button><button class="b sub">100回ひく</button><button class="b sub">やりなおし</button>';s.ctl.appendChild(bt);
+ const draw=()=>{const n=r+w,rd=R(r,n);fig.innerHTML=bagFig({items:bagItems(r,w),cnt:'個'});
+  info.innerHTML=`<div class="eqn">確率 ＝ <span class="red">赤の数</span> ÷ 全部の数 ＝ ${F(r,n)}${rd[1]!==n?'＝'+F(rd[0],rd[1]):''}　（約${(r/n*100).toFixed(1)}％）</div>`+
+  (t?`<div class="eqn">ひいた回数 ${t}回、赤は ${h}回 → <span class="blue">${(h/t).toFixed(3)}</span>　（確率 ${(r/n).toFixed(3)}）</div><div class="note">回数を増やすほど、実際の割合が確率に近づいていきます。</div>`:'<div class="note">ボタンで実際にひいてみましょう。</div>')};
+ const one=k=>{for(let i=0;i<k;i++){t++;if(Math.random()<r/(r+w))h++}draw()};
+ const bs=bt.querySelectorAll('button');bs[0].onclick=()=>one(1);bs[1].onclick=()=>one(100);bs[2].onclick=()=>{t=0;h=0;draw()};
+ mkSlider(s.ctl,'赤球',0,8,1,2,'個',v=>{r=v;t=0;h=0;draw()});mkSlider(s.ctl,'白球',1,8,1,3,'個',v=>{w=v;t=0;h=0;draw()})}
+function demoDie(p){const s=demoShell(p,'さいころの目：条件に合う目をえらぼう');const E=[['偶数',x=>x%2===0],['奇数',x=>x%2===1],['3の倍数',x=>x%3===0],['素数',x=>[2,3,5].includes(x)],['1か2',x=>x<=2],['5以上',x=>x>=5]];let cur=0,t=0,h=0;
+ const bt=document.createElement('div');E.forEach((e,i)=>{const b=document.createElement('button');b.className='b sub';b.textContent=e[0];b.onclick=()=>{cur=i;t=0;h=0;draw()};bt.appendChild(b)});
+ const rb=document.createElement('button');rb.className='b';rb.textContent='100回ふる';rb.onclick=()=>{for(let i=0;i<100;i++){t++;if(E[cur][1](1+Math.floor(Math.random()*6)))h++}draw()};bt.appendChild(rb);s.ctl.appendChild(bt);
+ const draw=()=>{const f=E[cur][1];const k=[1,2,3,4,5,6].filter(f).length;const rd=R(k,6);
+  s.out.innerHTML=`<div>${rowFig([1,2,3,4,5,6],f)}</div><div class="eqn">${E[cur][0]}の目は ${[1,2,3,4,5,6].filter(f).join('、')} の<span class="red">${k}通り</span> → 確率 ${F(k,6)}${rd[1]!==6?'＝'+F(rd[0],rd[1]):''}</div>`+(t?`<div class="eqn">${t}回中 ${h}回 → <span class="blue">${(h/t).toFixed(3)}</span>（確率 ${(k/6).toFixed(3)}）</div>`:'')};draw()}
+function demoJanken(p){const s=demoShell(p,'じゃんけん：9通りの組み合わせ');const H=['✊グー','✌チョキ','✋パー'];let mode=0;
+ const bt=document.createElement('div');['Aさんが勝つ','Bくんが勝つ','あいこ'].forEach((t,i)=>{const b=document.createElement('button');b.className='b sub';b.textContent=t;b.onclick=()=>{mode=i;draw()};bt.appendChild(b)});s.ctl.appendChild(bt);
+ const res=(a,b)=>a===b?2:((a-b+3)%3===2?0:1); // 0:A勝 1:B勝 2:あいこ  グー0 チョキ1 パー2: Aグー(0) vs Bチョキ(1): (0-1+3)%3=2→A勝
+ const draw=()=>{let c=0,h='<table style="border-collapse:collapse;text-align:center"><tr><td></td>'+H.map(x=>`<td style="padding:4px 10px;font-weight:700;color:#1f6fcf">B：${x}</td>`).join('')+'</tr>';
+  for(let a=0;a<3;a++){h+=`<tr><td style="padding:4px 10px;font-weight:700;color:#e07a1f">A：${H[a]}</td>`;for(let b=0;b<3;b++){const rr=res(a,b),on=rr===mode;if(on)c++;h+=`<td style="border:1px solid #889;padding:6px 10px;background:${on?'#ffd9a8':'#fff'}">${['Aの勝ち','Bの勝ち','あいこ'][rr]}</td>`}h+='</tr>'}
+  h+='</table>';const rd=R(c,9);s.out.innerHTML=h+`<div class="eqn">全部で 3×3＝9通り。${['Aさんが勝つ','Bくんが勝つ','あいこ'][mode]}のは <span class="red">${c}通り</span> → ${F(c,9)}${rd[1]!==9?'＝'+F(rd[0],rd[1]):''}</div>`};draw()}
+function demoCoinTree(p){const s=demoShell(p,'コインを投げる：樹形図で数えよう');let n=2,k=1;
+ const draw=()=>{if(k>n)k=n;const f=st=>st.split('').filter(c=>c==='○').length===k;const cnt=coinsAll(n).filter(x=>x.heads===k).length,N=1<<n,rd=R(cnt,N);
+  s.out.innerHTML=`<div class="row">${treeFig(n,f)}<div><div class="eqn">全部で 2<sup>${n}</sup>＝<span class="blue">${N}通り</span></div><div class="eqn">表が${k}枚（○が${k}個）は <span class="red">${cnt}通り</span></div><div class="eqn">確率 ＝ ${F(cnt,N)}${rd[1]!==N?'＝'+F(rd[0],rd[1]):''}</div><div class="note">○＝表、×＝裏</div></div></div>`};
+ mkSlider(s.ctl,'コインの枚数',1,3,1,2,'枚',v=>{n=v;draw()});mkSlider(s.ctl,'表の枚数',0,3,1,1,'枚',v=>{k=v;draw()})}
+function demoDice36(p){const s=demoShell(p,'2つのさいころ：36マスで数えよう');let mode='sum',k=6;
+ const M={sum:['出た目の和',(a,b)=>a+b,2,12],diff:['出た目の差',(a,b)=>Math.abs(a-b),0,5],prod:['出た目の積',(a,b)=>a*b,1,36]};
+ const bt=document.createElement('div');Object.keys(M).forEach(m=>{const b=document.createElement('button');b.className='b sub';b.textContent=M[m][0];b.onclick=()=>{mode=m;sl.min=M[m][2];sl.max=M[m][3];sl.value=Math.min(Math.max(k,M[m][2]),M[m][3]);k=+sl.value;sl.dispatchEvent(new Event('input'))};bt.appendChild(b)});s.ctl.appendChild(bt);
+ let sl;
+ const draw=()=>{const f=M[mode][1];let c=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(f(a,b)===k)c++;const rd=R(c,36);
+  s.out.innerHTML=`<div class="row">${gridFig({f:(a,b)=>f(a,b)===k,txt:f})}<div><div class="eqn">${M[mode][0]}が ${k} になるのは <span class="red">${c}通り</span></div><div class="eqn">確率 ＝ ${F(c,36)}${rd[1]!==36?'＝'+F(rd[0],rd[1]):''}</div><div class="note">表の数字は${M[mode][0]}です。</div></div></div>`};
+ sl=mkSlider(s.ctl,'いくつになる？',2,12,1,6,'',v=>{k=v;draw()})}
+function demoDraw(mode){return function(p){const ttl=mode==='back'?'もどして2回ひく：確率の木':mode==='noback'?'もどさずに2回ひく：確率の木':'同時に2個＝1個ずつ続けてひく：確率の木';const s=demoShell(p,ttl);let r=2,w=3,sel=-1;
+ const draw=()=>{const n=r+w,rem=mode!=='back';const rows=[['R','R'],['R','W'],['W','R'],['W','W']].map(([a,b])=>{const a1=a==='R'?r:w;const r2=r-(rem&&a==='R'?1:0),w2=w-(rem&&a==='W'?1:0);const n2=rem?n-1:n;const a2=b==='R'?r2:w2;return{a,b,a1,n1:n,a2,n2,num:a1*a2,den:n*n2}});
+  const nmm=x=>x==='R'?'赤':'白';
+  let h=`<div class="row">${bagFig({items:bagItems(r,w),cnt:'個'})}<div class="note">${mode==='back'?'1回目のあと、袋にもどす → 2回目も全部で'+n+'個':'1回目のあと、もどさない → 2回目は全部で'+(n-1)+'個（取り出した色は1個減る）'}</div></div>`;
+  rows.forEach((x,i)=>{const rd=R(x.num,x.den);h+=`<div class="eqn" data-i="${i}" style="cursor:pointer;border-radius:8px;padding:0 8px;background:${sel===i?'#ffd9a8':'transparent'}">${mode==='simul'?(x.a===x.b?nmm(x.a)+'・'+nmm(x.b):nmm(x.a)+'→'+nmm(x.b)):nmm(x.a)+'→'+nmm(x.b)}：${F(x.a1,x.n1)}×${F(x.a2,x.n2)}＝${F(x.num,x.den)}${rd[1]!==x.den?'＝'+F(rd[0],rd[1]):''}</div>`});
+  const tot=rows.reduce((a,x)=>a+x.num/x.den,0);h+=`<div class="note">4つ合わせると ${Math.abs(tot-1)<1e-9?'ちょうど 1 ✓':tot.toFixed(3)}。${mode==='simul'?'「赤1個・白1個」は赤→白 ＋ 白→赤 のたし算です。':'行をタップすると色がつきます。'}</div>`;
+  s.out.innerHTML=h;s.out.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{sel=sel===+e.dataset.i?-1:+e.dataset.i;draw()})};
+ mkSlider(s.ctl,'赤球',1,6,1,2,'個',v=>{r=v;draw()});mkSlider(s.ctl,'白球',1,6,1,3,'個',v=>{w=v;draw()})}}
+function bar(a,la,lb){const pa=Math.round(a*100);return `<div style="display:flex;height:34px;border-radius:8px;overflow:hidden;border:2px solid #889;margin:6px 0;max-width:520px"><div style="width:${pa}%;background:#ffb27a;display:flex;align-items:center;justify-content:center;font-size:13px;min-width:0;overflow:hidden">${la}</div><div style="flex:1;background:#bfe0f0;display:flex;align-items:center;justify-content:center;font-size:13px;min-width:0;overflow:hidden">${lb}</div></div>`}
+function demoCompDice(p){const s=demoShell(p,'余事象：「〜になる」と「〜にならない」を合わせると全体の1');let k=9;
+ const draw=()=>{let c=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(a+b===k)c++;const rd=R(c,36),ro=R(36-c,36);
+  s.out.innerHTML=`<div class="row">${gridFig({f:(a,b)=>a+b===k,txt:(a,b)=>a+b})}<div><div class="eqn">和が${k}になる確率 ＝ ${F(c,36)}${rd[1]!==36?'＝'+F(rd[0],rd[1]):''}</div>${bar(c/36,'和が'+k,'和が'+k+'でない')}<div class="eqn">和が${k}<b>でない</b>確率 ＝ 1−${F(rd[0],rd[1])} ＝ <span class="red">${F(ro[0],ro[1])}</span></div></div></div>`};
+ mkSlider(s.ctl,'和',2,12,1,9,'',v=>{k=v;draw()})}
+function demoCompBag(p){const s=demoShell(p,'「少なくとも1個は赤」＝ 1−「2個とも白」');let r=2,w=3;
+ const draw=()=>{const n=r+w;const pn=R(w*(w-1),n*(n-1));const pa=R(n*(n-1)-w*(w-1),n*(n-1));
+  s.out.innerHTML=`<div class="row">${bagFig({items:bagItems(r,w),cnt:'個'})}<div><div class="eqn">2個とも白：${F(w,n)}×${F(w-1,n-1)}＝${F(w*(w-1),n*(n-1))}${pn[1]!==n*(n-1)?'＝'+F(pn[0],pn[1]):''}</div>${bar(pa[0]/pa[1],'少なくとも1個は赤','2個とも白')}<div class="eqn">少なくとも1個は赤 ＝ 1−${F(pn[0],pn[1])} ＝ <span class="red">${F(pa[0],pa[1])}</span></div></div></div>`};
+ mkSlider(s.ctl,'赤球',1,6,1,2,'個',v=>{r=v;draw()});mkSlider(s.ctl,'白球',2,6,1,3,'個',v=>{w=v;draw()})}
+/* ===== 問題エンジン ===== */
+const prog={};
+function P(o){return o}
+function mkChoices(p){const opts=[p.v].concat(p.wrong.map(w=>typeof w==='string'?w:Array.isArray(w)?w:R(w)));const seen=[];const out=[];opts.forEach((v,i)=>{if(!seen.some(s=>same(s,v))){seen.push(v);out.push({v,right:i===0})}});
+ let a=1103515245,c=12345,seed=p.id.split('').reduce((x,ch)=>x+ch.charCodeAt(0),7);const rnd=()=>{seed=(seed*a+c)&0x7fffffff;return seed/0x7fffffff};
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+function dispAns(p,v){return fmt(v,p.pi)+(p.unit?(p.unit==='deg'?'°':unitStr(p.unit)):'')}
+function openModal(title,body,sv){const m=document.getElementById('modal'),i=document.getElementById('mi');i.className='in'+(sv?' sv':'');i.innerHTML=`<button class="b sub cl">閉じる ✕</button><h4>${title}</h4>${body}`;m.classList.add('on');i.querySelector('.cl').onclick=()=>m.classList.remove('on')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('on')});
+function renderProblems(parent,unitId,list,label){const st=prog[unitId]||(prog[unitId]={done:{},total:0});list.forEach(p=>st.total++);
+ const info=document.createElement('div');info.className='prog';parent.appendChild(info);
+ const upd=()=>{const n=Object.keys(st.done).length;const tot=list.filter(p=>true).length;info.textContent=`${label}　正解 ${n}／${tot}問`;if(n===tot){info.textContent+='　🎉 全問正解！';burst()}};
+ const totalAll=()=>{};
+ list.forEach((p,idx)=>{const q=document.createElement('div');q.className='q';const choices=mkChoices(p);
+  q.innerHTML=`<div class="qh">【${label}${idx+1}】${p.src?`<span class="note">　${p.src}</span>`:''}</div><div class="qt">${p.q}</div><div class="row">${p.fig?drawFig(p.fig):''}</div>
+  <div class="ch">${choices.map((c,i)=>`<button data-i="${i}">${fmt(c.v,p.pi)}${p.unit?(p.unit==='deg'?'°':unitStr(p.unit)):''}</button>`).join('')}</div>
+  <div class="msg"></div>
+  <div><button class="b h" data-h="0">ヒント1（目をつけるところ）</button><button class="b h" data-h="1">ヒント2</button><button class="b h" data-h="2">ヒント3</button><button class="b sol">解き方</button></div>`;
+  parent.appendChild(q);const msg=q.querySelector('.msg');
+  q.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const c=choices[+b.dataset.i];if(q.classList.contains('ok'))return;
+   if(c.right){b.classList.add('right');q.classList.add('ok');msg.className='msg ok';msg.textContent='⭕ 正解！ 答え：'+'';msg.innerHTML='⭕ 正解！　答え：'+dispAns(p,p.v);st.done[p.id]=1;upd();
+    if(!p._c){p._c=1;miniBurst(b)}}
+   else{b.classList.add('wrong');msg.className='msg ng';msg.textContent='❌ おしい！ ヒントを見て、もう一度考えてみましょう。'}});
+  q.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;const t=['ヒント1｜目をつけるところ 👀','ヒント2｜式をたてよう ✏️','ヒント3｜計算の途中まで 🔢'][i];openModal(t,`<div>${p.hints[i]}</div>`)});
+  q.querySelector('.sol').onclick=()=>openModal('解き方 📘',p.sol.map((s,i)=>`<div class="step on"><b>${i+1}.</b> ${s}</div>`).join('')+`<div class="eqn">答え：<span class="red">${dispAns(p,p.v)}</span></div>`,true)});
+ upd();parent.dataset.n=list.length}
+/* 花吹雪 */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let parts=[],anim=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(){for(let i=0;i<160;i++)parts.push({x:Math.random()*cv.width,y:-10-Math.random()*120,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:3+Math.random()*5,c:['#f4a3b5','#f7c6d4','#ffd966','#a8d8ea','#b5e48c','#e07a1f'][Math.floor(Math.random()*6)],a:Math.random()*6,va:(Math.random()-.5)*.3});if(!anim){anim=true;loop()}}
+function miniBurst(b){const r=b.getBoundingClientRect();for(let i=0;i<24;i++)parts.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:(Math.random()-.5)*6,vy:-2-Math.random()*4,r:3+Math.random()*3,c:['#f4a3b5','#ffd966','#b5e48c'][i%3],a:0,va:.2});if(!anim){anim=true;loop()}}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.r,p.r*.6,0,0,6.3);cx.fill();cx.restore()});parts=parts.filter(p=>p.y<cv.height+20);if(parts.length)requestAnimationFrame(loop);else{anim=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+
+/* ===== 文中の分数（1/12、x/360、½、⅓）をKaTeXの縦型分数に ===== */
+const FR_RE=/(?<![0-9A-Za-z.])([0-9]+x?|[xθ])\/([0-9]+)(?![0-9.\/])/g;
+const HF_RE=/([½⅓])([ℓrSh]*)/g;
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function kxText(t){
+ let out=esc(t);
+ out=out.replace(FR_RE,(m,a,b)=>frac(a,b));
+ out=out.replace(HF_RE,(m,f,l)=>{const h=kx1('\\dfrac{1}{'+(f==='½'?2:3)+'}'+tex(l));return h||m});
+ return out}
+function kxWalk(root){
+ if(!root||root.nodeType===8)return;
+ if(root.nodeType===3){kxNode(root);return}
+ if(root.nodeType!==1)return;
+ const tag=root.tagName;if(tag==='SCRIPT'||tag==='STYLE'||tag==='svg'||tag==='SVG'||root.closest&&root.closest('svg,.katex,script,style'))return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const pe=n.parentElement;return(pe&&!pe.closest('svg,.katex,script,style,.fr'))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(kxNode)}
+function kxNode(n){const t=n.nodeValue;if(!t||!(/[0-9xθ]\/[0-9]|[½⅓]/.test(t)))return;const pe=n.parentElement;if(pe&&pe.closest('svg,.katex,script,style,.fr'))return;
+ const h=kxText(t);if(h===esc(t))return;const sp=document.createElement('span');sp.innerHTML=h;n.replaceWith(sp)}
+if(window.katex){const mo=new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(kxWalk))});mo.observe(document.body,{childList:true,subtree:true});}
+
+function drawFig(f){if(!f)return'';switch(f.t){case'bag':return bagFig(f);case'bags3':return bags3(f);case'row':return rowFig(f.arr,f.hl);case'sq':return sqFig();case'tree':return treeFig(f.n,f.f)}return''}
+function wrongs(v,c){const ok=x=>x&&x[1]>0&&x[0]>=0&&x[0]<=x[1]&&!same(x,v);const out=[];const add=x=>{if(ok(x)&&!out.some(y=>same(x,y)))out.push(x)};
+ c.forEach(add);[R(v[0]+1,v[1]),R(v[1]-v[0],v[1]),R(v[0]*2,v[1]),R(Math.max(1,v[0]-1),v[1]),R(v[0],v[1]*2),R(v[0]+1,v[1]+1),R(1,v[1]),R(v[0]+2,v[1])].forEach(add);return out.slice(0,3)}
+const redTxt=(n,d)=>{const r=R(n,d);return(r[1]!==d)?'＝'+F(r[0],r[1]):''};
+/* --- 袋・くじ：戻す/戻さない/同時 --- */
+function bagVal(o){const r=o.r,w=o.w,n=r+w,rem=o.mode!=='back';
+ const sq=(f,s)=>{const a1=f==='R'?r:w;const r2=r-(rem&&f==='R'?1:0),w2=w-(rem&&f==='W'?1:0);const n2=rem?n-1:n;const a2=s==='R'?r2:w2;if(a2<0)throw'neg';return{a1,n1:n,a2,n2,num:a1*a2,den:n*n2}};
+ const e=o.ev;let val,s,s2;
+ if(e==='mix'){s=sq('R','W');s2=sq('W','R');val=R(s.num+s2.num,s.den)}
+ else if(e==='atleastR'){s=sq('W','W');val=R(s.den-s.num,s.den)}
+ else if(e==='atleastW'){s=sq('R','R');val=R(s.den-s.num,s.den)}
+ else{s=sq(e[0],e[1]);val=R(s.num,s.den)}
+ return{val,s,s2,n}}
+function pBag(id,o){const kuji=!!o.kuji;const nm=o.names||(kuji?['当たり','はずれ']:['赤','白']);const cnt=o.cnt||(kuji?'本':'個');const verb=o.verb||(kuji?'ひく':'取り出す');
+ const A=kuji||o.person?nm[0]:nm[0]+'球',B=kuji||o.person?nm[1]:nm[1]+'球';const lab=k=>k==='R'?A:B;
+ const mode=o.mode,{val,s,s2,n}=bagVal(o);if(o.exp&&!same(val,o.exp))console.error('MISMATCH',id,val,o.exp);
+ const e=o.ev;const sim=mode==='simul';
+ const stem=o.stem||(kuji?`当たりくじ${o.r}本、はずれくじ${o.w}本が入っている袋があります。`:`${nm[0]}球${o.r}個、${nm[1]}球${o.w}個が入っている袋があります。`);
+ const how=sim?`この中から<b>${o.person?'同時に2人':'2'+cnt+'を同時に'}</b>${verb}とき、`:mode==='back'?`1${cnt}${verb}、色（結果）を確認して<b>もとにもどし</b>、もう1${cnt}${verb}とき、`:`1${cnt}${verb}、<b>もどさずに</b>続けてもう1${cnt}${verb}とき、`;
+ let ev;
+ if(e==='atleastR'||e==='atleastW'){const X=e==='atleastR'?'R':'W';ev=sim?`少なくとも1${cnt}は${lab(X)}である確率`:`2回のうち少なくとも1回は${lab(X)}が出る確率`}
+ else if(e==='mix')ev=sim?`1${cnt}が${A}、もう1${cnt}が${B}である確率`:`${A}と${B}が1${cnt}ずつ（順番は問わない）出る確率`;
+ else if(e[0]===e[1])ev=sim?`2${cnt}とも${lab(e[0])}である確率`:`2回とも${lab(e[0])}が出る確率`;
+ else ev=`1回目は${lab(e[0])}、2回目は${lab(e[1])}が出る確率`;
+ const q=`${stem}${how}${ev}を求めなさい。`;
+ const nn=s.n2,d1=F(s.a1,s.n1),d2=F(s.a2,nn);
+ const h1=(e==='atleastR'||e==='atleastW')?`「少なくとも1つは〜」は<b>余事象</b>！ <b>1−（1つも〜でない確率）</b>で求めます。ここでは「1つも${lab(e==='atleastR'?'R':'W')}でない」＝「2つとも${lab(e==='atleastR'?'W':'R')}」です。`
+  :e==='mix'?`順番が<b>2通り</b>あります（${A}→${B}、${B}→${A}）。それぞれの確率を求めて<b>たし算</b>します。`
+  :sim?`<b>同時に2つ</b>取り出すときは、<b>1つずつ続けて取り出す（もどさない）</b>と考えます。`
+  :mode==='back'?`もどすので、2回目も袋の中身は1回目と同じ（全部で${n}${cnt}）。<b>1回目の確率×2回目の確率</b>。`
+  :`もどさないので、2回目は全部が${n-1}${cnt}に減り、取り出したものは1${cnt}減ります。<b>1回目の確率×2回目の確率</b>。`;
+ let h2,h3,steps=[];
+ const n1=s.n1;
+ steps.push(mode==='back'?`もどすので、1回目も2回目も全部で${n}${cnt}です。`:`もどさない（同時も同じ）ので、1回目は全部で${n}${cnt}、2回目は全部で${n-1}${cnt}になります。`);
+ if(e==='mix'){
+  h2=`①1回目${lab('R')}・2回目${lab('W')}：${F(s.a1,n1)}×${F(s.a2,s.n2)}　②1回目${lab('W')}・2回目${lab('R')}：${F(s2.a1,n1)}×${F(s2.a2,s2.n2)}　①＋②`;
+  h3=`①は ${F(s.num,s.den)}、②は ${F(s2.num,s2.den)}。たし算すると ${F(s.num+s2.num,s.den)}。約分しましょう。`;
+  steps.push(`①${lab('R')}→${lab('W')}：${F(s.a1,n1)}×${F(s.a2,s.n2)}＝${F(s.num,s.den)}`);steps.push(`②${lab('W')}→${lab('R')}：${F(s2.a1,n1)}×${F(s2.a2,s2.n2)}＝${F(s2.num,s2.den)}`);
+  steps.push(`①＋②＝${F(s.num,s.den)}＋${F(s2.num,s2.den)}＝${F(s.num+s2.num,s.den)}${redTxt(s.num+s2.num,s.den)}`)}
+ else if(e==='atleastR'||e==='atleastW'){const X=e==='atleastR'?'W':'R';
+  h2=`1−（${d1}×${d2}）　（${d1}×${d2}は「2つとも${lab(X)}」の確率）`;
+  h3=`${s.a1}×${s.a2}＝${s.num}、${n1}×${nn}＝${s.den} → 「2つとも${lab(X)}」は ${F(s.num,s.den)}。これを1から引きます。`;
+  steps.push(`余事象「2つとも${lab(X)}」の確率：${d1}×${d2}＝${F(s.num,s.den)}${redTxt(s.num,s.den)}`);
+  const rr=R(s.num,s.den);steps.push(`求める確率＝1−${F(rr[0],rr[1])}＝${F(val[0],val[1])}`)}
+ else{h2=`${d1}×${d2}（かけ算）`;h3=`分子どうし ${s.a1}×${s.a2}＝${s.num}、分母どうし ${n1}×${nn}＝${s.den}。${F(s.num,s.den)}を約分してみましょう。`;
+  steps.push(`1回目（または1つ目）に${lab(e[0])}：${d1}`);steps.push(`2回目（または2つ目）に${lab(e[1])}：${d2}`);steps.push(`かけ算：${d1}×${d2}＝${F(s.num,s.den)}${redTxt(s.num,s.den)}`)}
+ const alt=bagVal({...o,mode:o.mode==='back'?'noback':'back'}).val;
+ return{id,src:o.src,q,fig:o.nofig?null:{t:'bag',items:bagItems(o.r,o.w,nm,kuji).map((it,i)=>({...it,label:nm[i]})),kind:kuji?'stick':'ball',cnt},v:val,wrong:wrongs(val,[alt,R(s.a1,s.n1),R(s.num,s.n1*s.n1),R(1,val[1])]),hints:[h1,h2,h3],sol:steps}}
+/* --- 場合を書き出して数える --- */
+const D2=[];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)D2.push({a,b,lab:`(${a},${b})`});
+function cards(n){return Array.from({length:n},(_,i)=>({v:i+1,lab:''+(i+1)}))}
+function coinsAll(n){const r=[];for(let i=0;i<(1<<n);i++){const h=[];let s='';for(let j=0;j<n;j++){const x=!((i>>(n-1-j))&1);h.push(x);s+=x?'○':'×'}r.push({h,heads:h.filter(x=>x).length,lab:s})}return r}
+function enumP(id,o){const all=o.all,k=all.filter(o.pred).length,N=all.length;const v=R(k,N);if(o.exp&&!same(v,o.exp))console.error('MISMATCH',id,v,o.exp);
+ const hit=all.filter(o.pred);const lm=o.listMax||12;
+ const c=o.comp;const h1=o.h1||(c?`「〜でない」「少なくとも」は<b>余事象</b>！ <b>1−（反対のことがらの確率）</b>で考えます。`:`確率＝（条件に合う場合の数）÷（全部の場合の数）。まず<b>全部の場合の数</b>を数えます。`);
+ const h2=o.h2||(c?`まず「${c.txt}」の確率を求めます。`:`全部で${N}通り。条件に合うものを、もれなく・重ならないように書き出しましょう。`);
+ const h3=c?`「${c.txt}」は${c.k}通り → ${F(c.k,N)}。これを1から引きます。`:`条件に合うのは${k}通りです。${F(k,N)}を約分してみましょう。`;
+ const steps=[`全部の場合の数：<b>${N}通り</b>${o.allTxt?'（'+o.allTxt+'）':''}`];
+ if(c){const ck=c.k;steps.push(`余事象「${c.txt}」は ${ck}通り → 確率 ${F(ck,N)}${redTxt(ck,N)}`);if(o.solFig)steps.push(o.solFig);const cr=R(ck,N);steps.push(`求める確率＝1−${F(cr[0],cr[1])}＝${F(v[0],v[1])}`)}
+ else{steps.push(`条件に合うのは：${hit.length<=lm?hit.map(x=>x.lab).join('、'):'図の色のついたところ'} → <b>${k}通り</b>`);if(o.solFig)steps.push(o.solFig);steps.push(`確率＝${F(k,N)}${redTxt(k,N)}`)}
+ const cw=c?[R(c.k,N),R(N-c.k+1,N)]:[R(k+1,N),R(k-1,N),R(N-k,N)];
+ return{id,q:o.q,fig:o.fig,v,wrong:wrongs(v,cw),hints:[h1,h2,h3],sol:steps}}
+const F1=(a,b)=>F(a,b);
+/* くじ・球1個（基本） */
+function pOne(id,o){const n=o.r+o.w,kuji=!!o.kuji;const nm=o.names||(kuji?['当たり','はずれ']:['赤','白']);const t=o.target===1?o.w:o.r;const tn=o.target===1?nm[1]:nm[0];const v=R(t,n);if(o.exp&&!same(v,o.exp))console.error('MISMATCH',id,v,o.exp);
+ const q=kuji?`当たりくじ${o.r}本、はずれくじ${o.w}本が入った袋から1本ひくとき、<b>${tn}</b>をひく確率は？`:`${nm[0]}球${o.r}個、${nm[1]}球${o.w}個が入った袋から1個取り出すとき、<b>${tn}球</b>が出る確率は？`;
+ const u=kuji?'本':'個';
+ return{id,q,fig:{t:'bag',items:bagItems(o.r,o.w,nm,kuji),kind:kuji?'stick':'ball',cnt:u},v,wrong:wrongs(v,[R(t,Math.abs(o.r-o.w)||1),R(n-t,n),R(t,t+1)]),
+  hints:[`確率＝（求めたい場合の数）÷（全部の場合の数）。全部は ${o.r}＋${o.w}＝${n}${u}。`,`${tn}は${t}${u}。 ${F(t,n)}`,`${F(t,n)}を約分できるか確かめましょう。`],
+  sol:[`全部の場合の数：${o.r}＋${o.w}＝${n}通り`,`${tn}の場合の数：${t}通り`,`確率＝${F(t,n)}${redTxt(t,n)}`]}}
+/* A,B,Cのどれが一番か */
+function pCompare(id,o){const kuji=!!o.kuji;const u=kuji?'本':'個';const nm=kuji?'当たり':'赤';
+ const vals=o.bags.map(g=>g.r/(g.r+g.w));const mx=vals.indexOf(Math.max(...vals));const ans='ABC'[mx];
+ const q=kuji?`A、B、Cの袋から1本だけくじをひきます。<b>当たりやすい</b>のはどの袋でしょう？（●が当たり、○がはずれ）`:`A、B、Cの箱から1個だけ球を取り出します。<b>赤球が出やすい</b>のはどれでしょう？（●が赤球、○が白球）`;
+ return{id,q,fig:{t:'bags3',bags:o.bags,kuji,names:kuji?null:['赤','白']},v:ans,wrong:'ABC'.split('').filter(x=>x!==ans),
+  hints:[`それぞれの袋で「${nm}の数 ÷ 全部の数」を計算して、<b>大きさをくらべます</b>。`,o.bags.map((g,i)=>'ABC'[i]+'：'+F(g.r,g.r+g.w)).join('　'),o.bags.map((g,i)=>'ABC'[i]+'＝'+(g.r/(g.r+g.w)).toFixed(3)).join('、')+'。いちばん大きいのは？'],
+  sol:o.bags.map((g,i)=>`${'ABC'[i]}の確率：${F(g.r,g.r+g.w)}${redTxt(g.r,g.r+g.w)}＝約${(g.r/(g.r+g.w)).toFixed(2)}`).concat([`いちばん大きいのは <b>${ans}</b>`])}}
+/* ===== 単元データ ===== */
+const DEMO={ratio:demoRatio,die:demoDie,janken:demoJanken,coinTree:demoCoinTree,dice36:demoDice36,back:demoDraw('back'),noback:demoDraw('noback'),simul:demoDraw('simul'),compDice:demoCompDice,compBag:demoCompBag};
+const U=[];const DI=cards(6);const isP=x=>[2,3,5,7,11,13,17,19].includes(x);
+const g36=(f,t)=>gridFig({f,txt:t});
+const sumTxt=(a,b)=>a+b,difTxt=(a,b)=>Math.abs(a-b);
+const JK=[];['ぐ','ち','ぱ'].forEach((a,i)=>['ぐ','ち','ぱ'].forEach((b,j)=>JK.push({i,j,lab:a+'─'+b})));
+const jwin=(i,j)=>(i-j+3)%3===2;
+const mk=(id,no,title,grp,point,demos,ex,problems,lab)=>U.push({id,no,title,grp,point,demos,ex,problems,lab});
+const G1='第1章　確率の基本',G2='第2章　すべての場合を数えあげる',G3='第3章　取り出す問題',G4='第4章　余事象',G5='第5章　応用編（入試・定期テスト）';
+
+/* ① */
+mk('u1','①','確率の求め方（くじ・球）',G1,
+ `<b class="t">重要</b><div class="eqn">確率 ＝ <span class="red">ことがらが起こる場合の数</span> ÷ <span class="blue">起こりうるすべての場合の数</span></div><div>確率は <b>0〜1</b> の数。大きいほど「起こりやすい」。分数でも、小数でもOKです。</div>`,['ratio'],
+ {title:'【例題】A・B・Cのくじで、いちばん当たりやすいのは？（●が当たり）',fig:bags3({bags:[{r:2,w:1},{r:2,w:3},{r:1,w:1}],kuji:true}),steps:['step1　確率 ＝ 当たりの数 ÷ 全部の数。袋ごとに計算します。',`step2　A：全部で3本、当たり2本 → ${F(2,3)}＝0.666…`,`step3　B：全部で5本、当たり2本 → ${F(2,5)}＝0.4　　C：全部で2本、当たり1本 → ${F(1,2)}＝0.5`,'step4　くらべると <span class="red">A が最も当たりやすい</span>。　答）A']},
+ [pCompare('u1a',{bags:[{r:2,w:1},{r:2,w:3},{r:1,w:1}],kuji:true}),
+  pCompare('u1b',{bags:[{r:1,w:3},{r:2,w:3},{r:1,w:2}]}),
+  pCompare('u1c',{bags:[{r:1,w:2},{r:2,w:3},{r:1,w:1}],kuji:true}),
+  pOne('u1d',{r:3,w:7,target:0,exp:R(3,10)}),pOne('u1e',{r:4,w:6,kuji:true,target:0,exp:R(2,5)}),pOne('u1f',{r:2,w:3,target:1,exp:R(3,5)})]);
+/* ② */
+mk('u2','②','サイコロ１個の確率',G1,
+ `<b class="t">ポイント</b><div>サイコロを1回ふると、目の出方は <b>1〜6 の6通り</b>。どれも同じ確かさで起こります。</div><div class="eqn">確率 ＝ <span class="red">条件に合う目の数</span> ÷ 6</div><div class="note">素数：1とその数でしか割り切れない数（2,3,5,7…）。<b>1は素数ではありません</b>。</div>`,['die'],
+ {title:'【例題】サイコロを1回ころがす。①2の目 ②偶数 ③3の倍数',steps:['step1　目の出方は 1,2,3,4,5,6 の <b>6通り</b>。',`step2　①2の目は1通り → ${F(1,6)}`,`step3　②偶数は 2,4,6 の3通り → ${F(3,6)}＝${F(1,2)}`,`step4　③3の倍数は 3,6 の2通り → ${F(2,6)}＝${F(1,3)}`]},
+ [enumP('u2a',{q:'サイコロを1回ころがすとき、<b>2の目</b>が出る確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>o.v===2,exp:R(1,6),h1:'目の出方は全部で6通り。2の目は何通り？'}),
+  enumP('u2b',{q:'サイコロを1回ころがすとき、<b>偶数</b>の目が出る確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>o.v%2===0,exp:R(1,2),h1:'偶数の目を書き出しましょう（2の倍数）。'}),
+  enumP('u2c',{q:'サイコロを1回ころがすとき、出る目が<b>3の倍数</b>となる確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>o.v%3===0,exp:R(1,3),h1:'3の倍数は 3×1、3×2 …'}),
+  enumP('u2d',{q:'サイコロを1回ころがすとき、<b>1か2</b>の目が出る確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>o.v<=2,exp:R(1,3)}),
+  enumP('u2e',{q:'サイコロを1回ころがすとき、<b>素数</b>の目が出る確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>isP(o.v),exp:R(1,2),h1:'素数＝1とその数でしか割り切れない数。<b>1は素数ではない</b>ことに注意！'}),
+  enumP('u2f',{q:'サイコロを1回ころがすとき、<b>5以上</b>の目が出る確率は？（5も入ります）',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>o.v>=5,exp:R(1,3),h1:'「5以上」は5を<b>ふくみます</b>。'}),
+  enumP('u2g',{q:'サイコロを1回ころがすとき、<b>6の約数</b>の目が出る確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:DI,pred:o=>6%o.v===0,exp:R(2,3),h1:'6を割り切れる数は？ 1,2,3,6…'})]);
+/* ③ */
+mk('u3','③','カード・コイン・じゃんけん',G1,
+ `<b class="t">ポイント</b><div>カードは1枚ずつ、コインは「表・裏」の<b>2通り</b>、じゃんけんは<b>3×3＝9通り</b>。</div><div class="eqn">確率 ＝ 条件に合う場合の数 ÷ 全部の場合の数</div><div class="note">じゃんけんは「Aさんの手」と「Bくんの手」の組み合わせで数えます。</div>`,['janken'],
+ [{title:'【例題1】1〜5のカードから1枚。①偶数 ②奇数 ③2か3',fig:rowFig([1,2,3,4,5]),steps:['step1　全部で <b>5通り</b>。',`step2　①偶数は 2,4 の2通り → ${F(2,5)}`,`step3　②奇数は 1,3,5 の3通り → ${F(3,5)}`,`step4　③2か3は2通り → ${F(2,5)}`]},
+  {title:'【例題2】AさんとBくんが1回じゃんけん。Aさんが勝つ確率は？',steps:['step1　Aの手3通り×Bの手3通り＝<b>9通り</b>。','step2　Aが勝つのは「グー対チョキ」「チョキ対パー」「パー対グー」の<b>3通り</b>。',`step3　確率 ${F(3,9)}＝${F(1,3)}。（Bが勝つのも、あいこも、同じく ${F(1,3)}）`]}],
+ [enumP('u3a',{q:'1〜5の数字を書いたカードから1枚ひくとき、<b>偶数</b>をひく確率は？',fig:{t:'row',arr:[1,2,3,4,5]},all:cards(5),pred:o=>o.v%2===0,exp:R(2,5)}),
+  enumP('u3b',{q:'1〜7の数字を書いたカードから1枚ひくとき、<b>偶数</b>をひく確率は？',fig:{t:'row',arr:[1,2,3,4,5,6,7]},all:cards(7),pred:o=>o.v%2===0,exp:R(3,7)}),
+  enumP('u3c',{q:'1〜7のカードから1枚ひくとき、<b>奇数</b>をひく確率は？',fig:{t:'row',arr:[1,2,3,4,5,6,7]},all:cards(7),pred:o=>o.v%2===1,exp:R(4,7)}),
+  enumP('u3d',{q:'1〜7のカードから1枚ひくとき、<b>3の倍数</b>をひく確率は？',fig:{t:'row',arr:[1,2,3,4,5,6,7]},all:cards(7),pred:o=>o.v%3===0,exp:R(2,7)}),
+  enumP('u3e',{q:'1〜6のカードから1枚ひくとき、<b>6の約数</b>をひく確率は？',fig:{t:'row',arr:[1,2,3,4,5,6]},all:cards(6),pred:o=>6%o.v===0,exp:R(2,3)}),
+  enumP('u3f',{q:'コインを1回投げるとき、<b>表</b>が出る確率は？（コインは立たないものとします）',all:[{lab:'表'},{lab:'裏'}],pred:o=>o.lab==='表',exp:R(1,2),h1:'コインの出方は「表」「裏」の2通りです。'}),
+  enumP('u3g',{q:'花子さんと太郎くんが1回じゃんけんをします。<b>花子さんが勝つ</b>確率は？',all:JK,pred:o=>jwin(o.i,o.j),exp:R(1,3),allTxt:'ぐ＝グー、ち＝チョキ、ぱ＝パー。（花子の手─太郎の手）',h1:'手の出し方は 3×3＝9通り。花子さんが勝つ組み合わせを書き出しましょう。'}),
+  enumP('u3h',{q:'花子さんと太郎くんが1回じゃんけんをします。<b>あいこ</b>になる確率は？',all:JK,pred:o=>o.i===o.j,exp:R(1,3),allTxt:'ぐ＝グー、ち＝チョキ、ぱ＝パー。（花子の手─太郎の手）',h1:'あいこ＝2人が同じ手を出す場合です。'})]);
+/* ④ */
+mk('u4','④','コイン2枚・3枚（樹形図）',G2,
+ `<b class="t">ポイント</b><div>複数のコインは<b>区別して</b>（A,B,C）樹形図で書き出します。表を○、裏を×とします。</div><div class="eqn">2枚 → 2×2＝<span class="red">4通り</span>　3枚 → 2×2×2＝<span class="red">8通り</span></div><div class="note">「表1枚・裏1枚」は ○× と ×○ の<b>2通り</b>あることに注意！</div>`,['coinTree'],
+ [{title:'【例題1】2枚のコインを投げる。①2枚とも表 ②2枚とも裏 ③1枚が表、1枚が裏',fig:treeFig(2,s=>s==='○×'||s==='×○'),steps:['step1　樹形図をかくと全部で <b>4通り</b>（①○○ ②○× ③×○ ④××）。',`step2　①2枚とも表は ○○ の1通り → ${F(1,4)}`,`step3　②2枚とも裏は ×× の1通り → ${F(1,4)}`,`step4　③1枚が表・1枚が裏は ○×、×○ の<b>2通り</b> → ${F(2,4)}＝${F(1,2)}　（${F(1,4)}＋${F(1,4)}と考えてもOK）`]},
+  {title:'【例題2】3枚のコインを投げる。①3枚とも表 ②2枚が表で1枚が裏',fig:treeFig(3,s=>s.split('○').length===3&&s.includes('×')),steps:['step1　樹形図で <b>8通り</b>。',`step2　①3枚とも表は ○○○ の1通り → ${F(1,8)}`,`step3　②2枚が表で1枚が裏は ○○×、○×○、×○○ の3通り → ${F(3,8)}`]}],
+ [enumP('u4a',{q:'2枚のコインを投げるとき、<b>2枚とも表</b>が出る確率は？',all:coinsAll(2),pred:o=>o.heads===2,exp:R(1,4),allTxt:'表を○、裏を×',solFig:treeFig(2,s=>s==='○○'),h1:'樹形図を書いて、全部の場合の数を数えましょう（表を○、裏を×）。'}),
+  enumP('u4b',{q:'2枚のコインを投げるとき、<b>2枚とも裏</b>が出る確率は？',all:coinsAll(2),pred:o=>o.heads===0,exp:R(1,4),allTxt:'表を○、裏を×',solFig:treeFig(2,s=>s==='××')}),
+  enumP('u4c',{q:'2枚のコインを投げるとき、<b>1枚は表、1枚は裏</b>になる確率は？',all:coinsAll(2),pred:o=>o.heads===1,exp:R(1,2),allTxt:'表を○、裏を×',solFig:treeFig(2,s=>s==='○×'||s==='×○'),h1:'「表と裏が1枚ずつ」は ○× と ×○ の2通りあります。'}),
+  enumP('u4d',{q:'3枚のコインを同時に投げるとき、<b>3枚とも表</b>が出る確率は？',all:coinsAll(3),pred:o=>o.heads===3,exp:R(1,8),allTxt:'表を○、裏を×',solFig:treeFig(3,s=>s==='○○○')}),
+  enumP('u4e',{q:'3枚のコインを同時に投げるとき、<b>2枚が表で1枚が裏</b>になる確率は？',all:coinsAll(3),pred:o=>o.heads===2,exp:R(3,8),allTxt:'表を○、裏を×',solFig:treeFig(3,s=>s.split('○').length===3&&s.includes('×'))}),
+  enumP('u4f',{q:'3枚のコインを同時に投げるとき、<b>1枚が表で2枚が裏</b>になる確率は？',all:coinsAll(3),pred:o=>o.heads===1,exp:R(3,8),allTxt:'表を○、裏を×',solFig:treeFig(3,s=>s.split('○').length===2)}),
+  enumP('u4g',{q:'3枚のコインを同時に投げるとき、<b>3枚とも同じ面</b>が出る確率は？',all:coinsAll(3),pred:o=>o.heads===0||o.heads===3,exp:R(1,4),allTxt:'表を○、裏を×',solFig:treeFig(3,s=>s==='○○○'||s==='×××'),h1:'「同じ面」＝3枚とも表、または3枚とも裏。'})]);
+/* ⑤ */
+mk('u5','⑤','2つのサイコロ（36通りの表）',G2,
+ `<b class="t">ポイント</b><div>2つのサイコロA,Bは <b>6×6＝36通り</b>。<b>表</b>を使えばもれなく数えられます。</div><div class="eqn">確率 ＝ 条件に合う場合の数 ÷ <span class="red">36</span></div><div class="note">「和」「差」は、表の中に値を書きこむとわかりやすくなります。</div>`,['dice36'],
+ [{title:'【例題1】2つのサイコロA,Bを投げる。目の和が6になる確率は？',fig:g36((a,b)=>a+b===6,sumTxt),steps:['step1　全部の場合の数は 6×6＝<b>36通り</b>。','step2　和が6になるのは (1,5)(2,4)(3,3)(4,2)(5,1) の<b>5通り</b>（表の色のついたマス）。',`step3　確率 ${F(5,36)}`]},
+  {title:'【例題2】目の差が3になる確率は？',fig:g36((a,b)=>Math.abs(a-b)===3,difTxt),steps:['step1　全部で36通り。','step2　差が3：(1,4)(2,5)(3,6)(4,1)(5,2)(6,3) の<b>6通り</b>。',`step3　確率 ${F(6,36)}＝${F(1,6)}`]}],
+ (()=>{const T=(id,txt,f,e,tx)=>enumP(id,{q:`2つのサイコロA,Bを同時に投げるとき、${txt}確率は？`,all:D2,pred:o=>f(o.a,o.b),exp:e,allTxt:'6×6',solFig:g36(f,tx),h1:'表をかいて、全部の場合の数を数えます。6×6＝36通り。'});
+  return[T('u5a','出た目の<b>和が6</b>になる',(a,b)=>a+b===6,R(5,36),sumTxt),T('u5b','出た目の<b>差が3</b>になる',(a,b)=>Math.abs(a-b)===3,R(1,6),difTxt),
+  T('u5c','出た目の<b>和が5</b>になる',(a,b)=>a+b===5,R(1,9),sumTxt),T('u5d','出た目の<b>差が2</b>になる',(a,b)=>Math.abs(a-b)===2,R(2,9),difTxt),
+  T('u5e','出た目の<b>和が7</b>になる',(a,b)=>a+b===7,R(1,6),sumTxt),T('u5f','出た目の<b>差が4</b>になる',(a,b)=>Math.abs(a-b)===4,R(1,9),difTxt),
+  T('u5g','出た目の<b>和が10以上</b>になる',(a,b)=>a+b>=10,R(1,6),sumTxt)]})());
+/* ⑥ */
+const ST=(r,w)=>bagFig({items:bagItems(r,w),cnt:'個'});
+mk('u6','⑥','取り出して、もどす',G3,
+ `<b class="t">ポイント</b><div>取り出した球を<b>袋にもどす</b>と、2回目も袋の中身は<b>1回目と同じ</b>。</div><div class="eqn">連続する確率 ＝ <span class="red">1回目の確率 × 2回目の確率</span></div><div class="note">分母は、1回目も2回目も同じ数（全部の個数）になります。</div>`,['back'],
+ {title:'【例題】赤球2個、白球3個の袋。1個取り出して色を確認し、もどして、もう1個取り出す',fig:ST(2,3),steps:['step1　もどすので、1回目も2回目も全部で5個。',`step2　①2回とも赤：${F(2,5)}×${F(2,5)}＝${F(4,25)}`,`step3　②赤→白：${F(2,5)}×${F(3,5)}＝${F(6,25)}　③白→赤：${F(3,5)}×${F(2,5)}＝${F(6,25)}`,`step4　④2回とも白：${F(3,5)}×${F(3,5)}＝${F(9,25)}　（4つ合わせると ${F(25,25)}＝1）`]},
+ [[3,2,'RR'],[3,2,'WW'],[3,2,'RW'],[2,4,'RR'],[2,4,'WW'],[2,4,'RW'],[2,4,'WR'],[3,4,'WW'],[3,4,'RR'],[3,4,'WR'],[3,4,'RW']].map((x,i)=>pBag('u6'+String.fromCharCode(97+i),{r:x[0],w:x[1],mode:'back',ev:x[2]})));
+/* ⑦ */
+mk('u7','⑦','もどさずに、続けて取り出す',G3,
+ `<b class="t">ポイント</b><div>取り出した球を<b>もどさない</b>と、2回目は<b>全部の個数も、その色の個数も減ります</b>。</div><div class="eqn">連続する確率 ＝ 1回目の確率 × <span class="red">（減った袋での）2回目の確率</span></div><div class="note">「図をかいて、2回目の袋の中身を確かめる」のがコツです。</div>`,['noback'],
+ {title:'【例題】赤球2個、白球3個の袋。1個取り出し、もどさずにもう1個取り出す',fig:ST(2,3),steps:[`step1　①2回とも赤：1回目 ${F(2,5)}。赤が1個減って、袋は赤1・白3の4個 ${ST(1,3)} → 2回目 ${F(1,4)}。 ${F(2,5)}×${F(1,4)}＝${F(2,20)}＝${F(1,10)}`,`step2　②赤→白：1回目 ${F(2,5)}。袋は赤1・白3 → 白は ${F(3,4)}。 ${F(2,5)}×${F(3,4)}＝${F(6,20)}＝${F(3,10)}`,`step3　③白→赤：1回目 ${F(3,5)}。袋は赤2・白2の4個 ${ST(2,2)} → 赤は ${F(2,4)}。 ${F(3,5)}×${F(2,4)}＝${F(3,10)}`,`step4　④2回とも白：${F(3,5)}×${F(2,4)}＝${F(3,10)}`]},
+ [[2,3,'RR'],[2,3,'RW'],[2,3,'WR'],[2,3,'WW'],[3,2,'RR'],[3,2,'RW'],[3,2,'WR'],[4,2,'RR']].map((x,i)=>pBag('u7'+String.fromCharCode(97+i),{r:x[0],w:x[1],mode:'noback',ev:x[2]})));
+/* ⑧ */
+mk('u8','⑧','同時に2個取り出す',G3,
+ `<b class="t">ポイント</b><div><b>同時に2個</b>取り出す ＝ <b>1個ずつ続けて取り出す（もどさない）</b>と同じように考えます。</div><div class="eqn">「1個が赤、1個が白」＝ <span class="red">赤→白</span> ＋ <span class="blue">白→赤</span>（たし算）</div>`,['simul'],
+ {title:'【例題】当たり3本、はずれ2本のくじから2本を同時にひく。①2本とも当たり ②2本ともはずれ ③1本当たり・1本はずれ',fig:bagFig({items:bagItems(3,2,null,true),kind:'stick',cnt:'本'}),steps:['step1　同時にひく ＝ 1本ずつ続けてひく（もどさない）と考える。',`step2　①当→当：${F(3,5)}×${F(2,4)}＝${F(6,20)}＝${F(3,10)}`,`step3　②は→は：${F(2,5)}×${F(1,4)}＝${F(2,20)}＝${F(1,10)}`,`step4　③当→は：${F(3,5)}×${F(2,4)}＝${F(3,10)}、は→当：${F(2,5)}×${F(3,4)}＝${F(3,10)}。 たして ${F(6,10)}＝${F(3,5)}`]},
+ [[2,4,'RR',1],[2,4,'WW',1],[2,4,'mix',1],[3,4,'RR',0],[3,4,'WW',0],[3,4,'mix',0],[3,7,'RR',1],[3,7,'WW',1],[3,7,'mix',1]].map((x,i)=>pBag('u8'+String.fromCharCode(97+i),{r:x[0],w:x[1],mode:'simul',ev:x[2],kuji:!!x[3]})));
+/* ⑨ */
+mk('u9','⑨','「〜でない」確率（余事象）',G4,
+ `<b class="t">重要</b><div>あることがらが「起こらない」確率は、<b>全体の確率1</b>から「起こる確率」を引きます。</div><div class="eqn">（Aが起こらない確率）＝ <span class="red">1 −（Aが起こる確率）</span></div><div class="note">「Aが起こる」の反対を<b>余事象（よじしょう）</b>といいます。</div>`,['compDice'],
+ {title:'【例題】大小2つのサイコロ。①目の和が9になる確率 ②目の和が9にならない確率',fig:g36((a,b)=>a+b===9,sumTxt),steps:['step1　全部の場合の数は 6×6＝36通り。','step2　①和が9：(3,6)(4,5)(5,4)(6,3) の<b>4通り</b>。 '+`確率 ${F(4,36)}＝${F(1,9)}`,`step3　②9にならない確率は、①の余事象。 1−${F(1,9)}＝${F(8,9)}`]},
+ (()=>{const T=(id,txt,f,k,e)=>enumP(id,{q:`2つのサイコロA,Bを同時に投げるとき、目の和が<b>${txt}</b>確率は？`,all:D2,pred:o=>!f(o.a+o.b),comp:{txt:'和が'+txt.replace('ならない','なる'),k},exp:e,allTxt:'6×6',solFig:g36((a,b)=>f(a+b),sumTxt)});
+  return[enumP('u9a',{q:'2つのサイコロA,Bを同時に投げるとき、目の和が<b>9になる</b>確率は？',all:D2,pred:o=>o.a+o.b===9,exp:R(1,9),allTxt:'6×6',solFig:g36((a,b)=>a+b===9,sumTxt),h1:'表をかいて、和が9になる組を数えましょう。'}),
+   T('u9b','9にならない',s=>s===9,4,R(8,9)),
+   enumP('u9c',{q:'2つのサイコロA,Bを同時に投げるとき、目の和が<b>6になる</b>確率は？',all:D2,pred:o=>o.a+o.b===6,exp:R(5,36),allTxt:'6×6',solFig:g36((a,b)=>a+b===6,sumTxt)}),
+   T('u9d','6にならない',s=>s===6,5,R(31,36)),
+   enumP('u9e',{q:'2つのサイコロA,Bを同時に投げるとき、目の和が<b>7になる</b>確率は？',all:D2,pred:o=>o.a+o.b===7,exp:R(1,6),allTxt:'6×6',solFig:g36((a,b)=>a+b===7,sumTxt)}),
+   T('u9f','7にならない',s=>s===7,6,R(5,6)),
+   enumP('u9g',{q:'サイコロを1回ころがすとき、<b>3の倍数でない</b>目が出る確率は？',all:DI,pred:o=>o.v%3!==0,comp:{txt:'3の倍数が出る',k:2},exp:R(2,3),allTxt:'目は1〜6'}),
+   enumP('u9h',{q:'当たりくじ2本、はずれくじ6本の入った袋から1本ひくとき、<b>当たらない</b>確率は？',fig:{t:'bag',items:bagItems(2,6,null,true),kind:'stick',cnt:'本'},all:Array.from({length:8},(_,i)=>({lab:i<2?'当'+(i+1):'は'+(i-1)})),pred:o=>o.lab[0]==='は',comp:{txt:'当たる',k:2},exp:R(3,4),allTxt:'くじは全部で8本'})]})());
+/* ⑩ */
+mk('u10','⑩','「少なくとも1つ」の確率',G4,
+ `<b class="t">重要</b><div class="eqn">「少なくとも1つは〜」の確率 ＝ <span class="red">1 −（1つも〜でない確率）</span></div><div>「少なくとも1個は当たる」の反対は「<b>2個ともはずれ</b>」です。</div>`,['compBag'],
+ {title:'【例題】当たり2個、はずれ3個。2個同時に取り出すとき、①2個ともはずれ ②少なくとも1個は当たり',fig:bagFig({items:bagItems(2,3),cnt:'個'}),steps:['step1　同時 ＝ 続けて取り出す（もどさない）。',`step2　①はずれ→はずれ：${F(3,5)}×${F(2,4)}＝${F(6,20)}＝${F(3,10)}`,`step3　②「少なくとも1個は当たり」の余事象が①。 1−${F(3,10)}＝${F(7,10)}`,'<b>重要</b>：「少なくとも〜」は、<b>1−（余事象の確率）</b>']},
+ [pBag('u10a',{r:2,w:3,mode:'simul',ev:'WW',names:['当たり','はずれ'],kuji:true,exp:R(3,10)}),pBag('u10b',{r:2,w:3,mode:'simul',ev:'atleastR',kuji:true,exp:R(7,10)}),
+  pBag('u10c',{r:3,w:4,mode:'simul',ev:'WW',kuji:true,exp:R(2,7)}),pBag('u10d',{r:3,w:4,mode:'simul',ev:'atleastR',kuji:true,exp:R(5,7)}),
+  pBag('u10e',{r:2,w:8,mode:'simul',ev:'RR',exp:R(1,45)}),pBag('u10f',{r:2,w:8,mode:'simul',ev:'atleastR',exp:R(17,45)}),
+  pBag('u10g',{r:2,w:3,mode:'back',ev:'atleastR',exp:R(16,25)}),
+  enumP('u10h',{q:'3枚のコインを同時に投げるとき、<b>少なくとも1枚は表</b>が出る確率は？',all:coinsAll(3),pred:o=>o.heads>=1,comp:{txt:'3枚とも裏',k:1},exp:R(7,8),allTxt:'表を○、裏を×',h1:'「少なくとも1枚は表」の反対は「3枚とも裏」です。'}),
+  enumP('u10i',{q:'2つのサイコロA,Bを同時に投げるとき、<b>少なくとも一方は6の目</b>が出る確率は？',all:D2,pred:o=>o.a===6||o.b===6,comp:{txt:'どちらも6が出ない',k:25},exp:R(11,36),allTxt:'6×6',solFig:g36((a,b)=>a!==6&&b!==6),h1:'「少なくとも一方は6」の反対は「どちらも6が出ない」です。'})]);
+/* ⑪ 応用 */
+const AP=(f,t)=>g36(f,t);
+mk('u11','⑪','応用問題にチャレンジ！',G5,
+ `<b class="t">ここまでの力で解けます！</b><div>①〜⑩の考え方（<b>表・樹形図で数える／かけ算／同時＝続けて／余事象</b>）を組み合わせます。まず「どの考え方を使うか」に目をつけましょう。</div>`,[],null,
+ [enumP('u11a',{src:'＜定期テスト＞',q:'2つのサイコロを同時に投げるとき、<b>違った目</b>が出る確率は？',all:D2,pred:o=>o.a!==o.b,comp:{txt:'同じ目が出る',k:6},exp:R(5,6),allTxt:'6×6',solFig:AP((a,b)=>a===b),h1:'「違う目」の反対は「同じ目」。表の対角線（6マス）です。'}),
+  enumP('u11b',{src:'＜定期テスト＞',q:'A,B2つのサイコロを同時に投げるとき、<b>Aの目がBの目より大きくなる</b>確率は？',all:D2,pred:o=>o.a>o.b,exp:R(5,12),allTxt:'6×6',solFig:AP((a,b)=>a>b),listMax:0}),
+  enumP('u11c',{src:'＜定期テスト＞',q:'2つのサイコロを同時に投げるとき、出た目の<b>積が素数</b>になる確率は？',all:D2,pred:o=>isP(o.a*o.b),exp:R(1,6),allTxt:'6×6',solFig:AP((a,b)=>isP(a*b),(a,b)=>a*b),h1:'積が素数になるのは、一方が1で、もう一方が素数のとき。',h2:'1のサイコロと、素数（2,3,5）の組み合わせを数えましょう。'}),
+  enumP('u11d',{src:'＜定期テスト＞',q:'大小2つのサイコロを同時にふるとき、目の<b>和が3の倍数</b>になる確率は？',all:D2,pred:o=>(o.a+o.b)%3===0,exp:R(1,3),allTxt:'6×6',solFig:AP((a,b)=>(a+b)%3===0,sumTxt),h1:'和が3,6,9,12になる場合を表で数えます。'}),
+  enumP('u11e',{src:'＜定期テスト＞',q:'1〜20の整数を書いた20枚のカードから1枚ひくとき、<b>3の倍数または4の倍数</b>になる確率は？',all:cards(20),pred:o=>o.v%3===0||o.v%4===0,exp:R(1,2),listMax:12,h1:'3の倍数と4の倍数の両方に入る12を<b>2回数えない</b>ように注意！'}),
+  pBag('u11f',{r:3,w:5,mode:'simul',ev:'atleastW',names:['赤','白'],src:'＜定期テスト＞',exp:R(25,28)}),
+  pBag('u11g',{r:2,w:3,mode:'simul',ev:'mix',names:['男子','女子'],person:true,cnt:'人',verb:'選ぶ',nofig:true,stem:'男子2人、女子3人の中から、学級委員を2人選びます。',exp:R(3,5)}),
+  enumP('u11h',{src:'＜定期テスト＞',q:'1,2,3,4の数字が書かれた玉が4個入った袋から、玉を1個取り出して数字を調べ、<b>もどして</b>からもう1個取り出します。<b>1回目の数字が2回目の数字より大きくなる</b>確率は？',all:(()=>{const a=[];for(let i=1;i<=4;i++)for(let j=1;j<=4;j++)a.push({i,j,lab:`(${i},${j})`});return a})(),pred:o=>o.i>o.j,exp:R(3,8),allTxt:'4×4（もどすので16通り）',h1:'もどすので、1回目も2回目も4通り。全部で4×4＝16通り。'}),
+  enumP('u11i',{src:'＜定期テスト＞',q:'10円、50円、100円の3枚の硬貨を同時に投げるとき、<b>表が出た硬貨の金額の合計が100円以下</b>になる確率は？',all:(()=>coinsAll(3).map(o=>({...o,sum:[10,50,100].reduce((a,v,i)=>a+(o.h[i]?v:0),0)})))(),pred:o=>o.sum<=100,exp:R(5,8),allTxt:'左から10円・50円・100円。表を○、裏を×',h1:'8通りを樹形図で書き出し、表が出た硬貨の合計を1つずつ求めます。',h2:'合計が100円より大きくなるのは？（10＋100、50＋100、10＋50＋100）'}),
+  enumP('u11j',{src:'＜定期テスト＞',q:'正方形ABCDの頂点Aに石を置き、サイコロを2回投げます。出た目の<b>和だけ</b>、A→B→C→D→A…の向きに石を進めます。石が<b>頂点Bに止まる</b>確率は？',fig:{t:'sq'},all:D2,pred:o=>(o.a+o.b)%4===1,exp:R(2,9),allTxt:'6×6',solFig:AP((a,b)=>(a+b)%4===1,sumTxt),h1:'Aから進むと、1,5,9個進んだときにBに止まります（4で割って1あまる）。',h2:'和が5になる場合と、和が9になる場合を表で数えましょう。'})]);
+/* sol 内の src 表示用 */
+/* ===== 画面組み立て ===== */
+const idx=document.getElementById('index'),us=document.getElementById('units');let lastGrp='';
+U.forEach((u,i)=>{
+ if(u.grp!==lastGrp){const g=document.createElement('div');g.className='grp';g.textContent=u.grp;g.style.gridColumn='1/-1';idx.appendChild(g);lastGrp=u.grp}
+ const c=document.createElement('div');c.className='card';c.id='card_'+u.id;c.innerHTML=`<div class="no">${u.no}</div><div class="tt">${u.title}</div><div class="st">未挑戦</div>`;c.onclick=()=>showUnit(u.id);idx.appendChild(c);
+ const d=document.createElement('div');d.className='unit';d.id='unit_'+u.id;
+ d.innerHTML=`<button class="b sub back">← 単元一覧へ</button><h2>${u.no} ${u.title}</h2><div class="point">${u.point}</div>`;us.appendChild(d);
+ d._built=false;
+});
+function build(u){const d=document.getElementById('unit_'+u.id);if(d._built)return;d._built=true;
+ (u.demos||[]).forEach(k=>DEMO[k](d));
+ const exs=Array.isArray(u.ex)?u.ex:(u.ex?[u.ex]:[]);if(exs.length){const h=document.createElement('h3');h.textContent='【例題】ステップで見よう';d.appendChild(h);exs.forEach(e=>stepBox(d,e.title,e.steps,e.fig))}
+ const h2=document.createElement('h3');h2.textContent='練習問題　（ヒント1・2・3、解き方がついています）';d.appendChild(h2);
+ const box=document.createElement('div');d.appendChild(box);renderProblems(box,u.id,u.problems,u.lab||'練習');
+ d.querySelector('.back').onclick=()=>showIndex();
+ const obs=new MutationObserver(()=>refreshCard(u.id));obs.observe(box,{subtree:true,childList:true,characterData:true,attributes:true});}
+function refreshCard(id){const st=prog[id];if(!st)return;const u=U.find(x=>x.id===id);const n=Object.keys(st.done).length;const c=document.getElementById('card_'+id);const s=c.querySelector('.st');
+ s.textContent=n===u.problems.length?'✅ 全問正解！':`${n}／${u.problems.length}問 正解`;c.classList.toggle('done',n===u.problems.length)}
+function showUnit(id){document.getElementById('index').style.display='none';document.querySelectorAll('.unit').forEach(x=>x.classList.remove('on'));const u=U.find(x=>x.id===id);build(u);document.getElementById('unit_'+id).classList.add('on');scrollTo(0,0)}
+if(window.katex)kxWalk(document.body);
+function showIndex(){document.querySelectorAll('.unit').forEach(x=>x.classList.remove('on'));document.getElementById('index').style.display='grid';scrollTo(0,0)}
+</script></body></html>

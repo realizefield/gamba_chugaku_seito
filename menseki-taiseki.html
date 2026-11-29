@@ -437,8 +437,16 @@ U.push({id:'u4',no:'④',title:'おうぎ形の面積 S＝½ℓr と、円すい
 /* 単元5 */
 U.push({id:'u5',no:'⑤',title:'円すいの表面積と円柱の表面積',grp:'基本編',
  point:`<b class="t">ポイント</b><div><b>円柱</b>の表面積 ＝ <span class="red">側面（長方形）</span> ＋ <span class="blue">底面（円）×2</span></div><div class="eqn">側面積 ＝ （底面の円周 2πr）× 高さ</div><div><b>円すい</b>の表面積 ＝ <span class="red">側面 ½ℓr</span> ＋ <span class="blue">底面 πr²</span>　（ℓ＝底面の円周、r＝母線）</div>`,
- demos:['cylSurf'],
- ex:{title:'【例題】円柱の表面積（底面の半径3cm、高さ6cm）',fig:cylFig({r:3,h:6}),steps:['step1　底面の円周 ＝ 2π×3 ＝ 6π（側面の長方形の横の長さ）','step2　側面積 ＝ 6π×6 ＝ 36π','step3　底面積 ＝ π×3² ＝ 9π　これが2つ → 18π','step4　表面積 ＝ 36π＋18π ＝ <span class="red">54π cm²</span>']},
+ demos:['coneSurf','cylSurf'],
+ ex:[{title:'【例題1】円すいの表面積（底面の半径4cm、母線10cm）',fig:coneFig({r:4,h:9.2,l:10,hl:' ',hshow:false}),steps:[
+  'step1　円すいを切り開くと、<b>側面（おうぎ形）</b>と<b>底面（円）</b>の2つの図形になります。<div style="margin:6px 0">'+coneDevFig({l:10,th:144,rl:'4cm',thl:' '})+'</div>赤い線（おうぎ形の弧）が、底面の円のまわりにぴったり重なります。',
+  'step2　<b>目をつけるところ</b>：おうぎ形の<span class="red">弧の長さ ＝ 底面の円周</span>。<div class="eqn">ℓ＝2π×4＝<span class="red">8π</span> cm</div>',
+  'step3　側面積（おうぎ形）は S＝½ℓr。おうぎ形の半径は<b>母線の10cm</b>です（底面の4cmではありません！）。<div class="eqn">S＝½×8π×10＝<span class="blue">40π</span> cm²</div>',
+  'step4　底面積（円）は S＝πr²。こちらの半径は底面の<b>4cm</b>。<div class="eqn">S＝π×4²＝<span class="blue">16π</span> cm²</div>',
+  'step5　表面積 ＝ 側面積 ＋ 底面積<div class="eqn">40π＋16π＝<span class="red">56π cm²</span></div>',
+  'コツ（検算）：側面積は<b>「π × 母線 × 底面の半径」</b>でも出ます。π×10×4＝40π で、step3と同じになりました ✓'
+ ]},
+  {title:'【例題2】円柱の表面積（底面の半径3cm、高さ6cm）',fig:cylFig({r:3,h:6}),steps:['step1　底面の円周 ＝ 2π×3 ＝ 6π（側面の長方形の横の長さ）','step2　側面積 ＝ 6π×6 ＝ 36π','step3　底面積 ＝ π×3² ＝ 9π　これが2つ → 18π','step4　表面積 ＝ 36π＋18π ＝ <span class="red">54π cm²</span>']}],
  problems:[
  P({id:'u5a',q:'底面の半径2cm、母線4cmの<b>円すい</b>の表面積は？',fig:{t:'cone',r:2,h:3.5,l:4,hl:' ',hshow:false},v:R(12),pi:1,unit:'cm2',wrong:[8,16,4],hints:['👀 弧の長さ＝底面の円周＝2π×2＝4π。','側面 ½×4π×4、底面 π×2²','側面8π、底面4π。'],sol:['側面 ½×4π×4＝8π','底面 π×2²＝4π','合計12π']}),
  P({id:'u5b',q:'底面の半径6cm、母線12cmの<b>円すい</b>の表面積は？',fig:{t:'cone',r:6,h:10.4,l:12,hl:' ',hshow:false},v:R(108),pi:1,unit:'cm2',wrong:[72,36,144],hints:['👀 底面の円周は 2π×6＝12π。これが側面のおうぎ形の弧の長さです。','側面 ½×12π×12、底面 π×6²','側面は72π、底面は36π。たして…'],sol:['弧の長さ（底面の円周）＝2π×6＝12π','側面 ½×12π×12＝72π','底面 π×6²＝36π','合計 72π＋36π＝108π']}),
@@ -538,7 +546,7 @@ U.forEach((u,i)=>{
 });
 function build(u){const d=document.getElementById('unit_'+u.id);if(d._built)return;d._built=true;
  (u.demos||[]).forEach(k=>DEMO[k](d));
- if(u.ex){const h=document.createElement('h3');h.textContent='【例題】ステップで見よう';d.appendChild(h);stepBox(d,u.ex.title,u.ex.steps,u.ex.fig)}
+ const exs=Array.isArray(u.ex)?u.ex:(u.ex?[u.ex]:[]);if(exs.length){const h=document.createElement('h3');h.textContent='【例題】ステップで見よう';d.appendChild(h);exs.forEach(e=>stepBox(d,e.title,e.steps,e.fig))}
  const h2=document.createElement('h3');h2.textContent='練習問題　（ヒント1・2・3、解き方がついています）';d.appendChild(h2);
  const box=document.createElement('div');d.appendChild(box);renderProblems(box,u.id,u.problems,u.id==='u11'?'入試':'練習');
  d.querySelector('.back').onclick=()=>showIndex();

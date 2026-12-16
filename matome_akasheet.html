@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学まとめ（赤シート版） ─ 高校入試対策 パターン別赤シート＋4択</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--muted:#6b7a99;--border:#d8d3c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.85;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hdr{background:var(--ink);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:50;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-sub{font-size:.7em;opacity:.6;letter-spacing:.1em}
+.hdr-title{font-size:1.1em;font-weight:700}
+.wrap{max-width:780px;margin:0 auto;padding:16px 14px 60px}
+h2{font-size:1.1em;color:var(--blue);border-left:6px solid var(--gold);padding-left:10px;margin:18px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;overflow-x:auto}
+.btn{display:inline-block;border:none;border-radius:10px;padding:12px 18px;font-size:1em;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center;line-height:1.4}
+.btn-main{background:var(--blue);color:#fff}.btn-gold{background:var(--gold);color:#fff}.btn-red{background:var(--red);color:#fff}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--border)}
+.btn-block{display:block;width:100%;margin-bottom:10px}
+.btn-sm{padding:7px 12px;font-size:.88em}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row .btn{flex:1 1 200px}
+.chhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
+.chhead h2{margin:0;flex:1 1 260px}
+.chlink{font-size:.8em;color:var(--blue);font-weight:700;text-decoration:none;border:1px solid var(--blue);border-radius:16px;padding:2px 10px;white-space:nowrap}
+.kmk{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;font-size:.75em;padding:0 7px;margin-right:6px;vertical-align:middle}
+.kmk.A,.kmk.B{background:#8e44ad}
+.unit{display:flex;align-items:center;gap:12px;cursor:pointer}
+.unit:hover{border-color:var(--gold)}
+.unit-no{font-size:1.4em;font-weight:700;color:var(--gold);min-width:2em;text-align:center}
+.unit-body{flex:1}.unit-t{font-weight:700}.unit-s{font-size:.8em;color:var(--muted);line-height:1.5}
+.badge{font-size:.75em;border-radius:20px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.b-ok{background:#e3f4e8;color:var(--green)}.b-ng{background:#fde8e5;color:var(--red)}.b-no{background:#eee;color:var(--muted)}
+.pat{border-left:6px solid var(--blue)}
+.pat-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pat-lab{font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:0 8px;font-size:.85em;white-space:nowrap}
+.pat-t{font-weight:700;font-size:1.05em;flex:1 1 200px}
+.lv{font-size:.72em;border-radius:10px;padding:1px 8px;background:#eef2f8;color:var(--blue);white-space:nowrap}
+.pat-info{font-size:.82em;color:var(--muted);margin:2px 0 6px}
+.sec{font-weight:700;font-size:.9em;color:var(--gold);margin:10px 0 4px}
+.pts{margin:0 0 0 1.2em}.pts li{margin:0 0 8px}
+.pts .term{display:inline-block;background:#fde8e5;border:1px solid var(--red);color:var(--red);font-weight:700;border-radius:6px;font-size:.85em;padding:0 6px;margin-right:6px}
+.pts .t{display:inline-block;background:var(--gold);color:#fff;border-radius:6px;font-size:.8em;padding:0 6px;margin-right:6px}
+.pts li>svg{max-width:100%;height:auto}
+.exq{background:#f4f7fc;border-radius:8px;padding:8px 12px;margin:4px 0}
+.exq .no{font-size:.8em;font-weight:700;color:var(--blue)}
+.steps{list-style:none;margin:6px 0 0}.steps li{margin:4px 0}
+.stp{display:inline-block;background:var(--gold);color:#fff;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;font-size:.75em;margin-right:6px;vertical-align:middle}
+.ansl{font-weight:700;color:var(--green);margin-top:6px}
+.big{font-size:1.15em;text-align:center;margin:4px 0}
+.patlink{display:inline-block;margin-top:8px;font-size:.85em;font-weight:700;color:var(--gold);text-decoration:none;border:2px solid var(--gold);border-radius:20px;padding:3px 12px}
+/* 赤シート */
+.rs{color:var(--red);font-weight:700;border-radius:3px;padding:0 2px;cursor:pointer}
+.rsb{display:block;color:var(--red);border-radius:4px;padding:1px 4px;cursor:pointer}
+.sheetbox.closed .rs:not(.open),.sheetbox.closed .rsb:not(.open){color:transparent;background:#e2746a;user-select:none;-webkit-user-select:none}
+.sheetbox.closed .rs:not(.open) *,.sheetbox.closed .rsb:not(.open) *{visibility:hidden}
+.sheetbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px;position:sticky;top:58px;z-index:40;background:var(--paper);padding:6px 0}
+.sheetbar .small{flex:1 1 200px}
+/* 4択 */
+.q-card .q-no{font-weight:700;color:var(--gold);font-size:.9em}
+.q-unit{font-size:.75em;color:var(--muted)}
+.q-text{font-size:1.05em;font-weight:700;margin:2px 0 10px;line-height:1.7}
+.choice{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:1em;font-family:inherit;cursor:pointer;line-height:1.6;color:var(--ink)}
+.choice:hover:not(:disabled){border-color:var(--blue)}
+.choice .mk{font-weight:700;color:var(--blue);min-width:1.5em}
+.choice.sel{border-color:var(--blue);background:#e8eefb}
+.choice.right{border-color:var(--green);background:#e9f7ee}
+.choice.wrong{border-color:var(--red);background:#fdecea}
+.choice:disabled{cursor:default}
+.q-card.ok{border-left:6px solid var(--green)}.q-card.ng{border-left:6px solid var(--red)}
+.q-card.collapsed .q-text,.q-card.collapsed .choice,.q-card.collapsed .fb{display:none}
+.okline{display:none;color:var(--green);font-weight:700;cursor:pointer}
+.q-card.collapsed .okline{display:inline}
+.explain{background:#fffbe6;border-left:5px solid var(--gold);padding:10px 14px;border-radius:6px;margin:10px 0 4px}
+.verdict{font-weight:700;font-size:1.1em;margin-bottom:4px}
+.verdict.ok{color:var(--green)}.verdict.ng{color:var(--red)}
+.score{font-size:2.2em;font-weight:700;color:var(--blue);text-align:center}
+.small{font-size:.85em;color:var(--muted)}
+.note{font-size:.8em;color:var(--muted);margin-top:8px}
+.warn{color:var(--red);font-weight:700;text-align:center;margin-bottom:8px}
+.petal{position:fixed;top:-30px;z-index:200;pointer-events:none;will-change:transform;border-radius:100% 0 100% 0;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot))}}
+.katex{font-size:1.05em}
+.src{display:inline-block;font-size:.72em;color:var(--green);background:#e9f5ee;border:1px solid #b9dcc6;border-radius:12px;padding:0 8px;margin-left:6px;white-space:nowrap;vertical-align:middle;font-weight:700}
+.nyu{list-style:none;margin:4px 0 0}
+.gbbox{margin:6px 0 8px;padding:8px 10px;border:1.5px dashed #9bb7dd;border-radius:10px;background:#f4f8fe;font-size:.88em}
+.bsbox{background:#f3fbf5;border-color:#9fd3b0}.gbbox.bsbox .gbl{background:#2f8a4f}
+.mtbox{background:#f7f3fc;border-color:#c9b2e3}.gbbox.mtbox .gbl{background:#6b3fa0}
+.gbbox.hot{border:2px solid var(--gold);background:#fff8e6}
+.gbbox b{color:var(--blue)}.gbbox .gbl{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:.92em}
+.gbbox .gbc{font-size:.8em;opacity:.8;margin-right:4px}
+.bctag{display:inline-block;font-size:.7em;font-weight:700;color:#7a3db8;border:1.5px solid #7a3db8;border-radius:10px;padding:0 7px;margin-left:6px;vertical-align:middle}
+details.bcwrap{margin:10px 0;border:2px dashed #c9b2e3;border-radius:12px;padding:8px 12px;background:#faf7fd}
+details.bcwrap>summary{cursor:pointer;font-weight:700;color:#7a3db8}
+.star{color:#d48a00;font-weight:700;margin-right:2px}
+details.more{margin:8px 0 0;border:1px dashed var(--border);border-radius:10px;padding:6px 10px;background:#fafafa}
+details.more summary{cursor:pointer;font-weight:700;font-size:.9em;color:#555}
+.mdbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mdbtns .btn.on{outline:3px solid #d48a00}
+.nyu li{border-top:1px dashed var(--border);padding:8px 0 6px}
+.nyu .qn{display:inline-block;min-width:2.2em;font-weight:700;color:var(--blue);font-size:.85em}
+.nyu .na{margin:2px 0 0 2.2em;font-size:.95em}
+.nyu .how{margin:2px 0 0 2.2em;font-size:.85em;color:#555}
+.nyu .how .rs,.nyu .how .rsb{font-weight:400}
+.mkrow{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.mkb{font-family:inherit;font-size:.72em;border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:14px;padding:1px 8px;cursor:pointer}
+.mkb.mkx.on{background:#fde8e5;border-color:var(--red);color:var(--red);font-weight:700}
+.mkb.mkw.on{background:#fff4d6;border-color:var(--gold);color:#9a6b00;font-weight:700}
+.wbtn{font-family:inherit;font-size:.75em;border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:14px;padding:1px 10px;cursor:pointer;margin:2px 0 4px}
+.wbtn.on{background:#fff4d6;border-color:var(--gold);color:#9a6b00;font-weight:700}
+.rvcard{border-left:6px solid var(--gold)}
+.howtog{font-size:.75em;margin-left:6px;color:var(--muted);cursor:pointer;text-decoration:underline}
+.lv.lv1{background:#e3f4e8;color:var(--green)}.lv.lv2{background:#eef2f8;color:var(--blue)}.lv.lv3{background:#fde8e5;color:var(--red)}
+@media print{.hdr,.btn,.noprint,.patlink{display:none!important}body{background:#fff;font-size:11pt}.card{break-inside:avoid;border:1px solid #999}}
+</style>
+</head>
+<body>
+<div class="hdr"><div class="hdr-sub">江原予備校 GAMBA ／ 高校入試対策</div><div class="hdr-title">📘 数学まとめ（赤シート版）</div></div>
+<div class="wrap" id="app"></div>
+<script>
+const CHAPTERS=[{"key": "m1", "sec": "まとめ①", "name": "約数の個数・平方根を整数にする n", "emoji": "🔢", "groups": [{"t": "1. 素数・素因数分解", "pats": [{"id": "a1", "t": "約数の個数", "lv": "標準", "info": "$x^l\\times y^m\\times z^n$ の約数は $(l+1)(m+1)(n+1)$ 個", "pts": ["素数…1 より大きい整数で、1 と<span class=\"rs\">自分自身</span>以外に約数をもたない数（1 は素数ではない）。", "$p^m$ の約数は $1,\\ p,\\ p^2,\\ \\cdots,\\ p^m$ の<span class=\"rs\">$(m+1)$ 個</span>。", "【重要】$x^l\\times y^m\\times z^n$（$x,y,z$ は異なる素数）の約数の個数は <span class=\"rs\">$(l+1)(m+1)(n+1)$</span> 個。", "例）$360=2^3\\times3^2\\times5$ → $(3+1)(2+1)(1+1)=$<span class=\"rs\">$24$</span> 個"], "ex": [{"no": "例題　<span class=\"src\">立命館高校</span>", "stem": "$90$ の約数は全部でいくつあるか。", "steps": ["$90=3^2\\times2\\times5$", "$3^2\\times2^1\\times5^1$ と考える", "$(2+1)\\times(1+1)\\times(1+1)=12$"], "ans": "$12$ 個"}], "nyu": [{"q": "$15$ の約数の個数を求めよ。", "src": "山口県", "a": "$4$ 個", "how": "$15=3^1\\times5^1$ → $(1+1)(1+1)=4$", "n": 1, "rk": 2}, {"q": "$720$ と $5400$ の最大公約数は（ア）で、公約数の個数は（イ）である。", "src": "帝塚山高校", "a": "ア $360$、イ $24$", "how": "最大公約数 $360=2^3\\times3^2\\times5$。公約数は最大公約数の約数なので $(3+1)(2+1)(1+1)=24$", "n": 2, "rk": 1}, {"q": "$48$ と $60$ の公約数は全部で何個あるか。", "src": "富山県", "a": "$6$ 個", "how": "最大公約数 $12=2^2\\times3$ → $(2+1)(1+1)=6$", "n": 3, "rk": 1}], "qs": [{"stem": "$360=2^3\\times3^2\\times5$ の約数の個数は？", "c": ["$24$ 個", "$6$ 個", "$30$ 個", "$12$ 個"], "exp": "$(3+1)(2+1)(1+1)=24$ 個です。"}], "bc": false, "kl": "§1④", "lab": "①", "gb": []}, {"id": "a2", "t": "ある数の2乗にする $n$", "lv": "標準", "info": "2乗になっていない素因数をかける（わる）", "pts": ["素因数分解して、<span class=\"rs\">指数が奇数の素因数</span>（2乗になっていない部分）を見つける。", "それを<span class=\"rs\">かける</span>（または<span class=\"rs\">わる</span>）と、ある整数の2乗になる。", "例）$12=2^2\\times3$ → $3$ をかけると $36=6^2$"], "ex": [{"no": "例題", "stem": "$24\\times n$ がある整数の2乗になるような自然数 $n$ の最小の値を求めよ。", "steps": ["$24=2^3\\times3=2^2\\times2\\times3$", "2乗になっていないのは $2\\times3$", "$n=2\\times3$"], "ans": "$6$"}], "nyu": [{"q": "正の整数 $a$ と $56$ の積が、ある整数の2乗になる。このような $a$ のうち最も小さいものを求めよ。", "src": "香川県", "a": "$14$", "how": "$56=2^2\\times2\\times7$ → $a=2\\times7=14$", "n": 1, "rk": 2}, {"q": "$60$ にできるだけ小さい自然数をかけて、ある数の平方にしたい。どんな数をかければよいか。", "src": "熊本県", "a": "$15$", "how": "$60=2^2\\times3\\times5$ → $3\\times5=15$", "n": 2, "rk": 1}, {"q": "$294$ をできるだけ小さい自然数でわって、ある整数の2乗になるようにしたい。どんな自然数でわればよいか。", "src": "山形県", "a": "$6$", "how": "$294=7^2\\times2\\times3$ → $2\\times3=6$ でわる", "n": 3, "rk": 1}, {"q": "$360\\times n=x^3$ を成り立たせるような自然数 $n$ の最小の値を求めよ。", "src": "数学まとめ①", "a": "$75$", "how": "$360=2^3\\times3^2\\times5$。3乗にするには $3\\times5^2=75$ をかける", "n": 4, "rk": 1}, {"q": "$\\dfrac{360}{n}$ がある整数 $x$ の2乗になるような自然数 $n$ の最小の値を求めよ。", "src": "数学まとめ①", "a": "$10$", "how": "$360=2^2\\times3^2\\times2\\times5$ → $2\\times5=10$ でわる", "n": 5, "rk": 1}], "qs": [{"stem": "$56\\times a$ が整数の2乗になる最小の $a$ は？", "c": ["$14$", "$7$", "$2$", "$28$"], "exp": "$56=2^2\\times2\\times7$ なので $a=14$ です。"}], "bc": false, "kl": "§1②", "lab": "②", "gb": []}]}, {"t": "2. 平方根を整数にする", "pats": [{"id": "a3", "t": "√ が自然数になる $x$", "lv": "標準", "info": "$\\sqrt{12x}$ → $12x$ を「2乗の積」にする", "pts": ["$\\sqrt{\\bigcirc^2\\triangle^2}=\\bigcirc\\triangle$ なので、√ の中が<span class=\"rs\">2乗の積</span>になればよい。", "$\\sqrt{12x}=\\sqrt{2^2\\times3\\times x}$ → じゃまな <span class=\"rs\">$3$</span> を $x$ で消す。", "$\\sqrt{a-x}$ が自然数 → $a-x$ が <span class=\"rs\">$1,\\ 4,\\ 9,\\ 16,\\ \\cdots$</span>（平方数）になる $x$ をさがす。"], "ex": [{"no": "例題", "stem": "(1) $\\sqrt{12x}$ が自然数となる整数 $x$ のうち、最小のものを求めよ。<br>(2) $\\sqrt{\\dfrac{12}{x}}$ が自然数となる整数 $x$ のうち、最小のものを求めよ。", "steps": ["$12=2^2\\times3$", "(1) $\\sqrt{2^2\\times3\\times x}$ → $x=3$", "(2) $\\sqrt{\\dfrac{2^2\\times3}{x}}$ → $x=3$"], "ans": "(1) $x=3$　(2) $x=3$"}], "nyu": [{"q": "$\\sqrt{420x}$ が自然数となる $x$ のうち、最小の整数を求めよ。", "src": "数学まとめ①", "a": "$x=105$", "how": "$420=2^2\\times3\\times5\\times7$ → $x=3\\times5\\times7=105$", "n": 1, "rk": 2}, {"q": "$\\sqrt{\\dfrac{48}{x}}$ が自然数となるような整数 $x$ の値（最小）を求めよ。", "src": "数学まとめ①", "a": "$x=3$", "how": "$48=2^4\\times3$ → $3$ でわる", "n": 2, "rk": 1}, {"q": "$\\sqrt{5-x}$ が自然数となるような自然数 $x$ の値をすべて求めよ。", "src": "数学まとめ①", "a": "$x=1,\\ 4$", "how": "$5-x=1$ のとき $x=4$、$5-x=4$ のとき $x=1$", "n": 3, "rk": 1}, {"q": "$\\sqrt{4(12-x)}$ が自然数となるような自然数 $x$ の値をすべて求めよ。", "src": "数学まとめ①", "a": "$x=3,\\ 8,\\ 11$", "how": "$\\sqrt{4(12-x)}=2\\sqrt{12-x}$。$12-x=1,\\ 4,\\ 9$ → $x=11,\\ 8,\\ 3$", "n": 4, "rk": 1}], "qs": [{"stem": "$\\sqrt{12x}$ が自然数となる最小の $x$ は？", "c": ["$3$", "$12$", "$2$", "$6$"], "exp": "$12x=2^2\\times3\\times x$ なので $x=3$ です。"}], "bc": true, "kl": "§6③", "lab": "③", "gb": []}]}]}, {"key": "m2", "sec": "まとめ②", "name": "整数の問題・ベン図・倍数の個数", "emoji": "🧮", "groups": [{"t": "1. 整数の問題", "pats": [{"id": "b1", "t": "末尾に並ぶ 0 の個数", "lv": "発展", "info": "$2\\times5$ の組の数＝5 の因数の数", "pts": ["0 が1つ増えるのは <span class=\"rs\">$2\\times5$</span> があるとき。", "2 の倍数の方が多いので、<span class=\"rs\">5 の因数の個数</span>を数えればよい。", "$25=5^2$ の倍数には 5 が2つ入っている → <span class=\"rs\">5 の倍数の個数＋25 の倍数の個数</span>（＋125 の倍数…）"], "ex": [{"no": "例題", "stem": "1 から 50 までの自然数の積 $1\\times2\\times3\\times\\cdots\\times50$ を計算したとき、その末尾には 0 がいくつ並ぶか。", "steps": ["5 の倍数：$50\\div5=10$ 個", "25 の倍数：$50\\div25=2$ 個", "$10+2=12$"], "ans": "$12$ 個"}], "nyu": [{"q": "1 から 30 までの自然数の積を計算したとき、その末尾には 0 がいくつ並ぶか。", "src": "大阪教育大附属高校", "a": "$7$ 個", "how": "5 の倍数 $30\\div5=6$、25 の倍数 $1$ → $6+1=7$", "n": 1, "rk": 2}, {"q": "1 から 100 までの自然数をすべてかけてできる数は、下何桁に 0 が並ぶか。", "src": "早稲田実業高等部", "a": "$24$ 個", "how": "5 の倍数 $20$、25 の倍数 $4$ → $24$", "n": 2, "rk": 1}], "qs": [{"stem": "1 から 50 までの積の末尾の 0 の個数は？", "c": ["$12$ 個", "$10$ 個", "$5$ 個", "$25$ 個"], "exp": "5 の倍数 10 個＋25 の倍数 2 個＝12 個です。"}], "bc": true, "lab": "①", "gb": []}]}, {"t": "2. ベン図・倍数の個数", "pats": [{"id": "b2", "t": "ベン図の使い方", "lv": "基礎", "info": "重なり部分を先に書く", "pts": ["2つの集まりを円で表し、<span class=\"rs\">重なっている部分</span>を先に書きこむ。", "「〜だけ」＝全体の人数－<span class=\"rs\">重なり</span>。", "どちらでもない＝全体－（Aだけ＋重なり＋Bだけ）。"], "ex": [{"no": "例題", "stem": "40 人のクラスでアンケートをとった。海に行きたい人は 18 人、山に行きたい人は 10 人、どちらも行きたい人は 4 人いた。どちらにも行きたくない人は何人いるか。", "steps": ["海だけ：$18-4=14$ 人", "山だけ：$10-4=6$ 人", "海または山：$14+4+6=24$ 人", "$40-24=16$"], "ans": "$16$ 人"}], "nyu": [{"q": "50 以下の自然数のうちで、7 の倍数であって、3 の倍数でないものは何個あるか。", "src": "香川県", "a": "$5$ 個", "how": "7 の倍数 $50\\div7=7$…1 → 7 個。3 でも 7 でもわり切れる（21 の倍数）は 2 個。$7-2=5$", "n": 1, "rk": 2}], "qs": [{"stem": "40人中、海18人・山10人・両方4人。どちらでもない人は？", "c": ["$16$ 人", "$12$ 人", "$8$ 人", "$20$ 人"], "exp": "$14+4+6=24$、$40-24=16$ 人です。"}], "bc": false, "lab": "②", "gb": []}, {"id": "b3", "t": "倍数の個数の求め方", "lv": "標準", "info": "1〜$n$ の $a$ の倍数は $n\\div a$ の商", "pts": ["1 から $n$ までの $a$ の倍数の個数は <span class=\"rs\">$n\\div a$ の商</span>。", "100 以上 200 以下 → （1〜200 の個数）－（1〜<span class=\"rs\">99</span> の個数）。1〜100 をひかないこと！", "2けたの数 → （1〜99）－（1〜9）。2けたの数は全部で <span class=\"rs\">$90$</span> 個。", "「3 でも 5 でもわり切れる」＝<span class=\"rs\">15 の倍数</span>（最小公倍数）。"], "ex": [{"no": "例題　<span class=\"src\">広島大附高校</span>", "stem": "2けたの 7 の倍数は全部でいくつあるか。", "steps": ["1〜99：$99\\div7=14$…1 → 14 個", "1〜9：$9\\div7=1$…2 → 1 個", "$14-1=13$"], "ans": "$13$ 個"}], "nyu": [{"q": "100 以上 200 以下の自然数のうちで、4 の倍数はいくつあるか。", "src": "福岡県", "a": "$26$ 個", "how": "$200\\div4=50$、$99\\div4=24$…3 → $50-24=26$", "n": 1, "rk": 2}, {"q": "2けたの整数で、① 3 でわり切れるものは［ア］個、② 5 でわり切れるものは［イ］個、③ 3 でも 5 でもわり切れるものは［ウ］個、④ 3 でも 5 でもわり切れないものは［エ］個である。", "src": "慶應義塾高校 改題", "a": "ア $30$　イ $18$　ウ $6$　エ $48$", "how": "① $33-3=30$　② $19-1=18$　③ 15 の倍数 $6$ 個　④ 3 か 5 でわり切れるのは $30+18-6=42$ 個。$90-42=48$", "n": 2, "rk": 1}], "qs": [{"stem": "1 から 100 までの 3 の倍数の個数は？", "c": ["$33$ 個", "$34$ 個", "$30$ 個", "$3$ 個"], "exp": "$100\\div3=33$…1 なので 33 個です。"}], "bc": false, "lab": "③", "gb": []}]}]}, {"key": "m3", "sec": "まとめ③", "name": "文字式・文章題まとめ", "emoji": "📝", "groups": [{"t": "1. 注意すべき文字式", "pats": [{"id": "c1", "t": "濃度・平均を文字で表す", "lv": "標準", "info": "食塩＝食塩水×$\\frac{a}{100}$、合計点＝平均×人数", "pts": ["食塩の量＝食塩水の量×<span class=\"rs\">$\\dfrac{a}{100}$</span>。濃度＝$\\dfrac{食塩}{食塩水}\\times$<span class=\"rs\">$100$</span>（これを忘れない！）", "合計点＝<span class=\"rs\">平均点×人数</span>。平均点＝合計点÷人数。"], "ex": [{"no": "例題", "stem": "濃度 $a$% の食塩水 300 g と、$b$% の食塩水 200 g を混ぜた。500 g の食塩水の濃度を $a,\\ b$ を使って表せ。", "steps": ["食塩：$\\dfrac{a}{100}\\times300+\\dfrac{b}{100}\\times200=3a+2b$", "濃度：$\\dfrac{3a+2b}{500}\\times100$"], "ans": "$\\dfrac{3a+2b}{5}$ %"}], "nyu": [{"q": "濃度 $a$% の食塩水 100 g、$b$% の食塩水 200 g、$c$% の食塩水 300 g を混ぜた。600 g の食塩水の濃度を表せ。", "src": "数学まとめ③", "a": "$\\dfrac{a+2b+3c}{6}$ %", "how": "食塩は $a+2b+3c$（g）。$\\dfrac{a+2b+3c}{600}\\times100$", "n": 1, "rk": 2}, {"q": "男子 $m$ 人の平均点は $a$ 点、女子 $n$ 人の平均点は $b$ 点。クラスの平均点を表せ。", "src": "数学まとめ③", "a": "$\\dfrac{am+bn}{m+n}$ 点", "how": "合計点 $am+bn$ を人数 $m+n$ でわる", "n": 2, "rk": 1}, {"q": "男子 $m$ 人、女子 $n$ 人のクラスの平均点は $a$ 点、男子の平均点は $b$ 点。女子の平均点を表せ。", "src": "数学まとめ③", "a": "$\\dfrac{am-bm+an}{n}$ 点", "how": "女子の合計点＝$a(m+n)-bm$。これを $n$ でわる", "n": 3, "rk": 1}], "qs": [{"stem": "$a$% の食塩水 300 g に含まれる食塩は？", "c": ["$3a$ g", "$300a$ g", "$\\frac{a}{3}$ g", "$30a$ g"], "exp": "$300\\times\\frac{a}{100}=3a$ g です。"}], "bc": true, "lab": "①", "gb": []}]}, {"t": "2. 文章題（連立方程式・一次方程式）", "pats": [{"id": "c2", "t": "時間と距離", "lv": "標準", "info": "道のりの式と時間の式", "pts": ["①（道のりの合計）の式 と ②（<span class=\"rs\">時間の合計</span>）の式 をつくる。", "時間＝<span class=\"rs\">道のり÷速さ</span>。分数の式は分母の最小公倍数をかける。", "1時間36分＝$1\\dfrac{36}{60}=$<span class=\"rs\">$\\dfrac85$</span> 時間 のように単位をそろえる。"], "ex": [{"no": "例題", "stem": "峠をはさんで 7 km 離れた地点A、Bがある。Aから峠まで時速 3 km、峠からBまで時速 5 km で歩くと、2 時間で着いた。Aから峠、峠からBの道のりを求めよ。", "steps": ["$x+y=7$", "$\\dfrac{x}{3}+\\dfrac{y}{5}=2$ → $5x+3y=30$", "$5x+5y=35$ からひく：$2y=5$", "$y=2.5$、$x=4.5$"], "ans": "Aから峠 $4.5$ km、峠からB $2.5$ km"}], "nyu": [{"q": "A地から 7 km はなれたB地へ行くのに、途中のP地までは時速 4 km、P地からB地までは時速 5 km で歩いたら、全体で1時間36分かかった。AP、PB の道のりを求めよ。", "src": "数学まとめ③", "a": "AP $4$ km、PB $3$ km", "how": "$x+y=7$、$\\frac{x}{4}+\\frac{y}{5}=\\frac85$ → $5x+4y=32$ → $x=4$、$y=3$", "n": 1, "rk": 2}], "qs": [{"stem": "時速 3 km で $x$ km 歩く時間は？", "c": ["$\\frac{x}{3}$ 時間", "$3x$ 時間", "$\\frac{3}{x}$ 時間", "$x-3$ 時間"], "exp": "時間＝道のり÷速さ です。"}], "bc": false, "kl": "§12⑤", "lab": "②", "gb": []}, {"id": "c3", "t": "鉄橋とトンネル", "lv": "発展", "info": "鉄橋＋列車、トンネル－列車", "pts": ["渡り始めて渡り終わる：走る距離＝<span class=\"rs\">鉄橋（トンネル）＋列車の長さ</span>。", "トンネルに入り終わってから出始める（かくれている）：<span class=\"rs\">トンネル－列車の長さ</span>。", "すれちがい：<span class=\"rs\">速さの和</span>で長さの和を進む。追い越し：<span class=\"rs\">速さの差</span>で長さの和を進む。"], "ex": [{"no": "例題", "stem": "600 m の鉄橋を渡り始めて渡り終わるまで 40 秒、同じ速さで 1400 m のトンネルに入り始めて出てしまうまで 1 分 20 秒かかった。秒速 $x$ m、長さ $y$ m を求めよ。", "steps": ["$600+y=40x$", "$1400+y=80x$", "ひく：$800=40x$ → $x=20$", "$y=200$"], "ans": "秒速 $20$ m、長さ $200$ m"}], "nyu": [{"q": "1260 m の鉄橋を渡り始めてから渡り終わるまでに 60 秒、同じ速さで 2010 m のトンネルに入り始めてから出てしまうまでに 1 分 30 秒かかった。列車の時速と長さを求めよ。", "src": "数学まとめ③", "a": "時速 $90$ km、長さ $240$ m", "how": "$1260+y=60x$、$2010+y=90x$ → $x=25$、$y=240$", "n": 1, "rk": 2}, {"q": "550 m の鉄橋を渡り始めてから渡り終わるまでに 30 秒、650 m のトンネルに入り終わってから出始めるまでに 20 秒かかった。速さと長さを求めよ。", "src": "数学まとめ③", "a": "秒速 $24$ m、長さ $170$ m", "how": "$550+y=30x$、$650-y=20x$ → たすと $1200=50x$", "n": 2, "rk": 1}, {"q": "720 m の鉄橋を渡るのに 45 秒、780 m のトンネルに入ってしまってから出始めるまで 30 秒かかった。速さと長さを求めよ。", "src": "数学まとめ③", "a": "秒速 $20$ m、長さ $180$ m", "how": "$720+y=45x$、$780-y=30x$ → $1500=75x$", "n": 3, "rk": 1}, {"q": "長さ 120 m の列車Aと 80 m の列車Bが反対向きにすれちがうのに 4 秒、同じ向きでAがBを追い越すのに 20 秒かかった。A、Bの時速を求めよ。", "src": "数学まとめ③", "a": "A 時速 $108$ km、B 時速 $72$ km", "how": "$(x+y)\\times4=200$、$(x-y)\\times20=200$ → $x=30$、$y=20$（m/秒）", "n": 4, "rk": 1}], "qs": [{"stem": "トンネルに入り終わってから出始めるまでに走る距離は？", "c": ["トンネル−列車の長さ", "トンネル＋列車の長さ", "トンネルの長さ", "列車の長さ"], "exp": "列車全体がかくれている間なので、トンネルから列車の長さをひきます。"}], "bc": true, "kl": "§12⑨", "lab": "③", "gb": []}, {"id": "c4", "t": "池の周りの追いつき", "lv": "発展", "info": "反対向き＝和で1周、同じ向き＝差で1周", "pts": ["反対向きに回って出会う：<span class=\"rs\">道のりの和＝1周</span>。", "同じ向きに回って追いつく：<span class=\"rs\">道のりの差＝1周</span>（覚えましょう！）"], "ex": [{"no": "例題", "stem": "周囲 1200 m の池を、A君とB君が同じところから反対向きに走ると 4 分後に出会い、同じ向きに走るとAがBに追いつくのに 20 分かかった。2人の速さを求めよ。", "steps": ["$4x+4y=1200$ → $x+y=300$", "$20x-20y=1200$ → $x-y=60$", "$x=180$、$y=120$"], "ans": "A 分速 $180$ m、B 分速 $120$ m"}], "nyu": [{"q": "周囲 2 km の池を、Aは自転車、Bは徒歩で反対向きにまわると 10 分で出会い、同じ向きにまわるとAはBに 50 分で追いつく。2人の分速を求めよ。", "src": "数学まとめ③", "a": "A $120$ m、B $80$ m", "how": "$x+y=200$、$x-y=40$", "n": 1, "rk": 2}], "qs": [{"stem": "同じ向きに回って追いつくとき、2人の道のりの差は？", "c": ["1周分", "半周分", "0", "2周分"], "exp": "追いつくまでの差は1周分です。"}], "bc": true, "kl": "§12⑩", "lab": "④", "gb": []}, {"id": "c5", "t": "時計の針の追いつき", "lv": "発展", "info": "長針 $6^\\circ$／分、短針 $0.5^\\circ$／分", "pts": ["長針は1分に<span class=\"rs\">$6^\\circ$</span>、短針は1分に<span class=\"rs\">$0.5^\\circ$</span>動く。", "$n$ 時ちょうどの短針は、12 時から<span class=\"rs\">$30n^\\circ$</span>の位置。", "$x$ 分後の位置：長針 $6x$、短針 $30n+0.5x$ で方程式をつくる。"], "ex": [{"no": "例題", "stem": "現在午後2時ちょうどである。長針と短針が重なるのは2時何分か。", "steps": ["2時の短針は $60^\\circ$ の位置", "$6x=60+0.5x$", "$5.5x=60$ → $x=\\dfrac{120}{11}$"], "ans": "2時 $10\\dfrac{10}{11}$ 分"}], "nyu": [{"q": "現在午後3時である。短針と長針が $180^\\circ$ はなれるのは、午後3時何分か。", "src": "数学まとめ③", "a": "3時 $\\dfrac{540}{11}$ 分（$49\\dfrac{1}{11}$ 分）", "how": "$6x-(90+0.5x)=180$ → $5.5x=270$", "n": 1, "rk": 2}], "qs": [{"stem": "短針は1分間に何度動く？", "c": ["$0.5^\\circ$", "$6^\\circ$", "$30^\\circ$", "$1^\\circ$"], "exp": "1時間で $30^\\circ$ なので1分で $0.5^\\circ$ です。"}], "bc": true, "kl": "§12⑪", "lab": "⑤", "gb": []}, {"id": "c6", "t": "食塩水（加える・食塩を加える・蒸発）", "lv": "標準", "info": "混ぜる前の食塩＝混ぜた後の食塩", "pts": ["（左辺の食塩の量）＝（右辺の食塩の量）を<span class=\"rs\">常に考える</span>！", "食塩を加える：左辺に <span class=\"rs\">$+x$</span>、全体も $+x$。", "水を蒸発：<span class=\"rs\">食塩は変わらない</span>、全体だけ $-x$（ここがポイント！）", "両辺に $100$ をかけて分数を消す。"], "ex": [{"no": "例題", "stem": "12% の食塩水 200 g に 4% の食塩水を加えて 6% の食塩水にするには、4% の食塩水を何 g 加えればよいか。", "steps": ["$200\\times\\dfrac{12}{100}+x\\times\\dfrac{4}{100}=(200+x)\\times\\dfrac{6}{100}$", "$2400+4x=1200+6x$", "$x=600$"], "ans": "$600$ g"}], "nyu": [{"q": "8% の食塩水 300 g に 3% の食塩水を加えて 6% にしたい。何 g 加えればよいか。", "src": "数学まとめ③", "a": "$200$ g", "how": "$2400+3x=1800+6x$", "n": 1, "rk": 2}, {"q": "15% の食塩水 80 g に何 g の食塩を加えると 20% になるか。", "src": "数学まとめ③", "a": "$5$ g", "how": "$1200+100x=1600+20x$", "n": 2, "rk": 1}, {"q": "8% の食塩水 1350 g に食塩を加えて 10% にしたい。食塩は何 g 必要か。", "src": "数学まとめ③", "a": "$30$ g", "how": "$10800+100x=13500+10x$", "n": 3, "rk": 1}, {"q": "8% の食塩水 300 g の水を蒸発させて 12% にしたい。何 g 蒸発させればよいか。", "src": "数学まとめ③", "a": "$100$ g", "how": "$300\\times8=(300-x)\\times12$", "n": 4, "rk": 1}, {"q": "8% の食塩水 200 g の水を蒸発させて 10% にしたい。何 g 蒸発させればよいか。", "src": "数学まとめ③", "a": "$40$ g", "how": "$1600=(200-x)\\times10$", "n": 5, "rk": 1}], "qs": [{"stem": "水を蒸発させても変わらないものは？", "c": ["食塩の量", "食塩水の量", "濃度", "水の量"], "exp": "食塩の量は変わりません。"}], "bc": false, "kl": "§12⑦", "lab": "⑥", "gb": []}, {"id": "c7", "t": "食塩水（連立方程式）", "lv": "標準", "info": "量の式＋食塩の式", "pts": ["① <span class=\"rs\">食塩水の量</span>の式：$x+y=$ 全体", "② <span class=\"rs\">食塩の量</span>の式：$\\dfrac{a}{100}x+\\dfrac{b}{100}y=$ 全体$\\times\\dfrac{c}{100}$"], "ex": [{"no": "例題", "stem": "8%、15% の食塩水を混ぜて 10% の食塩水を 700 g 作りたい。それぞれ何 g 混ぜればよいか。", "steps": ["$x+y=700$", "$8x+15y=7000$", "$y=200$、$x=500$"], "ans": "8% を $500$ g、15% を $200$ g"}], "nyu": [{"q": "10% の食塩水と 6% の食塩水を混ぜて 8% の食塩水を 300 g 作りたい。それぞれ何 g 混ぜればよいか。", "src": "数学まとめ③", "a": "$150$ g ずつ", "how": "$x+y=300$、$10x+6y=2400$", "n": 1, "rk": 2}], "qs": [{"stem": "10% を $x$ g、6% を $y$ g で 8% を 300 g。食塩の式は？", "c": ["$\\frac{10}{100}x+\\frac{6}{100}y=24$", "$10x+6y=8$", "$x+y=24$", "$\\frac{10}{100}x+\\frac{6}{100}y=300$"], "exp": "全体の食塩は 300×0.08＝24 g です。"}], "bc": false, "kl": "§12⑧", "lab": "⑦", "gb": []}, {"id": "c8", "t": "生徒数の増減", "lv": "標準", "info": "増えた人数の式＋昨年の合計の式", "pts": ["昨年の男子 $x$、女子 $y$ とおく（<span class=\"rs\">昨年</span>を文字にする）。", "増減の式：$\\dfrac{8}{100}x-\\dfrac{5}{100}y=$<span class=\"rs\">全体で増えた人数</span>。", "今年の人数＝昨年×$(1+\\dfrac{8}{100})$ のように最後に計算する。"], "ex": [{"no": "例題　<span class=\"src\">山形県</span>", "stem": "ある中学校の今年の生徒数は 425 人で、昨年度と比べると男子は 8% 増加、女子は 5% 減少し、全体で 5 人増えた。今年度の男子、女子の人数を求めよ。", "steps": ["昨年は $425-5=420$ 人：$x+y=420$", "$\\dfrac{8}{100}x-\\dfrac{5}{100}y=5$ → $8x-5y=500$", "$x=200$、$y=220$", "今年：$200\\times1.08=216$、$220\\times0.95=209$"], "ans": "男子 $216$ 人、女子 $209$ 人"}], "nyu": [{"q": "去年の全校生徒数は 490 人。今年は男子が 5%、女子が 6% 増えて、全体で 27 人増えた。今年の男子、女子の人数を求めよ。", "src": "福島県", "a": "男子 $252$ 人、女子 $265$ 人", "how": "$x+y=490$、$5x+6y=2700$ → $x=240$、$y=250$", "n": 1, "rk": 2}, {"q": "昨年度の生徒数は 1350 人。今年は男子が 12% 増え、女子が 6% 減ったので、全体では 4% 増えた。今年の男子、女子の人数を求めよ。", "src": "数学まとめ③", "a": "男子 $840$ 人、女子 $564$ 人", "how": "増えた人数 $54$。$x+y=1350$、$12x-6y=5400$ → $x=750$、$y=600$", "n": 2, "rk": 1}], "qs": [{"stem": "昨年の男子 200 人が 8% 増えた。今年の男子は？", "c": ["$216$ 人", "$208$ 人", "$16$ 人", "$280$ 人"], "exp": "$200\\times1.08=216$ 人です。"}], "bc": false, "kl": "§12④", "lab": "⑧", "gb": []}, {"id": "c9", "t": "解から $a,\\ b$ を求める", "lv": "標準", "info": "解を代入して $a,\\ b$ の連立方程式へ", "pts": ["解 $x,\\ y$ は式を成り立たせる → 式に<span class=\"rs\">代入</span>する。", "できた $a,\\ b$ の式を<span class=\"rs\">連立方程式</span>として解く。"], "ex": [{"no": "例題", "stem": "連立方程式 $\\begin{cases}ax+by=8\\\\bx+ay=7\\end{cases}$ の解が $x=1,\\ y=2$ となるように、$a,\\ b$ の値を求めよ。", "steps": ["代入：$a+2b=8$、$2a+b=7$", "1つ目×2 からひく：$3b=9$ → $b=3$", "$a=2$"], "ans": "$a=2,\\ b=3$"}], "nyu": [{"q": "連立方程式 $\\begin{cases}2ax+by=8\\\\-ax+3by=10\\end{cases}$ の解が $x=2,\\ y=1$ になるように $a,\\ b$ を求めよ。", "src": "数学まとめ③", "a": "$a=1,\\ b=4$", "how": "$4a+b=8$、$-2a+3b=10$", "n": 1, "rk": 2}, {"q": "連立方程式 $\\begin{cases}3x-y=13\\\\ax+y=7\\end{cases}$ の解が $x=4,\\ y=b$ のとき、$a,\\ b$ を求めよ。", "src": "宮崎県", "a": "$a=2,\\ b=-1$", "how": "$12-b=13$ → $b=-1$。$4a-1=7$ → $a=2$", "n": 2, "rk": 1}], "qs": [{"stem": "$ax+by=8$ に $x=1,\\ y=2$ を代入すると？", "c": ["$a+2b=8$", "$2a+b=8$", "$a+b=8$", "$a+2b=1$"], "exp": "x に 1、y に 2 を入れます。"}], "bc": false, "kl": "§9⑥", "lab": "⑨", "gb": []}, {"id": "c10", "t": "2けたの数の入れかえ", "lv": "発展", "info": "$10x+y$ と $10y+x$", "pts": ["十の位 $x$、一の位 $y$ → もとの数は<span class=\"rs\">$10x+y$</span>、入れかえた数は<span class=\"rs\">$10y+x$</span>（これがポイント）"], "ex": [{"no": "例題", "stem": "2けたの自然数がある。各位の数の和は 7 で、入れかえてできる数はもとの数より 27 大きい。もとの数を求めよ。", "steps": ["$x+y=7$", "$10y+x=10x+y+27$ → $-x+y=3$", "$y=5$、$x=2$"], "ans": "$25$"}], "nyu": [{"q": "2けたの整数があり、入れかえた数はもとの整数より 36 大きい。またもとの整数と入れかえた数の和は 110 である。もとの整数を求めよ。", "src": "茨城県", "a": "$37$", "how": "$-x+y=4$、$x+y=10$", "n": 1, "rk": 2}, {"q": "2けたの正の整数は、各けたの数字の和の 7 倍である。この整数から 9 をひくと入れかえた数になる。この整数を求めよ。", "src": "数学まとめ③", "a": "$21$", "how": "$x-2y=0$、$x-y=1$", "n": 2, "rk": 1}], "qs": [{"stem": "十の位 x、一の位 y の2けたの数は？", "c": ["$10x+y$", "$xy$", "$x+y$", "$10y+x$"], "exp": "十の位は10が x 個です。"}], "bc": true, "kl": "§12⑫", "lab": "⑩", "gb": []}]}]}, {"key": "m4", "sec": "まとめ④", "name": "平方根（応用）", "emoji": "√", "groups": [{"t": "1. 分母の有理化", "pats": [{"id": "d1", "t": "分母の有理化（応用）", "lv": "標準", "info": "分母が $\\sqrt a\\pm b$ なら「和と差の積」", "pts": ["分母が $\\sqrt a$ → 分母・分子に<span class=\"rs\">$\\sqrt a$</span>をかける。", "分母が $\\sqrt3-2$ → 分母・分子に<span class=\"rs\">$\\sqrt3+2$</span>をかける（$(a-b)(a+b)=a^2-b^2$）。"], "ex": [{"no": "例題", "stem": "次の分母を有理化しなさい。(1) $\\dfrac{6}{\\sqrt3}$　(2) $\\dfrac{\\sqrt2}{\\sqrt3-2}$　(3) $\\dfrac{\\sqrt3-\\sqrt2}{\\sqrt3+\\sqrt2}$", "steps": ["(1) $\\dfrac{6\\sqrt3}{3}=2\\sqrt3$", "(2) $\\dfrac{\\sqrt2(\\sqrt3+2)}{3-4}=-\\sqrt6-2\\sqrt2$", "(3) $\\dfrac{(\\sqrt3-\\sqrt2)^2}{3-2}=5-2\\sqrt6$"], "ans": "(1) $2\\sqrt3$　(2) $-\\sqrt6-2\\sqrt2$　(3) $5-2\\sqrt6$"}], "nyu": [{"q": "$\\dfrac{6}{\\sqrt5-\\sqrt2}$ の分母を有理化しなさい。", "src": "数学まとめ④", "a": "$2\\sqrt5+2\\sqrt2$", "how": "$\\dfrac{6(\\sqrt5+\\sqrt2)}{5-2}=2(\\sqrt5+\\sqrt2)$", "n": 1, "rk": 2}, {"q": "$\\dfrac{\\sqrt6+\\sqrt3}{\\sqrt6-\\sqrt3}$ の分母を有理化しなさい。", "src": "数学まとめ④", "a": "$3+2\\sqrt2$", "how": "$\\dfrac{(\\sqrt6+\\sqrt3)^2}{6-3}=\\dfrac{9+6\\sqrt2}{3}$", "n": 2, "rk": 1}, {"q": "$x=\\dfrac{2+\\sqrt3}{2-\\sqrt3},\\ y=\\dfrac{2-\\sqrt3}{2+\\sqrt3}$ のとき、$(x+1)(y+1)$ の値を求めよ。", "src": "数学まとめ④", "a": "$16$", "how": "$x=7+4\\sqrt3$、$y=7-4\\sqrt3$。$(8+4\\sqrt3)(8-4\\sqrt3)=64-48$", "n": 3, "rk": 1}], "qs": [{"stem": "$\\dfrac{1}{\\sqrt3-1}$ を有理化するには、分母・分子に何をかける？", "c": ["$\\sqrt3+1$", "$\\sqrt3-1$", "$\\sqrt3$", "$1$"], "exp": "和と差の積で分母の √ を消します。"}], "bc": true, "kl": "§5②", "lab": "①", "gb": []}]}, {"t": "2. 整数部分と小数部分", "pats": [{"id": "d2", "t": "整数部分・小数部分", "lv": "発展", "info": "小数部分＝$\\sqrt\\bigcirc-$整数部分", "pts": ["$\\sqrt2=1.41421356\\cdots$ → 整数部分は<span class=\"rs\">$1$</span>、小数部分は<span class=\"rs\">$\\sqrt2-1$</span>。", "【重要】$\\sqrt\\bigcirc=\\triangle.\\cdots$ のとき、小数部分は<span class=\"rs\">$\\sqrt\\bigcirc-\\triangle$</span>。", "整数部分は「$\\sqrt4<\\sqrt5<\\sqrt9$ → $2<\\sqrt5<3$」のように<span class=\"rs\">平方数ではさむ</span>。", "式は先に<span class=\"rs\">因数分解</span>してから代入すると楽。"], "ex": [{"no": "例題", "stem": "$\\sqrt2$ の整数部分を $a$、小数部分を $b$ とするとき、$a^2+2ab+b^2$ の値を求めよ。", "steps": ["$1<\\sqrt2<2$ → $a=1$、$b=\\sqrt2-1$", "$a^2+2ab+b^2=(a+b)^2$", "$(1+\\sqrt2-1)^2=(\\sqrt2)^2$"], "ans": "$2$"}], "nyu": [{"q": "$\\sqrt5$ の小数部分を $a$ とするとき、$\\dfrac{1}{a+3}-\\dfrac{1}{a+1}$ の値を求めよ。", "src": "成蹊高校", "a": "$-\\dfrac12$", "how": "$a=\\sqrt5-2$。$\\dfrac{1}{\\sqrt5+1}-\\dfrac{1}{\\sqrt5-1}=\\dfrac{(\\sqrt5-1)-(\\sqrt5+1)}{4}$", "n": 1, "rk": 2}, {"q": "$\\sqrt{10}$ の整数部分を $a$、小数部分を $b$ とするとき、$a^2-b^2-6b$ の値を求めよ。", "src": "数学まとめ④", "a": "$8$", "how": "$a=3$、$b=\\sqrt{10}-3$。$(a+b)(a-b)-6b=\\sqrt{10}(6-\\sqrt{10})-6\\sqrt{10}+18$", "n": 2, "rk": 1}, {"q": "$\\sqrt{15}$ の小数部分を $a$ とするとき、$a^2+6a-16$ の値を求めよ。", "src": "数学まとめ④", "a": "$-10$", "how": "$a=\\sqrt{15}-3$。$(a+8)(a-2)=(\\sqrt{15}+5)(\\sqrt{15}-5)=15-25$", "n": 3, "rk": 1}, {"q": "$2\\sqrt7$ の小数部分を $a$ とするとき、$a^2+10a$ の値を求めよ。", "src": "土佐高校", "a": "$3$", "how": "$2\\sqrt7=\\sqrt{28}$、$5<\\sqrt{28}<6$ → $a=2\\sqrt7-5$。$a(a+10)=(2\\sqrt7-5)(2\\sqrt7+5)=28-25$", "n": 4, "rk": 1}], "qs": [{"stem": "$\\sqrt5$ の小数部分は？", "c": ["$\\sqrt5-2$", "$\\sqrt5-1$", "$0.236$", "$\\sqrt5-3$"], "exp": "$2<\\sqrt5<3$ なので $\\sqrt5-2$ です。"}], "bc": true, "kl": "§4④", "lab": "②", "gb": []}]}]}];
+const CFG={"title": "数学まとめ（赤シート版）", "sub": "江原予備校 数学まとめ①〜④", "key": "matome_v1", "nyuh": "練習問題", "nstar": 18, "nhis": 46, "gb": {}, "gburl": "", "bs": {}, "bsurl": "", "note": "江原予備校の「数学まとめ①〜④」（約数・整数・文字式と文章題・平方根の応用）を赤シートで使えるようにしました。［　］の答えが赤シートで隠れています。練習問題は 46 問。", "total": 18};
+</script>
+<script>
+(function(){
+var app=document.getElementById('app');
+var save={wrong:{},best:{},mk:{},worry:{},mode:'his',rank:'BC'};
+try{var raw=localStorage.getItem(CFG.key);if(raw){var o=JSON.parse(raw);if(o&&o.wrong&&o.best){save=o;save.mk=save.mk||{};save.worry=save.worry||{};save.mode=save.mode||'his';save.rank=save.rank||'BC';}}}catch(e){}
+function persist(){try{localStorage.setItem(CFG.key,JSON.stringify(save));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function math(el){
+  if(window.renderMathInElement){try{renderMathInElement(el||app,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:false});}catch(e){}}
+}
+function go(h){if((location.hash||'#home')==='#'+h||(!location.hash&&h==='home')){route();}else{location.hash=h;}}
+
+/* ---- 単元（=本編のグループ）一覧を作る ---- */
+var UNITS=[];
+CHAPTERS.forEach(function(ch,ci){
+  ch.groups.forEach(function(g,gi){
+    UNITS.push({n:UNITS.length+1,ch:ch,ci:ci,t:g.t,pats:g.pats});
+  });
+});
+function unitByN(n){return UNITS[n-1];}
+function pkey(u,p){return u.ch.key+'-'+p.id;}
+function worryOf(n){var r=[];UNITS.forEach(function(u){if(n&&u.n!==n)return;u.pats.forEach(function(p){if(save.worry[pkey(u,p)])r.push({u:u,p:p});});});return r;}
+function bothOf(n){var r=[];UNITS.forEach(function(u){if(n&&u.n!==n)return;u.pats.forEach(function(p){var k=pkey(u,p);if(save.wrong[k]||save.worry[k])r.push({u:u,p:p});});});return r;}
+function gbLinks(p){return (p.gb||[]).map(function(c){var g=CFG.gb[c];return g?'<a class="gbl" target="_blank" rel="noopener" href="'+CFG.gburl+g.path+'"><span class="gbc">'+c+'</span>'+esc(g.name)+' →</a>':'';}).join('');}
+function bsBox(p){if(!p.bs||!p.bs.length)return '';return '<div class="gbbox bsbox noprint">📝 <b>もう少し練習したいときは</b>、文章題 GAMBA のこの単元へ（新しいタブで開きます）<br>'+p.bs.map(function(c){var g=CFG.bs[c];return g?'<a class="gbl" target="_blank" rel="noopener" href="'+CFG.bsurl+g.path+'"><span class="gbc">'+c+'</span>'+esc(g.name)+' →</a>':'';}).join('')+'</div>';}
+function mtBox(p){if(!p.mt||!p.mt.length)return '';return '<div class="gbbox mtbox noprint">📘 <b>もっと深めたいときは</b>、数学まとめ（赤シート版）のこの単元へ（新しいタブで開きます）<br>'+p.mt.map(function(m){return '<a class="gbl" target="_blank" rel="noopener" href="matome_akasheet.html#unit/'+m.u+'/'+m.pid+'"><span class="gbc">'+esc(m.s)+'</span>'+m.t+' →</a>';}).join('')+'</div>';}
+function gbHot(u,p){var k=pkey(u,p);if(save.worry[k]||save.wrong[k])return true;return (p.nyu||[]).some(function(q){return !!save.mk[nkey(u,p,q)];});}
+function gbBox(u,p){if(!p.gb||!p.gb.length)return '';return '<div class="gbbox noprint'+(gbHot(u,p)?' hot':'')+'" data-gbk="'+pkey(u,p)+'">😟 <b>不安なときは</b>、中学数学 GAMBA のこの単元にもどって復習しよう（新しいタブで開きます）<br>'+gbLinks(p)+'</div>';}
+function need(){return save.mode==='star'?2:(save.mode==='all'?0:1);}
+function nkey(u,p,q){return u.ch.key+'-'+p.id+'-'+q.n;}
+function nyuMarked(kind){var r=[];UNITS.forEach(function(u){u.pats.forEach(function(p){(p.nyu||[]).forEach(function(q,i){var m=save.mk[nkey(u,p,q)]||'';if((kind==='x'&&m.indexOf('x')>=0)||(kind==='w'&&m.indexOf('w')>=0)||(kind==='all'&&m))r.push({u:u,p:p,q:q,i:i});});});});return r;}
+function mkBtns(key,m){return '<span class="mkrow noprint"><button class="mkb mkx'+(m.indexOf('x')>=0?' on':'')+'" data-mk="'+key+'" data-t="x">❌ まちがえた</button><button class="mkb mkw'+(m.indexOf('w')>=0?' on':'')+'" data-mk="'+key+'" data-t="w">⚠ 心配</button></span>';}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-mk]');if(b){
+    var k=b.getAttribute('data-mk'),t=b.getAttribute('data-t'),m=save.mk[k]||'';
+    m=m.indexOf(t)>=0?m.replace(t,''):m+t; if(m)save.mk[k]=m;else delete save.mk[k];
+    b.classList.toggle('on',m.indexOf(t)>=0);if(m){var pc=b.closest('.pat');var gx=pc&&pc.querySelector('.gbbox');if(gx)gx.classList.add('hot');}persist();return;}
+  var w=e.target.closest('[data-worry]');if(w){
+    var k2=w.getAttribute('data-worry');if(save.worry[k2])delete save.worry[k2];else save.worry[k2]=true;
+    w.classList.toggle('on',!!save.worry[k2]);var gbx=document.querySelector('[data-gbk="'+k2+'"]');if(gbx&&save.worry[k2])gbx.classList.add('hot');w.textContent=save.worry[k2]?'⚠ 心配（印あり）':'⚠ 心配の印をつける';persist();}
+});
+function wrongOf(n){var r=[];UNITS.forEach(function(u){if(n&&u.n!==n)return;u.pats.forEach(function(p){if(save.wrong[pkey(u,p)])r.push({u:u,p:p});});});return r;}
+function gname(t){return t.replace(/^[^\s]+\s+/,'');}
+
+var S=null;
+
+/* ---- 赤シート ---- */
+function sheetBar(msg){return '<div class="sheetbar noprint"><button class="btn btn-red" id="sheetbtn">🔴 赤シートを開く</button><span class="small">'+msg+'</span></div>';}
+function bindSheet(){
+  var box=document.getElementById('sheetbox'),btn=document.getElementById('sheetbtn');
+  if(!box||!btn)return;
+  btn.onclick=function(){
+    var closed=box.classList.contains('closed');
+    Array.prototype.forEach.call(box.querySelectorAll('.rs.open,.rsb.open'),function(x){x.classList.remove('open');});
+    if(closed){box.classList.remove('closed');btn.textContent='🔴 赤シートを閉じる';}
+    else{box.classList.add('closed');btn.textContent='🔴 赤シートを開く';}
+  };
+  box.addEventListener('click',function(e){
+    var t=e.target.closest('.rs,.rsb');if(!t||!box.classList.contains('closed'))return;
+    t.classList.toggle('open');
+  });
+}
+
+/* ---- 花吹雪 ---- */
+function hanafubuki(n){
+  try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  var cols=['#ffb7c5','#ff9bb3','#ffd1dc','#f8a5c2','#fff0f5'];
+  for(var i=0;i<n;i++){(function(){
+    var p=document.createElement('span');p.className='petal';var w=10+Math.random()*10;
+    p.style.left=(Math.random()*100)+'vw';p.style.width=w+'px';p.style.height=(w*0.75)+'px';
+    p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.setProperty('--dx',(Math.random()*300-150)+'px');p.style.setProperty('--rot',(360+Math.random()*540)+'deg');
+    p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(p);setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},7500);
+  })();}
+}
+
+/* ---- ホーム ---- */
+function home(){
+  S=null;
+  var allW=wrongOf(0).length;
+  var h='<div class="card"><b>'+esc(CFG.sub)+'　全 '+CFG.total+' パターン</b><div class="small">'+CFG.note+'<br>① 単元を選ぶ → ② 赤シートで「ルール」と「解き方」を覚える → ③ 実際の入試問題で練習（答えは赤シートの下）→ ④ 4択ミニテストで確認。まちがえた問題は記録され、「まちがいだけ」をくり返せます。<br>パターンは<b>やさしい順</b>に並んでいます。上から順に進めましょう。</div></div>';
+  h+='<div class="card"><b>🏫 志望校のランク</b><div class="small">私立高校をA・B・Cに分けたとき、<b>A</b>は計算と基本で合格できます。<b>B・C</b>は平方根の応用・整数・文章題の発展なども必要です。Aを選ぶと、B・C向けのパターン（<span class="bctag">B・C</span>の印）はたたんで表示し、4択テストからも外します。</div><div class="mdbtns">'+
+     '<button class="btn btn-main'+(save.rank==='A'?' on':'')+'" data-rank="A">A ランク（基本だけ）</button>'+
+     '<button class="btn btn-sub'+(save.rank==='BC'?' on':'')+'" data-rank="BC">B・C ランク（応用まで）</button></div></div>';
+  h+='<div class="card"><b>🎯 コースを選ぶ</b><div class="small">問題が多いときは、まず ★ だけ（各パターン1問）で全体を1周しよう。慣れたら「必修」（各パターン2問）、もっと練習したいときは「ぜんぶ」。選んでいないコースの問題は、各パターンの下の「もっと練習」に入っています。</div><div class="mdbtns">'+
+     '<button class="btn btn-gold'+(save.mode==='star'?' on':'')+'" data-md="star">★ まず★だけ（'+CFG.nstar+'問）</button>'+
+     '<button class="btn btn-main'+(save.mode==='his'?' on':'')+'" data-md="his">📘 必修（'+CFG.nhis+'問）</button>'+
+     '<button class="btn btn-sub'+(save.mode==='all'?' on':'')+'" data-md="all">📚 ぜんぶ（'+nyuCount(null)+'問）</button></div></div>';
+  var nx=nyuMarked('x').length,nw=nyuMarked('w').length,pw=worryOf(0).length;
+  h+='<div class="card rvcard"><b>🔁 復習コーナー</b><div class="small">入試問題の「❌ まちがえた」「⚠ 心配」ボタンで印をつけた問題と、4択でまちがえた・心配の印をつけたパターンだけを、くり返し復習できます。</div>'+
+     '<div class="row"><button class="btn btn-red" id="rvx">❌ まちがえた入試問題（'+nx+'問）</button><button class="btn btn-gold" id="rvw">⚠ 心配な入試問題（'+nw+'問）</button></div>'+
+     '<div class="row"><button class="btn btn-sub" id="allw">❌ 4択でまちがえたパターン（'+allW+'）</button><button class="btn btn-sub" id="allwr">⚠ 心配なパターンの4択（'+pw+'）</button></div></div>';
+  var lastCi=-1,hid=[];
+  UNITS.forEach(function(u){
+    if(save.rank==='A'&&u.pats.every(function(p){return p.bc;})){hid.push(u);return;}
+    if(u.ci!==lastCi){
+      lastCi=u.ci;
+      var np=u.ch.groups.reduce(function(a,g){return a+g.pats.length;},0);
+      var nq=nyuCount(u.ch,need());
+      h+='<div class="chhead"><h2><span class="kmk">'+esc(u.ch.sec)+'</span>'+u.ch.emoji+' '+esc(u.ch.name)+'<span class="small">（'+np+'パターン・入試問題'+nq+'問）</span></h2>'+(u.ch.url?'<a class="chlink" target="_blank" rel="noopener" href="'+u.ch.url+'">📘 本編を開く</a>':'')+'</div>';
+    }
+    var b=save.best[u.n],w=wrongOf(u.n).length,bd;
+    if(!b)bd='<span class="badge b-no">未挑戦</span>';
+    else bd='<span class="badge '+(w===0?'b-ok':'b-ng')+'">'+(w===0?'✔ 全問正解':'❌ まちがい'+w)+'</span>';
+    var labs=u.pats.map(function(p){return p.lab;}).join('');
+    var vp=save.rank==='A'?u.pats.filter(function(p){return !p.bc;}):u.pats;
+    h+='<div class="card unit" data-u="'+u.n+'"><div class="unit-no">'+u.n+'</div><div class="unit-body"><div class="unit-t">'+esc(gname(u.t))+'</div><div class="unit-s">'+vp.length+'パターン：'+vp.map(function(p){return p.lab+esc(p.t);}).join('／')+'</div></div>'+bd+'</div>';
+  });
+  if(hid.length){h+='<details class="bcwrap"><summary>B・C向けの単元（Aランクでは表示しません・'+hid.length+'単元）</summary>'+hid.map(function(u){return '<div class="card unit" data-u="'+u.n+'"><div class="unit-no">'+u.n+'</div><div class="unit-body"><div class="unit-t">'+esc(u.ch.sec)+' '+esc(gname(u.t))+'</div><div class="unit-s">'+u.pats.map(function(p){return p.lab+esc(p.t);}).join('／')+'</div></div></div>';}).join('')+'</details>';}
+  h+='<div class="row"><button class="btn btn-sub" id="txt">📄 公式まとめ（赤シート・印刷用）</button></div>';
+  app.innerHTML=h;
+  document.getElementById('allw').onclick=function(){if(allW)startQuiz(0,true);};
+  document.getElementById('allwr').onclick=function(){if(pw)startQuiz(0,'worry');};
+  document.getElementById('rvx').onclick=function(){go('review/x');};
+  document.getElementById('rvw').onclick=function(){go('review/w');};
+  Array.prototype.forEach.call(app.querySelectorAll('[data-rank]'),function(el){el.onclick=function(){save.rank=el.getAttribute('data-rank');persist();home();};});
+  Array.prototype.forEach.call(app.querySelectorAll('[data-md]'),function(el){el.onclick=function(){save.mode=el.getAttribute('data-md');persist();home();};});
+  document.getElementById('txt').onclick=function(){go('text');};
+  Array.prototype.forEach.call(app.querySelectorAll('.unit'),function(el){el.onclick=function(){go('unit/'+el.getAttribute('data-u'));};});
+  math(app);
+  window.scrollTo(0,0);
+}
+
+function ptsHtml(p){
+  if(!p.pts||!p.pts.length)return '';
+  return '<div class="sec">🔑 覚えよう</div><ul class="pts">'+p.pts.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+}
+function exHtml(p){
+  if(!p.ex||!p.ex.length)return '';
+  var h='';
+  p.ex.forEach(function(e){
+    h+='<div class="sec">✏️ 例題で解き方を確認</div><div class="exq"><div class="no">'+(e.no||'例題')+'</div><div>'+e.stem+'</div></div>';
+    if(e.steps&&e.steps.length){
+      h+='<ol class="steps">'+e.steps.map(function(s,i){return '<li><span class="stp">'+(i+1)+'</span><span class="rs">'+s+'</span></li>';}).join('')+'</ol>';
+    }
+    if(e.ans)h+='<div class="ansl">答え　<span class="rs">'+e.ans+'</span></div>';
+  });
+  return h;
+}
+function nyuCount(ch,nd){var c=0;CHAPTERS.forEach(function(x){if(ch&&x!==ch)return;x.groups.forEach(function(g){g.pats.forEach(function(p){(p.nyu||[]).forEach(function(q){if((q.rk||0)>=(nd||0))c++;});});});});return c;}
+function nyuLi(u,p,q,i){
+    return '<li><span class="qn">('+(i+1)+')</span>'+(q.rk===2?'<span class="star">★</span>':'')+q.q+'<span class="src">'+esc(q.src)+'</span>'+
+      mkBtns(nkey(u,p,q),save.mk[nkey(u,p,q)]||'')+
+      '<div class="na">答え　<span class="rs">'+q.a+'</span></div>'+
+      (q.how?'<div class="how">解き方　<span class="rs">'+q.how+'</span></div>':'')+'</li>';
+}
+function nyuHtml(u,p){
+  if(!p.nyu||!p.nyu.length)return '';
+  var nd=need(),a=[],b=[];
+  p.nyu.forEach(function(q,i){((q.rk||0)>=nd?a:b).push(nyuLi(u,p,q,i));});
+  var h='<div class="sec">🏫 '+(CFG.nyuh||'この型の入試問題')+'（'+a.length+'問）　<span class="small" style="font-weight:400">答えは赤シートの下。自分で解いてから開こう。</span></div><ol class="nyu">'+a.join('')+'</ol>';
+  if(b.length)h+='<details class="more"><summary>➕ もっと練習（あと'+b.length+'問）</summary><ol class="nyu">'+b.join('')+'</ol></details>';
+  return h;
+}
+function patHtml(u,p){
+  var h=patHtml0(u,p);
+  if(p.bc&&save.rank==='A')return '<details class="bcwrap"><summary>B・C向け：パターン'+p.lab+' '+p.t+'（Aランク志望は飛ばしてOK・タップで開く）</summary>'+h+'</details>';
+  return h;
+}
+function patHtml0(u,p){
+  return '<div class="card pat" id="p-'+p.id+'"><div class="pat-h"><span class="pat-lab">パターン'+p.lab+'</span><span class="pat-t">'+p.t+(p.bc?'<span class="bctag">B・C</span>':'')+'</span>'+(p.lv?'<span class="lv '+(p.lv==='基礎'?'lv1':(p.lv==='標準'?'lv2':'lv3'))+'">'+esc(p.lv)+'</span>':'')+'</div>'+
+    (p.info?'<div class="pat-info">'+p.info+'</div>':'')+'<button class="wbtn noprint'+(save.worry[pkey(u,p)]?' on':'')+'" data-worry="'+pkey(u,p)+'">'+(save.worry[pkey(u,p)]?'⚠ 心配（印あり）':'⚠ 心配の印をつける')+'</button>'+gbBox(u,p)+ptsHtml(p)+exHtml(p)+nyuHtml(u,p)+bsBox(p)+mtBox(p)+
+    (p.link?'<a class="patlink" target="_blank" rel="noopener" href="'+p.link+'">📘 本編でくわしく：'+esc(u.ch.name)+' '+p.lab+'</a>':'')+'</div>';
+}
+
+function unitView(n,focus){
+  S=null;
+  var u=unitByN(n);if(!u){home();return;}
+  var w=wrongOf(n).length;
+  var h='<button class="btn btn-sub noprint" id="back">← 戻る（単元一覧へ）</button>';
+  h+='<h2>'+u.n+'　'+esc(u.ch.name)+'：'+esc(gname(u.t))+'</h2><div class="small">'+u.pats.length+'パターン（やさしい順）。赤い部分が隠れています。全部を開くボタンのほかに、赤い部分をタップすると1つずつ見られます。</div>';
+  h+=sheetBar('ルール・解き方・入試問題の答えが隠れています。自分で考えてから開きましょう。');
+  h+='<div class="sheetbox closed" id="sheetbox">';
+  u.pats.forEach(function(p){h+=patHtml(u,p);});
+  h+='</div>';
+  h+='<button class="btn btn-main btn-block" id="go">✏️ 4択ミニテストに挑戦（'+u.pats.filter(function(p){return !(p.bc&&save.rank==='A');}).length+'問）</button>';
+  if(w>0)h+='<button class="btn btn-red btn-block" id="gow">❌ この単元のまちがいだけ復習（'+w+'問）</button>';
+  var ww=worryOf(n).length;if(ww>0)h+='<button class="btn btn-gold btn-block" id="goww">⚠ この単元の心配なパターンだけ4択（'+ww+'問）</button>';
+  h+='<div class="row">';
+  if(n>1)h+='<button class="btn btn-sub" id="prev">← 前の単元</button>';
+  if(n<UNITS.length)h+='<button class="btn btn-sub" id="next">次の単元 →</button>';
+  h+='</div><div class="note">※問題の出典（都道府県名・高校名）は、その問題が出された入試を表しています。</div>';
+  app.innerHTML=h;
+  bindSheet();
+  document.getElementById('back').onclick=function(){go('home');};
+  document.getElementById('go').onclick=function(){startQuiz(n,false);};
+  var g=document.getElementById('gow');if(g)g.onclick=function(){startQuiz(n,true);};
+  var g2=document.getElementById('goww');if(g2)g2.onclick=function(){startQuiz(n,'worry');};
+  var pv=document.getElementById('prev');if(pv)pv.onclick=function(){go('unit/'+(n-1));};
+  var nx=document.getElementById('next');if(nx)nx.onclick=function(){go('unit/'+(n+1));};
+  math(app);
+  var f=focus&&document.getElementById('p-'+focus);
+  if(f){setTimeout(function(){f.scrollIntoView({block:'start'});window.scrollBy(0,-120);},30);}else window.scrollTo(0,0);
+}
+
+/* ---- 4択（1パターン1問・毎回ちがう問題が出ることがあります） ---- */
+function startQuiz(n,onlyWrong){
+  var items=[];
+  if(onlyWrong){(onlyWrong==='worry'?worryOf(n):(onlyWrong==='both'?bothOf(n):wrongOf(n))).forEach(function(x){items.push({u:x.u,p:x.p});});}
+  else{var u=unitByN(n);u.pats.forEach(function(p){items.push({u:u,p:p});});}
+  items=items.filter(function(it){return it.p.qs&&it.p.qs.length&&!(it.p.bc&&save.rank==='A'&&!onlyWrong);});
+  if(!items.length){go(n?('unit/'+n):'home');return;}
+  items=shuffle(items);
+  items.forEach(function(it){
+    var q=it.p.qs[Math.floor(Math.random()*it.p.qs.length)];it.q=q;
+    it.opts=shuffle(q.c.map(function(t,k){return{t:t,ok:k===0};}));it.sel=-1;
+  });
+  S={n:n,only:onlyWrong,items:items,graded:false,warned:false};
+  quizPage();
+}
+function quizPage(){
+  var h='<button class="btn btn-sub" id="back">← 戻る（'+(S.n?'単元へ':'単元一覧へ')+'）</button>';
+  h+='<h2>'+(S.only?(S.only==='worry'?'【心配な問題】':(S.only==='both'?'【まちがい・心配】':'【まちがい復習】')):'')+(S.n?(S.n+'　'+esc(gname(unitByN(S.n).t))):'全単元')+'　4択ミニテスト（'+S.items.length+'問）</h2>';
+  h+='<div id="sum"></div>';
+  S.items.forEach(function(it,idx){
+    h+='<div class="card q-card" id="qc'+idx+'"><div class="q-no">問'+(idx+1)+' <span class="q-unit">（パターン'+it.p.lab+' '+it.p.t+(S.n?'':'／'+esc(it.u.ch.name))+'）</span></div><div class="q-text">'+it.q.stem+'</div>';
+    it.opts.forEach(function(o,k){h+='<button class="choice" data-i="'+idx+'" data-k="'+k+'"><span class="mk">'+['①','②','③','④'][k]+'</span><span>'+o.t+'</span></button>';});
+    h+='<div class="fb" id="fb'+idx+'"></div></div>';
+  });
+  h+='<div id="gradebox"><div class="small" id="cnt" style="text-align:center;margin-bottom:6px"></div><button class="btn btn-main btn-block" id="grade">✔ 採点する</button></div><div id="after"></div>';
+  app.innerHTML=h;
+  document.getElementById('back').onclick=function(){go(S.n?('unit/'+S.n):'home');};
+  Array.prototype.forEach.call(app.querySelectorAll('.choice'),function(b){b.onclick=function(){pick(parseInt(b.getAttribute('data-i'),10),parseInt(b.getAttribute('data-k'),10));};});
+  document.getElementById('grade').onclick=grade;
+  updateCount();math(app);window.scrollTo(0,0);
+}
+function answered(){return S.items.filter(function(it){return it.sel>=0;}).length;}
+function updateCount(){var el=document.getElementById('cnt');if(el)el.textContent='回答済み '+answered()+' / '+S.items.length+'問';}
+function pick(i,k){
+  if(S.graded)return;
+  S.items[i].sel=k;S.warned=false;
+  var g=document.getElementById('grade');if(g)g.textContent='✔ 採点する';
+  var w=document.getElementById('warnmsg');if(w)w.remove();
+  Array.prototype.forEach.call(document.querySelectorAll('#qc'+i+' .choice'),function(b){b.classList.toggle('sel',parseInt(b.getAttribute('data-k'),10)===k);});
+  updateCount();
+}
+function grade(){
+  if(S.graded)return;
+  var un=S.items.length-answered();
+  if(un>0&&!S.warned){
+    S.warned=true;document.getElementById('grade').textContent='このまま採点する（未回答は不正解になります）';
+    var gb=document.getElementById('gradebox');
+    if(!document.getElementById('warnmsg')){var d=document.createElement('div');d.id='warnmsg';d.className='warn';d.textContent='未回答が '+un+'問あります。';gb.insertBefore(d,gb.firstChild);}
+    return;
+  }
+  S.graded=true;
+  var okc=0,ng=[];
+  S.items.forEach(function(it,idx){
+    var ok=it.sel>=0&&it.opts[it.sel].ok,key=pkey(it.u,it.p);
+    if(ok){okc++;delete save.wrong[key];}else{ng.push(it);save.wrong[key]=true;}
+    var card=document.getElementById('qc'+idx);card.classList.add(ok?'ok':'ng');
+    Array.prototype.forEach.call(card.querySelectorAll('.choice'),function(b,k){b.disabled=true;b.classList.remove('sel');if(it.opts[k].ok)b.classList.add('right');else if(k===it.sel)b.classList.add('wrong');});
+    var fb='<div class="explain"><div class="verdict '+(ok?'ok':'ng')+'">'+(ok?'⭕ 正解！':(it.sel<0?'❌ 未回答':'❌ 不正解'))+'</div>'+(it.q.exp||'')+'</div>';
+    if(!ok){
+      fb+='<div class="row"><button class="btn btn-sub btn-sm" data-review="'+it.u.n+'|'+it.p.id+'">🔁 このパターンの公式と例題を見直す</button>'+
+          (it.p.link?'<a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="'+it.p.link+'">📘 本編で復習：'+esc(it.u.ch.name)+' '+it.p.lab+'</a>':'')+'</div>'+
+          (it.p.gb&&it.p.gb.length?'<div class="gbbox hot">😟 <b>不安なときは</b>、中学数学 GAMBA で基礎から：<br>'+gbLinks(it.p)+'</div>':'');
+    }
+    var fbel=document.getElementById('fb'+idx);fbel.innerHTML=fb;
+    if(ok){
+      card.classList.add('collapsed');
+      var ol=document.createElement('span');ol.className='okline';ol.textContent='⭕ 正解（タップで問題と解説を見る）';
+      ol.onclick=function(){card.classList.remove('collapsed');};
+      card.querySelector('.q-no').appendChild(document.createTextNode('　'));card.querySelector('.q-no').appendChild(ol);
+    }
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('[data-review]'),function(b){b.onclick=function(){var v=b.getAttribute('data-review').split('|');go('unit/'+v[0]+'/'+v[1]);};});
+  if(!S.only&&S.n){save.best[S.n]={c:okc,t:S.items.length};}
+  persist();
+  document.getElementById('gradebox').remove();
+  var total=S.items.length;
+  document.getElementById('sum').innerHTML='<div class="card"><div class="small" style="text-align:center">'+(S.only?'まちがい復習の結果':'採点結果')+'</div><div class="score">'+okc+' / '+total+'</div><div style="text-align:center;font-weight:700;color:'+(ng.length?'var(--red)':'var(--green)')+'">'+(ng.length?'まちがえた問題は '+ng.length+'問。下の解説と「見直す」ボタンで確認しましょう。':'🌸 全問正解！おめでとうございます 🌸')+'</div></div>';
+  if(okc>0)hanafubuki(ng.length?Math.min(okc*10,60):150);
+  var remain=wrongOf(S.n).length;
+  var a='<div class="row">';
+  if(remain>0)a+='<button class="btn btn-red" id="rt">🔁 まちがいだけやり直す（'+remain+'問）</button>';
+  a+='<button class="btn btn-sub" id="bk">← 戻る（'+(S.n?'この単元へ':'単元一覧へ')+'）</button></div>';
+  if(S.n){a+='<div class="row">';if(S.n<UNITS.length&&!ng.length)a+='<button class="btn btn-main" id="nx">次の単元へ →</button>';a+='<button class="btn btn-sub" id="hm">単元一覧へ</button></div>';}
+  document.getElementById('after').innerHTML=a;
+  var rt=document.getElementById('rt');if(rt)rt.onclick=function(){startQuiz(S.n,true);};
+  document.getElementById('bk').onclick=function(){go(S.n?('unit/'+S.n):'home');};
+  var hm=document.getElementById('hm');if(hm)hm.onclick=function(){go('home');};
+  var nx=document.getElementById('nx');if(nx)nx.onclick=function(){go('unit/'+(S.n+1));};
+  math(app);
+  window.scrollTo(0,0);
+}
+
+/* ---- 公式まとめ（印刷用） ---- */
+function textView(ci){
+  S=null;
+  var h='<div class="noprint"><button class="btn btn-sub" id="back">← 戻る（単元一覧へ）</button> <button class="btn btn-main" id="pr">🖨 印刷する</button></div>';
+  h+='<h2>'+esc(CFG.title)+' ─ 公式まとめ</h2>';
+  h+='<div class="row noprint">';
+  CHAPTERS.forEach(function(ch,i){h+='<button class="btn btn-sub btn-sm" data-ci="'+i+'"'+(i===ci?' style="border-color:var(--blue);color:var(--blue)"':'')+'>'+esc(ch.name)+'</button>';});
+  h+='</div>';
+  var ch=CHAPTERS[ci];
+  h+=sheetBar('「覚えよう」の公式だけを単元ごとに並べています。印刷は、いまの表示（隠れた状態／見える状態）のまま出ます。');
+  h+='<div class="sheetbox closed" id="sheetbox">';
+  h+='<h2><span class="kmk">'+esc(ch.sec)+'</span>'+esc(ch.name)+'</h2>';
+  ch.groups.forEach(function(g){
+    h+='<div class="card"><b>'+esc(gname(g.t))+'</b>';
+    g.pats.forEach(function(p){
+      h+='<div style="margin-top:8px"><span class="pat-lab">'+p.lab+'</span> <b>'+p.t+'</b></div>';
+      if(p.pts&&p.pts.length)h+='<ul class="pts">'+p.pts.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+      else if(p.ex&&p.ex[0])h+='<div class="small" style="margin-left:1.2em">例：'+p.ex[0].stem+'　→　<span class="rs">'+p.ex[0].ans+'</span></div>';
+    });
+    h+='</div>';
+  });
+  h+='</div>';
+  app.innerHTML=h;
+  bindSheet();
+  document.getElementById('back').onclick=function(){go('home');};
+  document.getElementById('pr').onclick=function(){window.print();};
+  Array.prototype.forEach.call(app.querySelectorAll('[data-ci]'),function(b){b.onclick=function(){go('text/'+b.getAttribute('data-ci'));};});
+  math(app);window.scrollTo(0,0);
+}
+
+function reviewView(kind){
+  S=null;
+  var list=nyuMarked(kind);
+  var title=kind==='x'?'❌ まちがえた入試問題':(kind==='w'?'⚠ 心配な入試問題':'印をつけた入試問題');
+  var h='<button class="btn btn-sub noprint" id="back">← 戻る（単元一覧へ）</button>';
+  h+='<h2>'+title+'（'+list.length+'問）</h2>';
+  h+='<div class="row noprint"><button class="btn btn-sm '+(kind==='x'?'btn-red':'btn-sub')+'" data-rk="x">❌ まちがえた</button><button class="btn btn-sm '+(kind==='w'?'btn-gold':'btn-sub')+'" data-rk="w">⚠ 心配</button><button class="btn btn-sm '+(kind==='all'?'btn-main':'btn-sub')+'" data-rk="all">両方</button></div>';
+  if(!list.length){h+='<div class="card">まだ印のついた問題はありません。各単元の「この型の入試問題」で、まちがえた問題に「❌ まちがえた」、自信のない問題に「⚠ 心配」を押すと、ここに集まります。</div>';}
+  else{
+    h+='<div class="small">もう一度解いてから答えを開きましょう。できるようになったら、ボタンを押して印を消します（次に開いたとき一覧から消えます）。</div>';
+    h+=sheetBar('答えと解き方が隠れています。');
+    h+='<div class="sheetbox closed" id="sheetbox">';
+    var last='';
+    list.forEach(function(it){
+      var g=it.u.n+'-'+it.p.id;
+      if(g!==last){if(last)h+='</ol></div>';last=g;
+        h+='<div class="card pat"><div class="pat-h"><span class="pat-lab">'+esc(it.u.ch.sec)+' パターン'+it.p.lab+'</span><span class="pat-t">'+it.p.t+'</span></div><a href="#unit/'+it.u.n+'/'+it.p.id+'" class="small noprint">→ このパターンの「覚えよう」と例題を見る</a>'+gbBox(it.u,it.p)+'<ol class="nyu">';}
+      var q=it.q;
+      h+='<li><span class="qn">('+(it.i+1)+')</span>'+q.q+'<span class="src">'+esc(q.src)+'</span>'+mkBtns(nkey(it.u,it.p,q),save.mk[nkey(it.u,it.p,q)]||'')+
+        '<div class="na">答え　<span class="rs">'+q.a+'</span></div>'+(q.how?'<div class="how">解き方　<span class="rs">'+q.how+'</span></div>':'')+'</li>';
+    });
+    h+='</ol></div></div>';
+  }
+  var bw=bothOf(0).length;
+  if(bw)h+='<button class="btn btn-main btn-block noprint" id="bq">✏️ まちがえた・心配なパターンの4択に挑戦（'+bw+'問）</button>';
+  app.innerHTML=h;
+  bindSheet();
+  document.getElementById('back').onclick=function(){go('home');};
+  Array.prototype.forEach.call(app.querySelectorAll('[data-rk]'),function(b){b.onclick=function(){go('review/'+b.getAttribute('data-rk'));};});
+  var bq=document.getElementById('bq');if(bq)bq.onclick=function(){startQuiz(0,'both');};
+  math(app);window.scrollTo(0,0);
+}
+function route(){
+  var h=(location.hash||'#home').replace(/^#/,'');
+  var rv=h.match(/^review\/(x|w|all)$/);if(rv)return reviewView(rv[1]);
+  var t=h.match(/^text(?:\/(\d+))?$/);if(t)return textView(t[1]?parseInt(t[1],10):0);
+  var m=h.match(/^unit\/(\d+)(?:\/(\w+))?$/);
+  if(m)return unitView(parseInt(m[1],10),m[2]);
+  home();
+}
+window.addEventListener('hashchange',route);
+function start(){route();}
+if(window.renderMathInElement||document.readyState==='complete')start();else window.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>

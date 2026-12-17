@@ -333,7 +333,7 @@ function unitView(n,focus){
   S=null;
   var u=unitByN(n);if(!u){home();return;}
   var w=wrongOf(n).length;
-  var h='<button class="btn btn-sub noprint" id="back">← 戻る（単元一覧へ）</button>';
+  var h='<button class="btn btn-sub noprint" id="back">← 戻る（単元一覧へ）</button> <a class="btn btn-sub noprint" href="https://realizefield.github.io/gamba_chugaku_seito/gamba_chugaku_seito.html">🏠 中学生ページへ戻る</a>';
   h+='<h2>'+u.n+'　'+esc(u.ch.name)+'：'+esc(gname(u.t))+'</h2><div class="small">'+u.pats.length+'パターン（やさしい順）。赤い部分が隠れています。全部を開くボタンのほかに、赤い部分をタップすると1つずつ見られます。</div>';
   h+=sheetBar('ルール・解き方・入試問題の答えが隠れています。自分で考えてから開きましょう。');
   h+='<div class="sheetbox closed" id="sheetbox">';
@@ -345,7 +345,7 @@ function unitView(n,focus){
   h+='<div class="row">';
   if(n>1)h+='<button class="btn btn-sub" id="prev">← 前の単元</button>';
   if(n<UNITS.length)h+='<button class="btn btn-sub" id="next">次の単元 →</button>';
-  h+='</div><div class="note">※問題の出典（都道府県名・高校名）は、その問題が出された入試を表しています。</div>';
+  h+='</div><a class="btn btn-sub btn-block noprint" href="https://realizefield.github.io/gamba_chugaku_seito/gamba_chugaku_seito.html">🏠 GAMBA 中学生ページへ戻る</a><div class="note">※問題の出典（都道府県名・高校名）は、その問題が出された入試を表しています。</div>';
   app.innerHTML=h;
   bindSheet();
   document.getElementById('back').onclick=function(){go('home');};

@@ -81,7 +81,7 @@ function arcD(cx,cy,r,a0,a1){if(a1-a0>=359.99)return `M${f1(cx-r)},${f1(cy)} a${
 const sec=(cx,cy,r,a0,a1,fl,sk,sw,ex)=>`<path d="${secD(cx,cy,r,a0,a1)}" fill="${fl||K.fill}" stroke="${sk||'none'}" stroke-width="${sw||1}" ${ex||''}/>`;
 const arc=(cx,cy,r,a0,a1,sk,sw,ex)=>`<path d="${arcD(cx,cy,r,a0,a1)}" fill="none" stroke="${sk}" stroke-width="${sw||3}" stroke-linecap="round" ${ex||''}/>`;
 const L=(x1,y1,x2,y2,c,w,da)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c||K.ink}" stroke-width="${w||2}" stroke-linecap="round" ${da?`stroke-dasharray="${da}"`:''}/>`;
-const T=(x,y,s,c,sz,an,w)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c||K.ink}" font-size="${sz||15}" text-anchor="${an||'middle'}" font-weight="${w||700}" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${s}</text>`;
+const T=(x,y,s,c,sz,an,w)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c||K.ink}" font-size="${sz||15}" text-anchor="${an||'middle'}" font-weight="${w||700}" ${c==='#fff'?'':'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"'}>${s}</text>`;
 const Ci=(cx,cy,r,fl,sk,sw,ex)=>`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="${fl||'none'}" stroke="${sk||'none'}" stroke-width="${sw||2}" ${ex||''}/>`;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sg=(t,a,b)=>cl((t-a)/(b-a),0,1);
@@ -158,6 +158,59 @@ const FG={
   return b},
  pi(p,t){const u=sg(t,0,.5),v=ez(sg(t,.5,.9));const s='3.14159265358979…';const n=Math.round(s.length*u);let b=T(170,95,s.slice(0,n),K.ink,26);
   b+=T(170,40,'円周 ÷ 直径 ＝',K.blue,18);if(v>0)b+=`<g opacity="${v}">`+T(170,165,'＝ π',K.pink,54)+T(170,215,'（パイ ＝ 円周率）',K.pink,17)+`</g>`;return b},
+ /* ページの図をそのまま使う（fn＝ページの関数名） */
+ pg(p,t){const f=window[p.fn];if(!f)return '';let h=f(p.o||{});h=h.replace(/<svg([^>]*?)width="[^"]*"([^>]*?)height="[^"]*"/,'<svg$1width="340"$2height="250"');return `<g opacity="${ez(sg(t,0,.4))}">${h}</g>`},
+ condev(p,t){const l=p.l,r=p.r,th=360*r/l,Lp=p.L||105,rr=Lp*r/l,cx=170,ay=p.ay||16,a0=90-th/2,u=ez(sg(t,0,.5));let b='';
+  const arcY=ay+Lp,ccy=arcY+rr;const hs=p.hl==='side',hb=p.hl==='base',ha=p.hl==='arc';
+  b+=sec(cx,ay,Lp,a0,a0+th,hs?'#f783ac':K.fill,K.ink,2);b+=Ci(cx,ccy,rr,hb?'#f783ac':'#e7f5ff',K.ink,2);
+  if(ha){b+=arc(cx,ay,Lp,a0,a0+th*u,K.red,6);b+=arc(cx,ccy,rr,-90-180*u,-90+180*u,K.red,6);if(u>.95)b+=T(cx+Lp*.95,arcY-10,'弧',K.red,16)+T(cx+rr+50,ccy+6,'底面の円周',K.red,15)}
+  const e=pt(cx,ay,Lp,a0);b+=T((cx+e[0])/2+12,(ay+e[1])/2,p.ll||('母線 '+l+'cm'),K.or,14,'start');
+  b+=L(cx,ccy,cx+rr,ccy,K.blue,2.5)+T(cx+rr/2,ccy-6,p.rl||(r+'cm'),K.blue,13);
+  if(p.tl)b+=T(cx,ay+30,p.tl,K.pink,15);return b},
+ coneunroll(p,t){const l=p.l,r=p.r,th=360*r/l,Lp=105,rr=Lp*r/l,cx=170,ay=16,u=ez(sg(t,0,.3)),v=ez(sg(t,.35,.9)),w=ez(sg(t,.9,1));let b='';
+  if(v<1){const o=1-v;const h=Math.sqrt(l*l-r*r)/l*Lp*1.2,bx=rr*1.3,by=ay+20+h,ry=bx*.3;
+   b+=`<g opacity="${o}">`+`<path d="M${cx},${ay+20} L${cx-bx},${by} A${bx},${ry} 0 0 0 ${cx+bx},${by} Z" fill="${K.fill}" stroke="${K.ink}" stroke-width="2"/>`+
+   `<ellipse cx="${cx}" cy="${by}" rx="${bx}" ry="${ry}" fill="none" stroke="${K.ink}" stroke-width="1.5" stroke-dasharray="4 3"/>`+L(cx,ay+20,cx+bx,by,K.or,3)+T(cx+bx/2+30,(ay+20+by)/2,'母線',K.or,14)+`</g>`}
+  if(v>0){const tv=th*v,a0=90-tv/2,arcY=ay+Lp;b+=`<g opacity="${v}">`+sec(cx,ay,Lp,a0,a0+tv,K.fill,K.ink,2)+arc(cx,ay,Lp,a0,a0+tv,K.red,5)+
+   Ci(cx,arcY+rr+(1-v)*30,rr,'#e7f5ff',K.red,4)+`</g>`;
+   if(w>0)b+=`<g opacity="${w}">`+T(cx,ay+Lp*.55,'側面',K.blue,16)+T(cx,arcY+rr+6,'底面',K.blue,15)+T(cx,arcY+2*rr+22,'弧 ＝ 底面の円周',K.red,15)+`</g>`}
+  return b},
+ cylunroll(p,t){const r=p.r,h=p.h,k=Math.min(226/(2*Math.PI*r),72/h*1.0,12),rr=r*k,H=h*k,W=2*Math.PI*r*k,cx=170,y0=125-H/2,u=ez(sg(t,.35,.85)),w=sg(t,.88,1);let b='';
+  if(u<1){const o=1-u,ry=rr*.3,ty=110-H/2,by=110+H/2;b+=`<g opacity="${o}">`+`<path d="M${cx-rr},${ty} L${cx-rr},${by} A${rr},${ry} 0 0 0 ${cx+rr},${by} L${cx+rr},${ty}" fill="${K.fill}" stroke="${K.ink}" stroke-width="2"/>`+
+   `<ellipse cx="${cx}" cy="${ty}" rx="${rr}" ry="${ry}" fill="#e7f5ff" stroke="${K.ink}" stroke-width="2"/>`+`</g>`}
+  if(u>0){const Wn=lerp(2*rr,W,u),x0=cx-W/2;b+=`<g opacity="${Math.min(1,u*2)}">`+`<rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(Wn)}" height="${f1(H)}" fill="${K.fill}" stroke="${K.ink}" stroke-width="2"/>`+
+   L(x0,y0,x0+Wn,y0,K.red,4)+Ci(x0+rr+4,y0-rr,rr,'#e7f5ff',K.red,3)+Ci(x0+rr+4,y0+H+rr,rr,'#e7f5ff',K.ink,2)+`</g>`;
+   if(w>0)b+=`<g opacity="${w}">`+T(x0+W,y0-8,p.wl||'横 ＝ 底面の円周',K.red,14,'end')+T(x0+W+6,y0+H/2+5,p.hl||'高さ',K.or,14,'start')+T(x0+W/2+rr/2,y0+H/2+5,p.sl||'側面',K.blue,15)+`</g>`}
+  return b},
+ fill3(p,t){let b='';const bx=40,cw=100,ty=60,by=200,ry=14,cx2=245;
+  const k=Math.min(3,Math.floor(t*3.3)),part=cl(t*3.3-k,0,1),lev=Math.min(1,(k+(k<3?ez(part):0))/3);
+  b+=`<path d="M${bx+cw/2},${ty} L${bx},${by} A${cw/2},${ry} 0 0 0 ${bx+cw},${by} Z" fill="#74c0fc" stroke="${K.ink}" stroke-width="2"/>`+`<ellipse cx="${bx+cw/2}" cy="${by}" rx="${cw/2}" ry="${ry}" fill="none" stroke="${K.ink}" stroke-width="1.5" stroke-dasharray="4 3"/>`+T(bx+cw/2,by+34,'円すい',K.blue,15);
+  const wy=by-(by-ty)*lev;b+=`<path d="M${cx2-50},${wy} L${cx2-50},${by} A50,${ry} 0 0 0 ${cx2+50},${by} L${cx2+50},${wy}" fill="#a5d8ff"/>`+`<ellipse cx="${cx2}" cy="${wy}" rx="50" ry="${ry}" fill="#74c0fc"/>`;
+  b+=`<path d="M${cx2-50},${ty} L${cx2-50},${by} A50,${ry} 0 0 0 ${cx2+50},${by} L${cx2+50},${ty}" fill="none" stroke="${K.ink}" stroke-width="2"/><ellipse cx="${cx2}" cy="${ty}" rx="50" ry="${ry}" fill="none" stroke="${K.ink}" stroke-width="2"/>`;
+  for(let i=1;i<3;i++){const y=by-(by-ty)*i/3;b+=L(cx2-50,y,cx2-38,y,K.gray,1.5)}
+  b+=T(cx2,by+34,'円柱',K.blue,15);b+=T(170,30,k>=3?'3杯で いっぱい！':`${Math.min(3,k+1)}杯目`,K.pink,18);return b},
+ sph4(p,t){let b='';const sx=85,sy=125,R=58;b+=Ci(sx,sy,R,'#ffd8a8',K.ink,2)+`<ellipse cx="${sx}" cy="${sy}" rx="${R}" ry="${R*.28}" fill="none" stroke="${K.ink}" stroke-width="1.2" stroke-dasharray="4 3"/>`+L(sx,sy,sx+R,sy,K.or,2.5)+T(sx+R/2,sy-8,'r',K.or,15)+T(sx,sy+R+26,'球の表面',K.or,15);
+  const P=[[215,80],[290,80],[215,165],[290,165]];const n=Math.floor(sg(t,.1,.9)*4.99);
+  P.forEach((q,i)=>{if(i<n)b+=Ci(q[0],q[1],33,'#ffd8a8',K.ink,1.5)+T(q[0],q[1]+6,'πr²',K.ink,15);else b+=Ci(q[0],q[1],33,'none',K.gray,1,'stroke-dasharray="3 3"')});
+  if(t>.92)b+=T(252,232,'円 4つ分 ＝ 4πr²',K.pink,17);return b},
+ sphcyl(p,t){let b='';const cx=170,cy=125,R=72,ry=18,u=ez(sg(t,0,.5)),v=ez(sg(t,.5,1));
+  b+=`<path d="M${cx-R},${cy-R} L${cx-R},${cy+R} A${R},${ry} 0 0 0 ${cx+R},${cy+R} L${cx+R},${cy-R}" fill="#e7f5ff" stroke="${K.ink}" stroke-width="2"/><ellipse cx="${cx}" cy="${cy-R}" rx="${R}" ry="${ry}" fill="#f1f3f5" stroke="${K.ink}" stroke-width="2"/>`;
+  b+=`<g opacity="${u}">`+Ci(cx,cy,R,'#ffa94d',K.ink,2)+`<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${ry}" fill="none" stroke="${K.ink}" stroke-width="1" stroke-dasharray="4 3"/>`+L(cx,cy,cx+R,cy,K.blue,2.5)+T(cx+R/2,cy-8,'r',K.blue,15)+`</g>`;
+  if(v>0)b+=`<g opacity="${v}">`+T(cx,22,'球 ＝ ぴったり入る円柱の 3分の2',K.pink,16)+T(cx+R+8,cy+5,'高さ 2r',K.ink,13,'start')+`</g>`;return b},
+ rot(p,t){const ax=p.ax||130,by=205;let pts;const r=p.r,h=p.h||p.r;
+  if(p.shape==='rect')pts=[[0,0],[r,0],[r,h],[0,h]];else if(p.shape==='tri')pts=[[0,0],[r,0],[0,h]];else{pts=[[0,0]];for(let a=0;a<=90;a+=7.5)pts.push([r*Math.cos(rad(a)),r*Math.sin(rad(a))])}
+  const k=Math.min(100/r,150/h),e=.28,phi=360*ez(sg(t,.12,.85)),fin=sg(t,.86,1);
+  const S=(x,y,ph)=>[ax+x*k*Math.cos(rad(ph)),by-y*k+x*k*e*Math.sin(rad(ph))];let b=L(ax,by+18,ax,by-h*k-22,K.ink,1.8,'8 4')+T(ax-8,by-h*k-26,'ℓ',K.ink,16,'end');
+  const tr=p.shape==='quarter'?pts.filter((q,i)=>i%2===1||i===pts.length-1):pts;
+  tr.forEach(q=>{if(q[0]<=0.001)return;const st=fin>0?360:phi;if(st<1)return;let d='';for(let a=0;a<=st;a+=6){const s=S(q[0],q[1],a);d+=(a?'L':'M')+f1(s[0])+','+f1(s[1])}b+=`<path d="${d}" fill="none" stroke="${K.blue}" stroke-width="1.6" opacity=".8"/>`});
+  if(fin>0){const m=pts.map(q=>S(q[0],q[1],180));b+=`<polygon points="${m.map(s=>s.map(f1).join(',')).join(' ')}" fill="rgba(165,216,255,${.6*fin})" stroke="${K.blue}" stroke-width="1.5"/>`}
+  const sp=pts.map(q=>S(q[0],q[1],fin>0?0:phi));b+=`<polygon points="${sp.map(s=>s.map(f1).join(',')).join(' ')}" fill="rgba(255,169,77,.75)" stroke="${K.or}" stroke-width="2"/>`;
+  if(t<.12||fin>0){if(p.rl)b+=T(ax+r*k/2,by+18,p.rl,K.or,14);if(p.hl)b+=T(ax+(p.shape==='tri'?-10:r*k+8),by-h*k/2,p.hl,K.or,14,p.shape==='tri'?'end':'start')}
+  if(fin>.5&&p.lab)b+=T(330,28,'→ '+p.lab,K.pink,20,'end');return b},
+ hemi(p,t){const cx=170,cy=150,R=100,ry=28,u=ez(sg(t,0,.5)),v=ez(sg(t,.5,1));let b='';
+  b+=`<path d="M${cx-R},${cy} A${R},${R} 0 0 1 ${cx+R},${cy} A${R},${ry} 0 0 1 ${cx-R},${cy}Z" fill="${p.hl!=='lid'&&u>0?'rgba(247,131,172,'+(.7*u)+')':K.fill}" stroke="${K.ink}" stroke-width="2"/>`;
+  b+=`<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${ry}" fill="${p.hl!=='dome'&&v>0?'rgba(255,212,59,'+(.9*v)+')':'#e7f5ff'}" stroke="${K.ink}" stroke-width="2"/>`+L(cx,cy,cx+R,cy,K.or,2.5)+T(cx+R/2,cy-6,p.r+'cm',K.or,14);
+  if(p.hl!=='lid'&&u>.9)b+=T(cx,cy-R-10+20,'球面の半分',K.pink,16);if(p.hl!=='dome'&&v>.9)b+=T(cx,cy+ry+28,'ふた（円）',K.or,16);return b},
  /* 中心角を動かせるおうぎ形（スライダー） */
  sdial:{ctl:[{k:'th',lab:'中心角',min:1,max:360,step:1,u:'°'}],
   draw(p,t,v){const cx=170,cy=118,R0=92,th=v.th;let b='';
@@ -193,7 +246,7 @@ function open(ex){
   const fig=mkFig(P.querySelector('.fg'));
   const dots=[...P.querySelectorAll('.dots i')];
   const au=new Audio(),fx=new Audio();au.preload='none';
-  let cur=-1,playing=false,waitQ=false,lastF=null;
+  let cur=-1,playing=false,waitQ=false,lastF=null,tmr=0;
   function board(k){const Lr=[];for(let i=0;i<=k;i++){const s=S[i];if(s.clr)Lr.length=0;if(s.b!=null){if(s.r&&Lr.length)Lr[Lr.length-1]=[s.b,i];else Lr.push([s.b,i]);}}
     bd.innerHTML=Lr.map(([h,i])=>`<div class="ln${i===k?' now pop':''}">${h}</div>`).join('');const n=bd.querySelector('.now');if(n)n.scrollIntoView({block:'nearest'});}
   function figAt(k){let f=null;for(let i=k;i>=0;i--)if(S[i].f){f=S[i].f;break}if(f&&f!==lastF){lastF=f;fig.set(f)}else if(f&&S[k].f)fig.set(f)}
@@ -206,12 +259,12 @@ function open(ex){
       if(!waitQ)return;const i=+b.dataset.o;
       if(i===q.ok){b.classList.add('ok');waitQ=false;fx.src=LIB+'voice/ok.mp3';fx.play().catch(()=>{});
         qz.querySelector('.hint').innerHTML='<span style="color:#2b8a3e">⭕ 正解です！</span>';
-        setTimeout(()=>{qz.classList.remove('on');go(k+1,true);},1500);}
+        clearTimeout(tmr);tmr=setTimeout(()=>{if(cur===k){qz.classList.remove('on');go(k+1,true);}},1500);}
       else{b.classList.remove('ng');void b.offsetWidth;b.classList.add('ng');fx.src=LIB+'voice/ng.mp3';fx.play().catch(()=>{});
         qz.querySelector('.hint').textContent='💡 '+(q.hint||'もう一度考えてみましょう。');}
     });}
   function go(k,auto){
-    if(k<0||k>=S.length)return;cur=k;waitQ=false;qz.classList.remove('on');
+    if(k<0||k>=S.length)return;clearTimeout(tmr);cur=k;waitQ=false;qz.classList.remove('on');
     dots.forEach((d,i)=>d.classList.toggle('on',i===k));board(k);figAt(k);show(k,0);bar.style.width='0';
     P.querySelector('.try').classList.toggle('on',k===S.length-1);
     au.src=LIB+S[k].a;if(S[k+1]){const n=new Audio();n.preload='auto';n.src=LIB+S[k+1].a;}
@@ -221,7 +274,7 @@ function open(ex){
   au.addEventListener('timeupdate',()=>{if(!au.duration)return;const r=au.currentTime/au.duration;bar.style.width=(r*100)+'%';show(cur,Math.min(1,r*1.08));});
   au.addEventListener('ended',()=>{show(cur,1);bar.style.width='100%';
     if(S[cur].quiz){setPlay(false);pb.textContent='▶ つづき';quiz(cur);return;}
-    if(cur<S.length-1)setTimeout(()=>{if(playing)go(cur+1,true);},S[cur].wait||900);else setPlay(false);});
+    if(cur<S.length-1){const c=cur;tmr=setTimeout(()=>{if(playing&&cur===c)go(c+1,true);},S[cur].wait||900);}else setPlay(false);});
   pb.onclick=()=>{if(playing){au.pause();setPlay(false);return;}
     if(cur<0||(cur===S.length-1&&au.ended)){go(0,true);return;}
     if(waitQ)return;if(au.ended){go(cur+1,true);return;}

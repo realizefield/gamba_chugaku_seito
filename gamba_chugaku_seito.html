@@ -98,6 +98,14 @@
   .card-desc { padding: 12px 20px 14px; font-size: 0.76rem; color: var(--muted); line-height: 1.7; border-top: 1px solid #f0f0f0; }
   .card-units { padding: 8px 20px 12px; display: flex; flex-wrap: wrap; gap: 5px; border-top: 1px solid #f0f0f0; }
   .unit-tag { font-size: 0.65rem; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+
+  /* テキストボタン（2026-12-20） */
+  .tb-row { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+  .tb { font-size:0.66rem; font-weight:700; padding:3px 9px; border-radius:12px; text-decoration:none; border:1.5px solid var(--orange); color:var(--orange); background:#fff; cursor:pointer; font-family:inherit; line-height:1.4; }
+  .tb:hover { background:var(--orange-light); }
+  .tb.tb-ny { border-color:#b3261e; color:#b3261e; }
+  .tb.tb-ny:hover { background:#fdf0f0; }
+  .subject-card.card-click { cursor:pointer; }
   .card-footer-link { padding: 10px 20px; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 
   /* 英語：青 */
@@ -459,13 +467,14 @@
     </a>
 
     <!-- 数学：計算 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math/gamba_chugaku.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math/gamba_chugaku.html">
       <div class="card-top">
         <div class="card-emoji">🧮</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">計算</div>
           <div class="card-level">⭐ 中1〜中3対応</div>
+          <div class="tb-row"><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/3" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">分数・小数・正負の数から方程式の計算まで、つまずきやすいポイントを丁寧に解説。計算力の土台を固めます。</div>
@@ -475,17 +484,18 @@
         <span class="unit-tag">方程式の計算</span>
         <span class="unit-tag">平方根</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math/gamba_chugaku.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：文章題 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/bunshoudai/bunshou_index.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/bunshoudai/bunshou_index.html">
       <div class="card-top">
         <div class="card-emoji">📝</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">文章題</div>
           <div class="card-level">⭐ 中1〜中3対応</div>
+          <div class="tb-row"><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/25" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">一次方程式・連立方程式・二次方程式の文章題を、段階的に解けるように丁寧に解説。式の立て方が身につきます。</div>
@@ -495,17 +505,18 @@
         <span class="unit-tag">食塩水・速さ</span>
         <span class="unit-tag">二次方程式（全8テーマ）</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/bunshoudai/bunshou_index.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：関数 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-kansu/kansuu.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-kansu/kansuu.html">
       <div class="card-top">
         <div class="card-emoji">📊</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">関数</div>
           <div class="card-level">⭐ 中1〜中3対応</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/kansu_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/kansu_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/kansu_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/41" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">正比例・反比例・一次関数を、グラフと式を関連付けて学習。視覚的に理解できます。</div>
@@ -514,17 +525,18 @@
         <span class="unit-tag">一次関数</span>
         <span class="unit-tag">グラフ</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-kansu/kansuu.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：文字式の証明 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-mojiproof/MA_proof_index.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-mojiproof/MA_proof_index.html">
       <div class="card-top">
         <div class="card-emoji">✏️</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">文字式の証明</div>
           <div class="card-level">⭐ 中2対応</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/mojishiki_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/mojishiki_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/mojishiki_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">文字式を使って「なぜそうなるか」を論理的に説明する力を養います。倍数・偶奇・連続整数・桁の証明まで段階的に学習。</div>
@@ -534,17 +546,18 @@
         <span class="unit-tag">連続する整数</span>
         <span class="unit-tag">桁・倍数判定</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-mojiproof/MA_proof_index.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：平行線と角 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math/heikosen-to-kaku.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math/heikosen-to-kaku.html">
       <div class="card-top">
         <div class="card-emoji">📐</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">平行線と角</div>
           <div class="card-level">⭐ 中2対応</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/heikosen_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/heikosen_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/heikosen_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/30" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">同位角・錯角から、三角形の外角・多角形・二等分線・星形まで。図とステップで丁寧に解説。入試対策の応用編つきです。</div>
@@ -554,17 +567,18 @@
         <span class="unit-tag">多角形の角</span>
         <span class="unit-tag">入試対策</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math/heikosen-to-kaku.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：二次関数 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-kansu/nijikansuu.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-kansu/nijikansuu.html">
       <div class="card-top">
         <div class="card-emoji">📈</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">二次関数</div>
           <div class="card-level">⭐ 中3対応</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/nijikansu_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/nijikansu_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/nijikansu_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/44" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">y＝ax² のグラフから変域・交点・面積まで、図とステップで丁寧に解説。基礎から応用まで段階的に学べます。</div>
@@ -574,17 +588,18 @@
         <span class="unit-tag">交点・面積</span>
         <span class="unit-tag">等積変形</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-kansu/nijikansuu.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：合同の証明 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-goudou/goudou-gamba.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-goudou/goudou-gamba.html">
       <div class="card-top">
         <div class="card-emoji">📐</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">合同の証明</div>
           <div class="card-level">⭐ 中2対応　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/goudou_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/goudou_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/goudou_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/31" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">🔊 例題に音声解説あり（四国めたん）。合同条件から、二等辺三角形・直角三角形の証明まで。証明の例題は「ヒント」を押すと、図の辺や角に色がついて、目をつけるところがわかります。総合テストつきです。</div>
@@ -596,17 +611,18 @@
         <span class="unit-tag">直角三角形</span>
         <span class="unit-tag">角をたす・ひく</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-goudou/goudou-gamba.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：相似 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-souji/souji-gamba.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-souji/souji-gamba.html">
       <div class="card-top">
         <div class="card-emoji">🔺</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">相似</div>
           <div class="card-level">⭐ 中3対応　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/souji_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/souji_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/souji_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">🔊 例題に音声解説あり（四国めたん）。相似の意味から、相似条件・相似の証明・長さの求め方・中点連結定理まで。証明の例題は「ヒント」を押すと、図の角や辺に色がついて、目をつけるところがわかります。応用編つきです。</div>
@@ -618,17 +634,18 @@
         <span class="unit-tag">中点連結定理</span>
         <span class="unit-tag">証明の応用</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-souji/souji-gamba.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：相似と計量 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/soji-to-keiryo/soji-to-keiryo.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/soji-to-keiryo/soji-to-keiryo.html">
       <div class="card-top">
         <div class="card-emoji">📏</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">相似と計量</div>
           <div class="card-level">⭐ 中3対応　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/keiryo_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/keiryo_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/keiryo_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">🔊 例題に音声解説あり（四国めたん）。相似な図形の面積比・表面積比・体積比を、「小さい図を1にして、となりの図形から考える」方法でやさしく解説。スライダーで動かして確かめられ、例題は1ステップずつ表示。応用編つきです。</div>
@@ -640,17 +657,18 @@
         <span class="unit-tag">回転体・切断</span>
         <span class="unit-tag">応用</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/soji-to-keiryo/soji-to-keiryo.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：作図 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-zukei/sakuzu-chu1.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-zukei/sakuzu-chu1.html">
       <div class="card-top">
         <div class="card-emoji">📏</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">作図</div>
           <div class="card-level">⭐ 中1対応　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/sakuzu_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/sakuzu_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/sakuzu_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/29" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">コンパスと定規を画面で動かして作図を練習。基本の4パターン（角の二等分線・垂直二等分線・垂線）から、円・折り目・最短距離・対称移動まで。例題は線が1ステップずつ現れ、正解すると花吹雪でお祝いします。</div>
@@ -661,17 +679,18 @@
         <span class="unit-tag">折り目・最短距離</span>
         <span class="unit-tag">対称・回転移動</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-zukei/sakuzu-chu1.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：平行四辺形 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-zukei/heikou-shihenkei-gamba.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-zukei/heikou-shihenkei-gamba.html">
       <div class="card-top">
         <div class="card-emoji">▱</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">平行四辺形</div>
           <div class="card-level">⭐ 中2対応　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/heikou_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/heikou_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/heikou_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/32" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">平行四辺形の性質と、平行四辺形になるための5つの条件を、動かして確かめながら覚えられます。証明の例題は「ヒント」を押すと図に色がつき、等積変形は点を動かして面積が変わらないことを体験。正解すると花吹雪でお祝いします。</div>
@@ -682,17 +701,18 @@
         <span class="unit-tag">等積変形</span>
         <span class="unit-tag">証明・総合テスト</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-zukei/heikou-shihenkei-gamba.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：三平方の定理 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-sanheihou/sanheihou.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-sanheihou/sanheihou.html">
       <div class="card-top">
         <div class="card-emoji">📐</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">三平方の定理</div>
           <div class="card-level">⭐ 中3対応　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/sanheihou_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/sanheihou_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/sanheihou_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">🔊 例題に音声解説あり（四国めたん）。三平方の定理が「なぜ成り立つのか」を、式と図で一歩ずつ確かめます。そのあと、計算・補助線・座標・空間図形・特別な三角形・体積まで、図を動かしながら使い方を身につけ、まとめ演習で力をためします。</div>
@@ -707,17 +727,18 @@
         <span class="unit-tag">体積・方程式</span>
         <span class="unit-tag">まとめ演習</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-sanheihou/sanheihou.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：三平方の定理 応用編 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-sanheihou/sanheihou-ouyou.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-sanheihou/sanheihou-ouyou.html">
       <div class="card-top">
         <div class="card-emoji">🧊</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">三平方の定理 応用編</div>
           <div class="card-level">⭐ 中3・入試対策　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/sanheihou-ouyou_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/sanheihou-ouyou_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/sanheihou-ouyou_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">🔊 例題に音声解説あり（四国めたん）。三平方の定理を使う高校入試の応用問題を、11のパターンで練習します。斜辺への垂線、放物線と直線、直方体の頂点から平面までの距離、対称点を使った最短距離、円柱の中の球、立方体の切り口、転がる円、動点まで。「三平方の定理」を終えてからどうぞ。</div>
@@ -729,17 +750,18 @@
         <span class="unit-tag">立方体の切り口</span>
         <span class="unit-tag">動点</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-sanheihou/sanheihou-ouyou.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：面積と体積 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/gamba_chugaku_seito/menseki-taiseki.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/gamba_chugaku_seito/menseki-taiseki.html">
       <div class="card-top">
         <div class="card-emoji">🧊</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">面積と体積</div>
           <div class="card-level">⭐ 中1〜中3対応・入試対策　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/menseki_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/menseki_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/menseki_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a><a class="tb tb-ny" href="https://realizefield.github.io/gamba_chugaku_seito/nyushi_koredakewa.html#unit/37" target="_blank">🎯 入試問題</a></div>
         </div>
       </div>
       <div class="card-desc">円・おうぎ形から、円すい・円柱・球・回転体まで、スライダーやボタンで動かしながら公式の意味を確かめられます。どの問題にもヒント1・2・3（目をつけるところ→式→計算）と解き方がついています。高校入試問題にもチャレンジできます。</div>
@@ -752,17 +774,18 @@
         <span class="unit-tag">展開図</span>
         <span class="unit-tag">入試問題</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/gamba_chugaku_seito/menseki-taiseki.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：確率 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/gamba_chugaku_seito/kakuritsu.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/gamba_chugaku_seito/kakuritsu.html">
       <div class="card-top">
         <div class="card-emoji">🎲</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">確率</div>
           <div class="card-level">⭐ 中2対応・入試対策　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/kakuritsu_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/kakuritsu_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/kakuritsu_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">サイコロ・コイン・くじ・球の確率を、樹形図や36マスの表、動かして確かめるデモで身につけます。「もどす・もどさない・同時に取り出す」「余事象（少なくとも1つ）」まで、すべての問題にヒント1・2・3と解き方がついています。</div>
@@ -774,17 +797,18 @@
         <span class="unit-tag">余事象</span>
         <span class="unit-tag">応用問題</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/gamba_chugaku_seito/kakuritsu.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
     <!-- 数学：度数分布・代表値 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-dosuu-bunpu/dosuu-bunpu.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-dosuu-bunpu/dosuu-bunpu.html">
       <div class="card-top">
         <div class="card-emoji">📊</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">度数分布・代表値</div>
           <div class="card-level">⭐ 中1対応・入試対策　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/data_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/data_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/data_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">相対度数・平均値・中央値・最頻値を、ボタンを押して1ステップずつ確かめながら学べます。階級値を使った平均や、データを並べかえて中央値を見つける様子が動いて見えます。高校入試問題の確認テスト付きです。</div>
@@ -795,18 +819,19 @@
         <span class="unit-tag">最頻値</span>
         <span class="unit-tag">入試問題</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-dosuu-bunpu/dosuu-bunpu.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
 
     <!-- 数学：データと箱ひげ図 -->
-    <a class="subject-card s2" href="https://realizefield.github.io/j-math-hakohige/hakohige.html" target="_blank">
+    <div class="subject-card s2 card-click" data-href="https://realizefield.github.io/j-math-hakohige/hakohige.html">
       <div class="card-top">
         <div class="card-emoji">📦</div>
         <div class="card-info">
           <div class="card-category">数学</div>
           <div class="card-name">データと箱ひげ図</div>
           <div class="card-level">⭐ 中2対応・入試対策　NEW</div>
+          <div class="tb-row"><a class="tb" href="chugaku_text/data_honpen.pdf" target="_blank">📖 テキストを見る</a><button type="button" class="tb tb-print" data-pdf="chugaku_text/data_honpen.pdf">🖨️ 印刷</button><a class="tb" href="chugaku_text/data_bessatsu.pdf" target="_blank">✅ 解答・補充問題</a></div>
         </div>
       </div>
       <div class="card-desc">階級と階級値、四分位数から、箱ひげ図のかき方・読みとり・くらべ方までを学べます。5つの●をドラッグして自分で箱ひげ図をかいたり、ヒストグラムを変えて箱ひげ図の動きを見たりできます。高校入試問題の総合確認付きです。</div>
@@ -817,8 +842,8 @@
         <span class="unit-tag">ヒストグラム</span>
         <span class="unit-tag">入試問題</span>
       </div>
-      <div class="card-footer-link">学習をはじめる <span>→</span></div>
-    </a>
+      <a class="card-footer-link" href="https://realizefield.github.io/j-math-hakohige/hakohige.html" target="_blank" style="text-decoration:none">学習をはじめる <span>→</span></a>
+    </div>
 
   </div>
 
@@ -1567,5 +1592,27 @@
   }
 </script>
 
+
+<script>
+/* テキストボタン：カードを押すと GAMBA、ボタンはそれぞれの PDF・入試ページ */
+(function(){
+  document.querySelectorAll('.card-click').forEach(function(c){
+    c.addEventListener('click',function(e){ if(e.target.closest('a,button'))return; window.open(c.dataset.href,'_blank'); });
+  });
+  document.querySelectorAll('.tb-print').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.dataset.pdf;
+      if(window.matchMedia('(pointer:coarse)').matches){ window.open(u,'_blank'); return; }
+      var f=document.createElement('iframe');
+      f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      f.src=u; document.body.appendChild(f);
+      f.addEventListener('load',function(){
+        setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.open(u,'_blank'); } },600);
+        setTimeout(function(){ f.remove(); },60000);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

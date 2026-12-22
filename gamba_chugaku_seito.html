@@ -262,6 +262,10 @@
   .bottom-btn { display: inline-block; background: var(--orange); color: white; font-weight: 700; font-size: 1rem; padding: 16px 40px; border-radius: 40px; text-decoration: none; letter-spacing: 0.08em; box-shadow: 0 4px 14px rgba(232,101,10,0.35); transition: opacity 0.2s, transform 0.2s; }
   .bottom-btn:hover { opacity: 0.88; transform: translateY(-2px); }
 </style>
+<script>
+/* 生徒ページの入口：高認体験版の目印を消す（体験版を先に開いた方も教材を見られるように）。 */
+try{localStorage.removeItem('gamba_demo_start');localStorage.removeItem('gamba_demo_token');}catch(e){}
+</script>
 </head>
 <body>
 

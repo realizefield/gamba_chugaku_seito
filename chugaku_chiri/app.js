@@ -38,9 +38,12 @@ const store={get(k,d){try{const v=localStorage.getItem(C.prefix+k);return v==nul
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ansOf=q=>q.c[0];
+/* 解説：手順（st）と図（f2）があれば、順番に見せる */
+const expl=q=>(q.st?`<ol class="stp">${q.st.map(x=>`<li>${x}</li>`).join("")}</ol>`:esc(q.e||""))+(q.f2?`<div class="qfig fig">${q.f2.replace("@P@",()=>BASES.polar)}</div>`:"");
 
-const MODES=[["flow","説明"],["quiz","一問一答"],["map","地図問題"],["graph","雨温図・グラフ"],["terms","用語"]];
-const hasM=(u,k)=>k==="map"?mapQs(u).length>0:k==="graph"?(u.gq||[]).length>0:true;
+const MODES=[["flow","説明"],["quiz","一問一答"],["jisa","時差の問題"],["map","地図問題"],["graph","雨温図・グラフ"],["terms","用語"]];
+const JLV=["① 経度の差と時差","② 時刻を求める","③ 応用"];let jl=0;
+const hasM=(u,k)=>k==="jisa"?!!u.jq:k==="map"?mapQs(u).length>0:k==="graph"?(u.gq||[]).length>0:true;
 let st={u:0,m:"flow",sheet:false};
 {const h=(location.hash||"").slice(1).match(/^u(\d+)(?:-(\w+))?$/);
  if(h){const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]===h[2]))st.m=h[2]}}
@@ -89,7 +92,7 @@ function flow(u){
   return head(u)+`<div class="catch">${esc(u.catch)}</div>`+
   `<section class="illus"><div class="steps">${u.flowSteps.map(s=>`<div><span>${esc(s)}</span></div>`).join("")}</div></section>`+
   `<p class="howto">赤い字と、地図の中の語句が重要語句。右下の「赤シート」でかくし、タップで1つずつめくれます。語句をタップすると説明が出ます。🔊で読み上げが聞けます。</p>`+
-  u.secs.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.wide?`<div class="wide">${fmt(s.wide)}</div>`:""}${figs(s)}${s.tbl||""}${s.html||""}${wbHtml(s,u,si)}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">${s.vo?"🎀 めたんの解説を聞く":"🔊 音声解説"}</button>${secQs(u,si).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">${"①②③④⑤⑥⑦⑧⑨⑩"[si]} のミニテスト</button>`:""}</div></section>`).join("")+
+  u.secs.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.wide?`<div class="wide">${fmt(s.wide)}</div>`:""}${figs(s)}${s.tbl||""}${s.html||""}${wbHtml(s,u,si)}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">${s.vo?"🎀 めたんの解説を聞く":"🔊 音声解説"}</button>${secQs(u,si).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">${"①②③④⑤⑥⑦⑧⑨⑩"[si]} のミニテスト</button>`:""}${(u.jq||[]).some(q=>q.s===si)?`<button class="btn fill" data-m="jisa">✏️ 時差の問題（${u.jq.length}問）</button>`:""}</div></section>`).join("")+
   `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">ミニテスト（5問）</button>${hasM(u,"map")?`<button class="btn fill" data-m="map">🗾 地図問題へ</button>`:""}</div>`+
   (C.pdf(u)?`<p class="howto" style="text-align:center">この講の印刷用プリント：<a href="${C.pdf(u)}" target="_blank" rel="noopener">PDF（A4表裏）</a></p>`:"");
 }
@@ -133,7 +136,7 @@ function termQ(k,u,keys){
   return {q:lead+"\n「"+def+"」",c:[k].concat(pool.slice(0,3)),e:k+"（"+t.r+"）"+(t.tip?"　"+t.tip:"")};
 }
 function secQs(u,si){
-  const own=u.quiz.filter(q=>q.s===si),ks=keysIn(u.secs[si]);
+  const own=u.quiz.filter(q=>q.s===si);const jq=(u.jq||[]).filter(q=>q.s===si);if(jq.length)return shuffle(own).slice(0,1).concat([0,1].flatMap(lv=>shuffle(jq.filter(q=>q.lv===lv)).slice(0,2)));const ks=keysIn(u.secs[si]);
   const qs=shuffle(own).slice(0,3).concat(shuffle(mapQs(u,si)).slice(0,2),shuffle((u.gq||[]).filter(q=>q.s===si)).slice(0,1)).slice(0,5);
   shuffle(ks).forEach(k=>{if(qs.length<5)qs.push(termQ(k,u,ks))});
   return shuffle(qs);
@@ -148,7 +151,7 @@ function miniRender(){
   const dn=mt.items.filter(x=>x.ans!=null),ok=dn.filter(x=>x.ans===ansOf(x.q)).length,n=mt.items.length;
   $("#popBox").innerHTML=`<span class="chip">ミニテスト</span><h4 style="font-size:21px">${esc(mt.title)}</h4><p class="rd">${n}問をいっぺんに。答えをタップしよう。</p>`+
    mt.items.map((x,k)=>{const q=x.q,A=ansOf(q),d=x.ans!=null;
-    return `<div class="mtq">${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${k+1}. ${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div>`:""}</div>`}).join("")+
+    return `<div class="mtq">${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${k+1}. ${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${expl(q)}</div>`:""}</div>`}).join("")+
    (dn.length===n?`<div class="card" style="text-align:center;margin-top:12px"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*0.6?"いい調子！":"説明をもう一度読んでみよう。"}</p></div>`:"")+
    `<div class="row" style="justify-content:flex-end;margin-top:10px">${dn.length===n?`<button class="btn" data-act="mini" ${mt.sec!=null?`data-sec="${mt.sec}"`:""}>別の問題でもう一度</button>`:""}<button class="btn fill" data-act="close">とじる</button></div>`;
 }
@@ -162,13 +165,14 @@ function popTerm(k){
 
 /* ----- 4択テスト・用語 ----- */
 let qz=null;
-function quizStart(){const u=UNITS[st.u],src=st.m==="map"?shuffle(mapQs(u)).slice(0,10):st.m==="graph"?u.gq:u.quiz;qz={items:shuffle(src).map(q=>({q,ch:shuffle(q.c),ans:null})),i:0};}
+function quizStart(){const u=UNITS[st.u],src=st.m==="jisa"?u.jq.filter(q=>q.lv===jl):st.m==="map"?shuffle(mapQs(u)).slice(0,10):st.m==="graph"?u.gq:u.quiz;qz={items:(st.m==="jisa"?src:shuffle(src)).map(q=>({q,ch:shuffle(q.c),ans:null})),i:0};}
 function quizView(){
   const u=UNITS[st.u];if(!qz)quizStart();
+  const lv=st.m==="jisa"?`<div class="jlv" role="tablist" aria-label="問題の段階">${JLV.map((t,i)=>`<button role="tab" aria-selected="${i===jl}" data-jl="${i}">${t}<small>${u.jq.filter(q=>q.lv===i).length}問</small></button>`).join("")}</div><p class="howto">答えると、計算の手順と図が出ます。紙に式を書きながら、ゆっくり解きましょう。サマータイム（夏だけ時刻を1時間進めるしくみ）は考えません。</p>`:"";
   if(qz.i>=qz.items.length){const ok=qz.items.filter(x=>x.ans===ansOf(x.q)).length,n=qz.items.length;
-    return head(u)+`<section class="card" style="text-align:center"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*.7?"よくできました！まちがえたところを見直そう。":"説明にもどって、もう一度ためそう。"}</p><div class="row" style="justify-content:center"><button class="btn fill" data-act="qretry">もう一度</button><button class="btn" data-m="flow">説明にもどる</button></div></section>`}
+    return head(u)+lv+`<section class="card" style="text-align:center"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*.7?"よくできました！まちがえたところを見直そう。":"説明にもどって、もう一度ためそう。"}</p><div class="row" style="justify-content:center"><button class="btn fill" data-act="qretry">もう一度</button><button class="btn" data-m="flow">説明にもどる</button></div></section>`}
   const x=qz.items[qz.i],q=x.q,A=ansOf(q),d=x.ans!=null,n=qz.items.length;
-  return head(u)+`<section class="card"><div class="qhead"><span>第${qz.i+1}問 / ${n}</span><span>正解 ${qz.items.filter(y=>y.ans===ansOf(y.q)).length}</span></div><div class="bar"><i style="width:${qz.i/n*100}%"></i></div>${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-q="${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="qnext">${qz.i+1>=n?"結果を見る":"つぎへ"}</button></div>`:""}</section>`;
+  return head(u)+lv+`<section class="card"><div class="qhead"><span>第${qz.i+1}問 / ${n}</span><span>正解 ${qz.items.filter(y=>y.ans===ansOf(y.q)).length}</span></div><div class="bar"><i style="width:${qz.i/n*100}%"></i></div>${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-q="${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${expl(q)}</div><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="qnext">${qz.i+1>=n?"結果を見る":"つぎへ"}</button></div>`:""}</section>`;
 }
 function termsView(){const u=UNITS[st.u],ks=unitKeys(u);
   return head(u)+`<p class="howto">タップすると説明が出ます。この講で出てきた語句です。</p><div class="terms">${ks.map(k=>`<button data-k="${esc(k)}">${esc(k)}<small>${esc(TERMS[k].r)}</small></button>`).join("")}</div>`}
@@ -225,6 +229,7 @@ document.addEventListener("click",e=>{
   let b;
   if(b=c("[data-u]")){go(+b.dataset.u,"flow");return}
   if(b=c("[data-ch]")){go(UNITS.findIndex(u=>u.ch===+b.dataset.ch),"flow");return}
+  if(b=c("[data-jl]")){jl=+b.dataset.jl;go(st.u,"jisa");return}
   if(b=c("[data-m]")){go(st.u,b.dataset.m);return}
   if(b=c(".wbc")){wbPick(c(".wb"),b);return}
   if(b=c(".wbs")){wbPut(c(".wb"),b);return}

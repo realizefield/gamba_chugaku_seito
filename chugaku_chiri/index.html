@@ -154,7 +154,10 @@ body.sheet .ml.rs:not(.open) rect{fill:var(--sheet);stroke:var(--sheet)}body.she
 .ills figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
 .ills svg{display:block;width:100%;height:auto}.ills svg text{font-family:inherit}.ills figcaption{font-size:14.5px;line-height:1.55;padding:6px 10px 8px}
 .qfig svg.map,.qfig svg.clim,.qfig svg.shr{max-height:none;width:100%;margin:0 auto}.qfig svg.clim{max-width:420px}.qfig svg.shr,.fig svg.shr{max-width:640px;background:#fff;border-radius:8px}
-.fig svg.clim{max-width:420px}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.fig svg.clim{max-width:420px}.stp{margin:8px 0;padding:0;list-style:none;counter-reset:s}.stp li{counter-increment:s;background:var(--paper);border-radius:10px;padding:8px 12px;margin:8px 0;line-height:1.9}.stp li::before{content:"手順"counter(s);display:block;font-size:13px;font-weight:800;color:var(--blue)}
+.fb .qfig{background:#fff;border-radius:10px}
+.jlv{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.jlv button{flex:1 1 150px;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;font:inherit;font-weight:700;cursor:pointer}.jlv small{margin-left:8px;opacity:.75}.jlv button[aria-selected=true]{border-color:var(--red);color:var(--red)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 </style></head><body>
 <header><div class="in"><h1>中学地理</h1><p class="lead">江原予備校 GAMBA／地図とイラストで覚える地理</p><nav class="units" id="units" aria-label="講の選択"></nav></div></header>
 <div class="wrap"><div class="modes" id="modes" role="tablist"></div><main id="view"></main><footer class="src">地図：Natural Earth（パブリックドメイン）のデータをもとに作図。気候区分は Rubel ほか（2017）による区分をもとに作図。<br>統計：農林水産省、経済産業省、総務省、財務省などの資料による。年はそれぞれのグラフの下に書いています。</footer></div>

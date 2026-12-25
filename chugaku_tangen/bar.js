@@ -1,6 +1,7 @@
 /* 中学数学の各教材ページに「テキスト・確認プリント」のボタンを加える。
    使い方: <script src="…/chugaku_tangen/bar.js" data-page="kakuritsu" defer></script>
-   PAGES: 章番号・見出しの場所(CSS)・見出しの言葉。見出しのすぐ下にボタンの列を入れる。 */
+   PAGES: 章番号・見出しの場所(CSS)・見出しの言葉・ラベル・テキストの章番号(章番号とちがうとき)。見出しのすぐ下にボタンの列を入れる。
+   inside:1 は見出しではなくカードの中に入れる。print はプリントの置き場(別のフォルダーにあるとき)。 */
 (function(){
   var me=document.currentScript, base=me.src.replace(/[^\/]*$/,'');
   var PAGES={
@@ -12,7 +13,20 @@
     heikou:{key:'heikou',css:'h2.ch',shift:1,rules:[[0,/^平行四辺形の定義/],[1,/^平行四辺形になる/],[2,/^長方形/],[3,/^等積変形/]]},
     sakuzu:{key:'sakuzu',css:'h2',rules:[[1,/^基本①/],[2,/90°の角/],[3,/3点を通る円/],[4,/長方形の折り目/],[4,/が最短/],[5,/対称な点/]]},
     dosuu:{key:'data',css:'h2',rules:[[1,/^1\. /,'1 度数分布表とヒストグラム'],[2,/^2\. /,'2 代表値'],[2,/^4\. /,'2 代表値'],[2,/^5\. /,'2 代表値']]},
-    hakohige:{key:'data',css:'h2',rules:[[2,/^0　/,'2 代表値'],[1,/^0-2/,'1 度数分布表とヒストグラム'],[3,/^1　/,'3 四分位数と四分位範囲'],[4,/^2　/,'4 箱ひげ図'],[4,/^3　/,'4 箱ひげ図'],[4,/^4　/,'4 箱ひげ図']]}
+    hakohige:{key:'data',css:'h2',rules:[[2,/^0　/,'2 代表値'],[1,/^0-2/,'1 度数分布表とヒストグラム'],[3,/^1　/,'3 四分位数と四分位範囲'],[4,/^2　/,'4 箱ひげ図'],[4,/^3　/,'4 箱ひげ図'],[4,/^4　/,'4 箱ひげ図']]},
+    souji:{key:'souji',css:'h2',rules:[[1,/^①/],[2,/^②/],[3,/^③/],[4,/^④/],[5,/^⑤/],[6,/^⑥/],[7,/^⑦/],[8,/^⑧/],[9,/^⑨/],[10,/^⑩/]]},
+    keiryo:{key:'keiryo',css:'h2',rules:[[1,/^①/],[2,/^②/],[3,/^③/],[4,/^④/],[5,/^⑤/],[6,/^⑥/]]},
+    sanheihou:{key:'sanheihou',css:'h2',rules:[[1,/^①/]]},
+    sanheihou2:{key:'sanheihou',css:'h2',rules:[[2,/^1\. /,'この単元']]},
+    sanheihou3:{key:'sanheihou',css:'h2',rules:[[3,/^1\. /,'この単元']]},
+    sanheihou4:{key:'sanheihou',css:'h2',rules:[[4,/^1\. /,'この単元']]},
+    sanheihou5:{key:'sanheihou',css:'h2',rules:[[5,/^1\. /,'この単元']]},
+    sanheihou6:{key:'sanheihou',css:'h2',rules:[[6,/^1\. /,'この単元']]},
+    sanheihou7:{key:'sanheihou',css:'h2',rules:[[7,/^1\. /,'この単元']]},
+    sanheihou8:{key:'sanheihou',css:'h2',rules:[[8,/^1\. /,'この単元']]},
+    sanheihou9:{key:'sanheihou',css:'h2',rules:[[9,/^1\. /,'この単元']]},
+    'sanheihou-ouyou':{key:'sanheihou-ouyou',css:'h2',rules:[[1,/^①/],[2,/^②/],[3,/^③/],[4,/^④/],[5,/^⑤/]]},
+    menseki:{key:'menseki',css:'.card',inside:1,print:'../menseki_print/',rules:[[1,/^①/,'',1],[2,/^②/,'',1],[3,/^③/,'',1],[4,/^④/,'',1],[5,/^⑤/,'',2],[6,/^⑥/,'',3],[7,/^⑦/,'',3],[8,/^⑧/,'',4],[9,/^⑨/,'',4],[10,/^⑩/,'',5],[11,/^⑪/,'',5]]}
   };
   var P=PAGES[me.getAttribute('data-page')]; if(!P) return;
   var st=document.createElement('style');
@@ -23,11 +37,12 @@
     '@media print{.pt-bar{display:none}}';
   document.head.appendChild(st);
   function pad(n){return (n<10?'0':'')+n;}
-  function bar(n,label){
-    var u=base+P.key+'/u'+pad(n+(P.shift||0))+'_', d=document.createElement('div');
+  function bar(n,label,tn){
+    var u=base+P.key+'/u'+pad((tn||n)+(P.shift||0))+'_', v=P.print?base+P.print+'u'+pad(n)+'_':u, d=document.createElement('div');
     d.className='pt-bar'; if(P.style) d.style.cssText=P.style;
-    d.innerHTML=(label?'<b>'+label+'</b>':'')+[['text','📖 テキスト',''],['text_kaitou','テキストの解答','k'],['mondai','📝 確認プリント（A4表裏）','p'],['kaitou','プリントの解答','k']].map(function(x){
-      return '<a class="'+x[2]+'" href="'+u+x[0]+'.pdf" target="_blank" rel="noopener">'+x[1]+'</a>';}).join('');
+    d.innerHTML=(label?'<b>'+label+'</b>':'')+[['text','📖 テキスト',''],['text_kaitou','テキストの解答','k'],['mondai',P.inside?'📝 確認プリント':'📝 確認プリント（A4表裏）','p'],['kaitou','プリントの解答','k']].map(function(x){
+      return '<a class="'+x[2]+'" href="'+(x[0].indexOf('text')?v:u)+x[0]+'.pdf" target="_blank" rel="noopener">'+x[1]+'</a>';}).join('');
+    if(P.inside) d.addEventListener('click',function(e){e.stopPropagation();}); // カードを開かずにPDFだけ開く
     return d;
   }
   function put(){
@@ -37,8 +52,9 @@
         if(!r[1].test(h.textContent.trim())) return false;
         var id=r[0]+':'+r[1].source, done=(h.getAttribute('data-pt')||'').split('|');
         if(done.indexOf(id)<0){
-          var a=h; while(a.nextElementSibling&&a.nextElementSibling.className==='pt-bar') a=a.nextElementSibling;
-          a.parentNode.insertBefore(bar(r[0],r[2]),a.nextSibling);
+          if(P.inside) h.appendChild(bar(r[0],r[2],r[3]));
+          else{ var a=h; while(a.nextElementSibling&&a.nextElementSibling.className==='pt-bar') a=a.nextElementSibling;
+          a.parentNode.insertBefore(bar(r[0],r[2],r[3]),a.nextSibling); }
           h.setAttribute('data-pt',done.concat(id).join('|'));
         }
         return true;

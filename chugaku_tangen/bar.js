@@ -1,6 +1,7 @@
 /* 中学数学の各教材ページに「テキスト・確認プリント」のボタンを加える。
    使い方: <script src="…/chugaku_tangen/bar.js" data-page="kakuritsu" defer></script>
    PAGES: 章番号・見出しの場所(CSS)・見出しの言葉・ラベル・テキストの章番号(章番号とちがうとき)。見出しのすぐ下にボタンの列を入れる。
+   code は単元カードのコード(MA01 など)をファイル名に使う教材で、カードのすぐ下に入れる。
    inside:1 は見出しではなくカードの中に入れる。print はプリントの置き場(別のフォルダーにあるとき)。 */
 (function(){
   var me=document.currentScript, base=me.src.replace(/[^\/]*$/,'');
@@ -26,6 +27,7 @@
     sanheihou8:{key:'sanheihou',css:'h2',rules:[[8,/^1\. /,'この単元']]},
     sanheihou9:{key:'sanheihou',css:'h2',rules:[[9,/^1\. /,'この単元']]},
     'sanheihou-ouyou':{key:'sanheihou-ouyou',css:'h2',rules:[[1,/^①/],[2,/^②/],[3,/^③/],[4,/^④/],[5,/^⑤/]]},
+    keisan:{key:'keisan',css:'.unit-card',code:'.u-code',print:'../renshu_keisan/'}, // 単元コードがファイル名になる
     menseki:{key:'menseki',css:'.card',inside:1,print:'../menseki_print/',rules:[[1,/^①/,'',1],[2,/^②/,'',1],[3,/^③/,'',1],[4,/^④/,'',1],[5,/^⑤/,'',2],[6,/^⑥/,'',3],[7,/^⑦/,'',3],[8,/^⑧/,'',4],[9,/^⑨/,'',4],[10,/^⑩/,'',5],[11,/^⑪/,'',5]]}
   };
   var P=PAGES[me.getAttribute('data-page')]; if(!P) return;
@@ -37,8 +39,9 @@
     '@media print{.pt-bar{display:none}}';
   document.head.appendChild(st);
   function pad(n){return (n<10?'0':'')+n;}
+  function fname(c){return /^M[ABC]/.test(c)?c:c.toLowerCase();} // MA01 / md01
   function bar(n,label,tn){
-    var u=base+P.key+'/u'+pad((tn||n)+(P.shift||0))+'_', v=P.print?base+P.print+'u'+pad(n)+'_':u, d=document.createElement('div');
+    var u=base+P.key+'/'+(P.code?fname(n):'u'+pad((tn||n)+(P.shift||0)))+'_', v=P.print?base+P.print+(P.code?fname(n):'u'+pad(n))+'_':u, d=document.createElement('div');
     d.className='pt-bar'; if(P.style) d.style.cssText=P.style;
     d.innerHTML=(label?'<b>'+label+'</b>':'')+[['text','📖 テキスト',''],['text_kaitou','テキストの解答','k'],['mondai',P.inside?'📝 確認プリント':'📝 確認プリント（A4表裏）','p'],['kaitou','プリントの解答','k']].map(function(x){
       return '<a class="'+x[2]+'" href="'+(x[0].indexOf('text')?v:u)+x[0]+'.pdf" target="_blank" rel="noopener">'+x[1]+'</a>';}).join('');
@@ -47,6 +50,10 @@
   }
   function put(){
     var hs=[].slice.call(document.querySelectorAll(P.css));
+    if(P.code){ hs.forEach(function(h){
+      if(h.getAttribute('data-pt')) return;
+      h.parentNode.insertBefore(bar(h.querySelector(P.code).textContent.trim()),h.nextSibling); h.setAttribute('data-pt','1'); });
+      return; }
     P.rules.forEach(function(r){
       hs.some(function(h){
         if(!r[1].test(h.textContent.trim())) return false;

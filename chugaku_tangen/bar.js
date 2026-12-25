@@ -1,0 +1,46 @@
+/* 中学数学の各教材ページに「テキスト・確認プリント」のボタンを加える。
+   使い方: <script src="…/chugaku_tangen/bar.js" data-page="kakuritsu" defer></script>
+   PAGES: 章番号・見出しの場所(CSS)・見出しの言葉。見出しのすぐ下にボタンの列を入れる。 */
+(function(){
+  var me=document.currentScript, base=me.src.replace(/[^\/]*$/,'');
+  var PAGES={
+    nijikansu:{key:'nijikansu',css:'.g-sec',rules:[[1,/^1　/],[2,/^2　/],[3,/^3　/],[4,/^4　/],[5,/^5　/],[6,/^6　/],[7,/^7　/]]},
+    mojishiki:{key:'mojishiki',css:'.unit-hd,.group-label',rules:[[1,/文字式の操作/],[2,/基本の倍数証明/],[3,/連続する整数/],[5,/条件を代入して/,'5 整数の性質・式の値'],[4,/桁・倍数の高度な証明/,'4 2けた・3けたの整数の証明'],[5,/桁・倍数の高度な証明/,'5 整数の性質・式の値']]},
+    kakuritsu:{key:'kakuritsu',css:'#main .grp,.grp',rules:[[1,/^第1章/],[2,/^第2章/],[3,/^第3章/],[4,/^第4章/],[5,/^第5章/]],style:'grid-column:1/-1'},
+    dosuu:{key:'data',css:'h2',rules:[[1,/^1\. /,'1 度数分布表とヒストグラム'],[2,/^2\. /,'2 代表値'],[2,/^4\. /,'2 代表値'],[2,/^5\. /,'2 代表値']]},
+    hakohige:{key:'data',css:'h2',rules:[[2,/^0　/,'2 代表値'],[1,/^0-2/,'1 度数分布表とヒストグラム'],[3,/^1　/,'3 四分位数と四分位範囲'],[4,/^2　/,'4 箱ひげ図'],[4,/^3　/,'4 箱ひげ図'],[4,/^4　/,'4 箱ひげ図']]}
+  };
+  var P=PAGES[me.getAttribute('data-page')]; if(!P) return;
+  var st=document.createElement('style');
+  st.textContent='.pt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px;font-size:14px;line-height:1.5}'+
+    '.pt-bar b{font-size:13px;color:#33475b}'+
+    '.pt-bar a{display:inline-block;font-weight:bold;text-decoration:none;padding:5px 12px;border-radius:14px;border:1.5px solid #1553a0;background:#fff;color:#1553a0}'+
+    '.pt-bar a.p{background:#1553a0;color:#fff}.pt-bar a.k{border-color:#b8c4d2;color:#52606d}'+
+    '@media print{.pt-bar{display:none}}';
+  document.head.appendChild(st);
+  function pad(n){return (n<10?'0':'')+n;}
+  function bar(n,label){
+    var u=base+P.key+'/u'+pad(n+(P.shift||0))+'_', d=document.createElement('div');
+    d.className='pt-bar'; if(P.style) d.style.cssText=P.style;
+    d.innerHTML=(label?'<b>'+label+'</b>':'')+[['text','📖 テキスト',''],['text_kaitou','テキストの解答','k'],['mondai','📝 確認プリント（A4表裏）','p'],['kaitou','プリントの解答','k']].map(function(x){
+      return '<a class="'+x[2]+'" href="'+u+x[0]+'.pdf" target="_blank" rel="noopener">'+x[1]+'</a>';}).join('');
+    return d;
+  }
+  function put(){
+    var hs=[].slice.call(document.querySelectorAll(P.css));
+    P.rules.forEach(function(r){
+      hs.some(function(h){
+        if(!r[1].test(h.textContent.trim())) return false;
+        var id=r[0]+':'+r[1].source, done=(h.getAttribute('data-pt')||'').split('|');
+        if(done.indexOf(id)<0){
+          var a=h; while(a.nextElementSibling&&a.nextElementSibling.className==='pt-bar') a=a.nextElementSibling;
+          a.parentNode.insertBefore(bar(r[0],r[2]),a.nextSibling);
+          h.setAttribute('data-pt',done.concat(id).join('|'));
+        }
+        return true;
+      });
+    });
+  }
+  put();
+  var t; new MutationObserver(function(){clearTimeout(t);t=setTimeout(put,50);}).observe(document.body,{childList:true,subtree:true});
+})();

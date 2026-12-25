@@ -491,4 +491,5 @@ function refreshCard(id){const st=prog[id];if(!st)return;const u=U.find(x=>x.id=
 function showUnit(id){document.getElementById('index').style.display='none';document.querySelectorAll('.unit').forEach(x=>x.classList.remove('on'));const u=U.find(x=>x.id===id);build(u);document.getElementById('unit_'+id).classList.add('on');scrollTo(0,0)}
 if(window.katex)kxWalk(document.body);
 function showIndex(){document.querySelectorAll('.unit').forEach(x=>x.classList.remove('on'));document.getElementById('index').style.display='grid';scrollTo(0,0)}
-</script></body></html>
+</script><script src="chugaku_tangen/bar.js" data-page="kakuritsu" defer></script>
+</body></html>

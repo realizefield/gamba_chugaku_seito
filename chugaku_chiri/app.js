@@ -91,7 +91,7 @@ function kpTable(s){const r=keysIn(s);if(!r.length)return "";
 function flow(u){
   return head(u)+`<div class="catch">${esc(u.catch)}</div>`+
   `<section class="illus"><div class="steps">${u.flowSteps.map(s=>`<div><span>${esc(s)}</span></div>`).join("")}</div></section>`+
-  `<p class="howto">赤い字と、地図の中の語句が重要語句。右下の「赤シート」でかくし、タップで1つずつめくれます。語句をタップすると説明が出ます。🔊で読み上げが聞けます。</p>`+
+  `<p class="howto">赤い字と、地図の中の語句が重要語句。右下の「赤シート」でかくし、タップで1つずつめくれます。語句をタップすると説明が出ます。🎀をおすと、四国めたんの声と字幕の解説が始まります。</p>`+
   u.secs.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.wide?`<div class="wide">${fmt(s.wide)}</div>`:""}${figs(s)}${s.tbl||""}${s.html||""}${wbHtml(s,u,si)}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">${s.vo?"🎀 めたんの解説を聞く":"🔊 音声解説"}</button>${secQs(u,si).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">${"①②③④⑤⑥⑦⑧⑨⑩"[si]} のミニテスト</button>`:""}${(u.jq||[]).some(q=>q.s===si)?`<button class="btn fill" data-m="jisa">✏️ 時差の問題（${u.jq.length}問）</button>`:""}</div></section>`).join("")+
   `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">ミニテスト（5問）</button>${hasM(u,"map")?`<button class="btn fill" data-m="map">🗾 地図問題へ</button>`:""}</div>`+
   (C.pdf(u)?`<p class="howto" style="text-align:center">この講の印刷用プリント：<a href="${C.pdf(u)}" target="_blank" rel="noopener">PDF（A4表裏）</a></p>`:"");
@@ -180,7 +180,7 @@ function termsView(){const u=UNITS[st.u],ks=unitKeys(u);
 function burst(el){const r=el.getBoundingClientRect();"⚡🎉✨⭐".split("").forEach((c,k)=>{const b=document.createElement("span");b.className="burst";b.textContent=c;b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.top)+"px";b.style.setProperty("--dx",(k-1.5)*50+"px");b.style.setProperty("--dy","-70px");document.body.appendChild(b);setTimeout(()=>b.remove(),950)})}
 
 /* ----- 音声解説 ----- */
-let vo=null,voAudio=null;
+let vo=null,voAudio=null,voNext=null;
 const SYN=window.speechSynthesis;
 function voStop(){if(voAudio){voAudio.onended=voAudio.onerror=null;voAudio.pause();voAudio=null}if(SYN)SYN.cancel();clearTimeout(voStop.t)}
 function voOpen(si){
@@ -195,7 +195,7 @@ function voGo(i){
   if(i>=vo.sents.length){$("#vosub").innerHTML="🎉 おしまい。つぎは、ミニテストにちょうせんしよう！";$("#vobar").style.width="100%";vo.play=false;$("#voplay").textContent="▶ もう一度";vo.i=vo.sents.length;return}
   i=Math.max(0,i);vo.i=i;const s=vo.sents[i];
   $("#vosub").innerHTML=(s.label?`<span class="chip">${s.label}</span><br>`:"")+fmt(s.t);
-  if(s.f!=null&&s.f!==vo.fg){vo.fg=s.f;const f=UNITS.find(u=>u.no===vo.u).secs[vo.si].figs[s.f];$("#vofig").innerHTML=`<p>${esc(f.cap)}</p>`+(f.b?mapSvg(f):f.svg)}
+  if(s.f!=null&&s.f!==vo.fg){vo.fg=s.f;const z=UNITS.find(u=>u.no===vo.u).secs[vo.si],f=(z.figs||[]).concat(z.ill||[])[s.f];$("#vofig").innerHTML=f?`<p>${fmt(f.cap)}</p>`+(f.b?mapSvg(f):f.svg):""}
   $("#vobar").style.width=(i/vo.sents.length*100)+"%";
   (s.t.match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).forEach(m=>{const x=m.slice(2,-2).split("=");const k=x[1]||stripF(x[0]);if(TERMS[k]&&!vo.pops.includes(k)){vo.pops.push(k);const t=TERMS[k];$("#vopops").insertAdjacentHTML("afterbegin",`<div class="vopop"><b>${esc(k)}</b><small>${esc(t.r)}</small><p>${esc(short(t.d))}</p></div>`)}});
   if(vo.play)voSpeak(s,i);
@@ -206,7 +206,8 @@ function voSpeak(s,i){
     if(SYN&&window.SpeechSynthesisUtterance){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=.95;ut.onend=next;ut.onerror=()=>{voStop.t=setTimeout(next,Math.max(2000,txt.length*180))};SYN.cancel();SYN.speak(ut)}
     else voStop.t=setTimeout(next,Math.max(2000,txt.length*180))};
   if(!UNITS.find(u=>u.no===vo.u).secs[vo.si].vo)return tts();
-  const n=`g${vo.u}_${vo.si}_${i}`,a=new Audio(window.VOICE&&VOICE[n]||`voice/${n}.mp3`);voAudio=a;a.onended=next;
+  const src=x=>(window.VOICE_BASE||"voice/")+x.n+".mp3",a=voNext&&voNext.dataset.n===s.n?voNext:new Audio(src(s));voAudio=a;a.onended=next;voNext=null;
+  const w=vo.sents[i+1];if(w){voNext=new Audio(src(w));voNext.preload="auto";voNext.dataset.n=w.n}
   const fb=()=>{if(voAudio===a){voAudio=null;tts()}};a.onerror=fb;const pr=a.play();if(pr&&pr.catch)pr.catch(fb);
 }
 

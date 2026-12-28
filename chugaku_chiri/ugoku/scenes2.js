@@ -1,0 +1,48 @@
+/* 動く図（2）：やませ・こい霧・世界の気候のなぜ？ x.sn=季節など x.g=都市 */
+const TB=(x,y,t,c="#e2384a",s=24)=>`<g><rect x="${x-t.length*s/2-12}" y="${y-s}" width="${t.length*s+24}" height="${s+14}" rx="10" fill="${c}"/>${T(x,y,s,t,"#fff")}</g>`;
+const HL=(x,y,s,t,c,a)=>T(x,y,s,t,c,a).replace("<text ",'<text stroke="#fff" stroke-width="6" stroke-linejoin="round" style="paint-order:stroke" ');
+/* 地図の節では、わくのほうが縦に長いので、上と下を同じ色でのばす（up＝空、dn＝下の[色,幅]） */
+const SV=(l,b,up,dn)=>`<svg viewBox="0 0 900 400" role="img" aria-label="${l}">${up?`<rect y="-300" width="900" height="301" fill="${up}"/>`:""}${(dn||[]).map(([c,x,w])=>`<rect x="${x}" y="399" width="${w}" height="300" fill="${c}"/>`).join("")}<defs>${["#2f7fd6","#e8762c","#8d97a3","#e2384a"].map(MARK).join("")}</defs>${b}</svg>`;
+const STEAM=x=>[0,26,52].map((d,i)=>`<path class="steam" style="animation-delay:${i*.35}s" d="M${x+d} 316q-10 -14 0 -28t0 -28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`).join("");
+const CUR=(d,c)=>`<path d="${d}" class="flow" stroke="${c}" stroke-width="9" stroke-dasharray="20 12" stroke-linecap="round" fill="none"/>`;
+const FOG=(x0,y0,n)=>Array.from({length:n},(_,i)=>`<path class="wind" d="M${x0+i%2*36} ${y0+i*22}h${240-i%3*36}" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none" opacity=".85" style="animation-duration:4s"/>`).join("");
+const RICE=(x,y,sad)=>`<g transform="translate(${x} ${y})"><path d="M0 0Q-2 -26 ${sad?4:0} -44" stroke="${sad?"#8a9a5a":"#6a8f2c"}" stroke-width="5" fill="none"/>${[0,1,2,3].map(i=>`<ellipse cx="${(sad?6:0)+i*4}" cy="${-46+i*7}" rx="${sad?3:5}" ry="${sad?4:6}" fill="${sad?"#c9cfa0":"#f0b43c"}" stroke="#7a6a2c" stroke-width="1.5"/>`).join("")}</g>`;
+Object.assign(SCENES,{
+/* 太平洋側：寒流の上をふく風 */
+yamase:()=>SV("やませのしくみ",`<rect width="900" height="400" fill="#cfd9e2"/><path d="M430 320H900V400H430Z" fill="#4a8fc4"/><path d="M0 332Q60 330 100 240Q140 150 170 140Q210 160 250 268Q280 316 450 322V400H0Z" fill="#9bcf74" stroke="#5f8f45" stroke-width="2.5"/>
+ ${CUR("M880 344H540","#1573c9")}${HL(690,392,24,"親潮（寒流）","#1467c4")}${WIND("M880 110Q700 130 520 200","#2f7fd6",11)}${CLOUD(560,96,1.2,.3,"#b9c4d0")}${CLOUD(420,84,1.3,.6,"#b9c4d0")}${CLOUD(300,96,1,.9,"#b9c4d0")}${FOG(330,196,5)}
+ ${[310,350,390,430].map(x=>RICE(x,326,1)).join("")}${TB(716,72,"やませ","#2f7fd6",30)}${HL(170,216,24,"奥羽山脈","#1f5a2b")}${HL(370,372,24,"日が当たらず、寒い","#33313a")}`,"#cfd9e2",[["#4a8fc4",450,450],["#9bcf74",0,450]]),
+fog:()=>SV("こい霧ができるしくみ",`<rect width="900" height="400" fill="#d5e4ee"/><path d="M400 320H900V400H400Z" fill="#4a8fc4"/><path d="M0 300Q180 288 300 300Q380 306 420 324V400H0Z" fill="#9bcf74" stroke="#5f8f45" stroke-width="2.5"/>
+ ${CUR("M880 346H500","#1573c9")}${HL(680,392,24,"親潮（寒流）","#1467c4")}${WIND("M880 120Q760 130 640 176","#e8762c",11)}${TB(742,84,"あたたかく、しめった風","#e8762c",22)}
+ ${FOG(430,190,6)}${FOG(180,196,5)}<g class="popin" style="animation-delay:.8s">${TB(470,160,"冷やされて、霧になる","#2f7fd6",24)}</g>${HOUSE(200,302,1)}${TB(200,344,"釧路")}<g opacity=".45">${SUN(110,76,30)}</g>`),
+/* 季節風：夏は海から、冬は大陸から */
+monsoon:(o,x)=>{const w=x.sn==="w";return SV(w?"冬の季節風":"夏の季節風",`<rect width="900" height="400" fill="${w?"#ffeccb":"#bfe2f5"}"/><path d="M470 318H900V400H470Z" fill="#4aa9dd"/><path d="M0 226Q90 200 170 236Q270 280 330 296Q420 306 490 322V400H0Z" fill="${w?"#d9c07a":"#8ccb66"}" stroke="#8a7a45" stroke-width="2.5"/>
+ ${w?WIND("M80 140Q300 120 640 210","#8d97a3",12)+SUN(420,64,32)+SUN(700,70,26)+HL(330,190,28,"かわいた風","#59636f"):WIND("M860 190Q680 150 470 170","#e8762c",12)+STEAM(600)+STEAM(720)+CLOUD(420,92,1.3,.3,"#b9c4d0")+CLOUD(300,80,1.4,.7,"#b9c4d0")+DROPS(230,480,120,160,0,26)+HL(700,130,28,"しめった風","#c65a14")}
+ ${TB(110,48,w?"冬":"夏",w?"#2f7fd6":"#e8762c",30)}${HL(110,340,28,"大陸","#6b5526")}${HL(740,376,28,"海","#1467c4")}${HOUSE(390,306,1)}${TB(390,352,x.g||"")}`)},
+/* 赤道は上昇気流で雨、砂漠は下降気流で晴れ */
+hadley:(o,x)=>{const d=x.sn==="d";const dim=k=>`opacity="${k?1:.4}"`;return SV("赤道の雨と、砂漠のかわき",`<rect width="450" height="400" fill="#bfe2f5"/><rect x="450" width="450" height="400" fill="#ffe9bd"/><path d="M0 312H450V400H0Z" fill="#5fae4c"/><path d="M450 312Q560 292 680 312T900 306V400H450Z" fill="#e6c06a"/>
+ <g ${dim(!d)}>${[90,210,330].map(X=>`<g transform="translate(${X} 312)"><path d="M0 0V-44" stroke="#8a5a34" stroke-width="10"/><ellipse cy="-62" rx="42" ry="30" fill="#2f8f46" stroke="#1f5a2b" stroke-width="2"/></g>`).join("")}${WIND("M150 290V150","#e2384a",13)}${WIND("M270 290V150","#e2384a",13)}${CLOUD(150,92,1.4,.3,"#b9c4d0")}${CLOUD(290,88,1.4,.6,"#b9c4d0")}${DROPS(60,390,124,150,0,24)}${HL(210,338,26,"あたたまって、上へ","#c22b3c")}</g>
+ <path d="M340 38H640" stroke="#fff" stroke-width="20" stroke-linecap="round"/>${WIND("M340 38H640","#8d97a3",12)}
+ <g ${dim(d)}>${WIND("M610 70V240","#8d97a3",13)}${WIND("M740 70V240","#8d97a3",13)}${SUN(826,72,32)}<g transform="translate(846 306)"><path d="M0 0V-76M0 -28H-26V-52M0 -40H24V-62" fill="none" stroke="#3f9e4a" stroke-width="15" stroke-linecap="round"/></g>${HL(675,338,26,"かわいた空気が、下へ","#59636f")}</g>
+ ${TB(225,372,"赤道の近く",d?"#a9a39b":"#e2384a",26)}${TB(675,372,"砂漠の地域",d?"#e2384a":"#a9a39b",26)}`)},
+/* 高い土地はすずしい */
+high:(o,x)=>SV("高い土地は、すずしい",`<rect width="900" height="400" fill="#bfe6fb"/><path d="M0 352H900V400H0Z" fill="#8ccb66"/><path d="M170 352Q330 300 390 170Q420 118 470 118H640Q700 124 730 200Q770 316 880 352Z" fill="#c98552" stroke="#8a4a1e" stroke-width="3"/><path d="M414 118H700" stroke="#7cb85a" stroke-width="12" stroke-linecap="round"/>
+ ${HOUSE(560,116,1)}${TB(560,164,x.g||"","#e2384a",28)}${SUN(110,70,30)}<path d="M330 344V124" stroke="#2f7fd6" stroke-width="7" marker-end="url(#ar2f7fd6)"/><g class="popin">${HL(196,216,26,"100m 上がると","#1467c4")}${HL(196,252,30,"約0.6℃ 下がる","#1467c4")}</g>
+ <g class="popin" style="animation-delay:.6s">${TB(780,96,"すずしい","#2f7fd6",26)}</g>${TB(130,388,"低い土地は、暑い","#e8762c",24)}${HL(560,216,24,x.sn||"","#fff").replace('stroke="#fff"','stroke="#6b3a14"')}`),
+/* 太陽の光のかたむき */
+polar:()=>{const ray=(y,x)=>`<path d="M20 ${y}H${x}" stroke="#ffb84d" stroke-width="14" stroke-linecap="round" class="wind" style="animation-duration:1.6s"/>`;return SV("北極に近いほど、光が弱い",`<rect width="900" height="400" fill="#1f2c4a"/><circle cx="600" cy="206" r="180" fill="#5fb0e0"/><path d="M470 100Q520 60 590 66Q640 120 580 150Q500 170 470 100ZM440 190Q520 180 560 230Q540 320 490 330Q440 270 440 190Z" fill="#8ccb66"/><path d="M516 46Q600 4 690 50Q600 82 516 46Z" fill="#fff"/>
+ ${ray(56,498)}${ray(82,462)}${ray(192,412)}${ray(218,412)}<path d="M472 82Q500 50 548 34" stroke="#e2384a" stroke-width="10" fill="none"/><path d="M420 184V226" stroke="#e2384a" stroke-width="12"/><path d="M420 206H780" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>
+ ${T(790,214,24,"赤道","#fff","start")}${TB(200,130,"ななめに当たる：弱い","#2f7fd6",22)}${TB(200,272,"まっすぐ当たる：強い","#e8762c",22)}${T(600,48,26,"北極","#1f2c4a")}`)},
+/* 南半球は季節が逆 */
+south:()=>{const P=(x,m,n)=>`<g transform="translate(${x} 0)"><circle cx="150" cy="216" r="128" fill="#5fb0e0"/><path d="M22 216H278" stroke="#fff" stroke-width="4" stroke-dasharray="10 7"/><path d="M22 216A128 128 0 0 ${n?1:0} 278 216Z" fill="#ffd27a"/>${T(150,56,34,m,"#33313a")}${T(150,160,28,n?"北：夏":"北：冬",n?"#b4470c":"#fff")}${T(150,292,28,n?"南：冬":"南：夏",n?"#fff":"#b4470c")}</g>`;return SV("南半球は、季節が逆",`<rect width="900" height="400" fill="#fff6e0"/>${P(110,"1月",0)}${P(490,"7月",1)}<g>${SUN(450,216,24)}</g>${T(450,386,26,"北半球と南半球では、季節が逆","#c22b3c")}`)},
+/* ロンドン：暖流と偏西風 */
+gulf:()=>SV("暖流と偏西風",`<rect width="900" height="400" fill="#d5ecf8"/><path d="M0 306H620V400H0Z" fill="#4aa9dd"/><path d="M590 312Q640 288 720 286Q820 280 900 262V400H590Z" fill="#9bcf74" stroke="#5f8f45" stroke-width="2.5"/>${CUR("M20 356H560","#e2384a")}${HL(280,390,26,"北大西洋海流（暖流）","#c22b3c")}${STEAM(180)}${STEAM(320)}${STEAM(450)}
+ ${WIND("M40 130Q260 90 640 150","#e8762c",14)}${WIND("M40 200Q260 170 620 216","#e8762c",10)}${TB(280,72,"偏西風","#e8762c",28)}${CLOUD(700,96,1.1,.4,"#dfe6ee")}${DROPS(650,760,118,130,0,8)}${HOUSE(710,288,1)}${TB(710,332,"ロンドン")}<g class="popin">${HL(790,214,26,"冬もあたたかい","#c65a14")}</g>`),
+/* ローマ：夏はかわき、冬は雨 */
+med:(o,x)=>{const w=x.sn==="w";return SV(w?"冬の地中海":"夏の地中海",`<rect width="900" height="400" fill="${w?"#c3d3e2":"#ffe9bd"}"/><path d="M0 312H330V400H0ZM640 312H900V400H640Z" fill="#4aa9dd"/><path d="M300 326Q340 276 430 268Q520 260 600 284Q650 300 670 326V400H300Z" fill="${w?"#8ccb66":"#cfc06a"}" stroke="#8a7a45" stroke-width="2.5"/>
+ ${w?WIND("M30 150Q220 110 380 160","#2f7fd6",12)+HL(170,110,28,"偏西風","#1467c4")+CLOUD(430,92,1.4,.3,"#a9b6c4")+CLOUD(570,100,1.3,.6,"#a9b6c4")+DROPS(370,640,126,130,0,24):SUN(700,72,38)+WIND("M400 60V210","#8d97a3",13)+WIND("M540 60V210","#8d97a3",13)+HL(200,130,28,"砂漠のほうから、","#59636f")+HL(200,166,28,"かわいた空気がくる","#59636f")}
+ ${TB(80,48,w?"冬":"夏",w?"#2f7fd6":"#e8762c",30)}${HOUSE(480,266,1)}${TB(480,312,"ローマ")}`)},
+/* 山をこえるとかわく */
+shadow:(o,x)=>SV("山をこえた風は、かわく",`<rect width="900" height="400" fill="#cfeafb"/><rect x="430" width="470" height="400" fill="#ffe9bd"/><path d="M0 318H200V400H0Z" fill="#4aa9dd"/><path d="M180 326Q270 300 330 190Q370 104 410 92Q450 108 490 210Q530 300 640 304H900V400H180Z" fill="#c9a066" stroke="#8a4a1e" stroke-width="2.5"/>${WIND("M20 150Q160 130 280 160","#2f7fd6",12)}${CLOUD(290,92,1.2,.3,"#b9c4d0")}${DROPS(220,340,120,130,0,14)}${WIND("M450 90Q560 130 640 210","#8d97a3",12)}${SUN(800,76,36)}${HL(610,120,28,"かわいた風","#59636f","start")}${HL(110,112,24,"しめった風","#1467c4")}${HL(110,376,26,"太平洋","#1467c4")}
+ <g transform="translate(820 306)"><path d="M0 0V-76M0 -28H-26V-52M0 -40H24V-62" fill="none" stroke="#3f9e4a" stroke-width="15" stroke-linecap="round"/></g>${HOUSE(690,304,1)}${TB(690,350,x.g||"")}`)
+});

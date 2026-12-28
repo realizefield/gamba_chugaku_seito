@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中学理科 電流と磁界｜江原予備校</title>
+<meta name="description" content="中学2年理科「電流と磁界」。四国めたんの説明つき動画で、真空放電・電子・磁界・右ねじの法則・フレミングの左手の法則・モーター・電磁誘導を学ぶ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#17161a);--paper:light-dark(#ffffff,#211f25);--ink:light-dark(#24232b,#ecebef);--sub:light-dark(#6b6875,#a9a6b2);
+--line:light-dark(#ece6dd,#34313a);--red:light-dark(#d6273a,#ff6b7a);--redbg:light-dark(#fde9ea,#3a2026);--sheet:light-dark(#e2384a,#c42b3c);
+--green:light-dark(#2f7d5b,#6fd1a4);--greenbg:light-dark(#e6f4ec,#1d3329);--gold:light-dark(#b07a12,#e8b84c);--sea:light-dark(#dcecf7,#1d2a36);
+--blue:light-dark(#2d6cc0,#8fb8ff);--bluebg:light-dark(#e6f0fc,#1c2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--red);color:#fff;padding:18px 16px 0}
+header .in{max-width:820px;margin:0 auto}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 4px;font-weight:900}
+.lead{margin:0 0 14px;font-size:14px;opacity:.92}
+.units{display:grid;gap:6px;padding-bottom:12px}
+.erarow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.units button{flex:none;border:0;border-radius:999px;padding:4px 12px 4px 4px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;line-height:1.3;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.units button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px}
+.units button[aria-selected=true]{background:var(--bg);color:var(--red)}.units button[aria-selected=true] b{background:var(--red);color:#fff}
+.txtlink{color:#fff;font-weight:900;white-space:nowrap}
+.modes{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+.modes button,.modes a{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-height:44px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.modes button[aria-selected=true]{border-color:var(--red);background:var(--red);color:#fff}
+.modes a.ext{border-color:var(--gold);color:var(--gold)}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.25;margin:22px 0 4px}
+h3{font-size:19px;line-height:1.4;margin:0 0 8px;color:var(--red)}
+.meta{color:var(--sub);font-size:14px;margin:0 0 10px}
+.catch{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.card p{margin:0 0 10px}
+.point{background:var(--greenbg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:6px}
+.point::before{content:"つながりポイント";display:block;font-weight:900;color:var(--green);font-size:13px}
+.rs{color:var(--red);font-weight:700;border-radius:4px;padding:0 2px;cursor:pointer;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.gl{border-bottom:2px dotted var(--sub);cursor:pointer}
+body.sheet .rs:not(.open){color:transparent;background:var(--sheet);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+body.sheet .rs:not(.open) rt{color:transparent}
+body.sheet .rs.open{background:var(--redbg)}
+rt{font-size:10px;color:var(--sub);font-weight:500}
+.illus{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper);margin:0 0 18px}
+.steps{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px}
+.steps div{flex:none;scroll-snap-align:start;display:flex;align-items:center;font-size:14px;font-weight:700;line-height:1.35}
+.steps span{background:var(--redbg);color:var(--red);border-radius:10px;padding:6px 10px;max-width:11em}
+.steps div:not(:last-child)::after{content:"→";color:var(--sub);padding:0 6px}
+.btn{border:2px solid var(--red);background:var(--paper);color:var(--red);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px}
+.btn.fill{background:var(--red);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ohm{white-space:nowrap;border-color:var(--blue);color:var(--blue);min-height:40px;padding:4px 12px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--redbg);color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--sub);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 14px;white-space:pre-line}
+.choices{display:grid;gap:10px}
+.choices button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:700;min-height:52px;display:flex;gap:10px;align-items:center}
+.choices button b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px;color:var(--sub)}
+.choices button.ok{border-color:var(--green);background:var(--greenbg)}
+.choices button.ng{border-color:var(--red);background:var(--redbg)}
+.fb{margin:14px 0;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--greenbg)}.fb.ng{background:var(--redbg)}
+.score{font-size:clamp(44px,10vw,64px);font-weight:900;color:var(--red);line-height:1.1}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.terms button{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;min-height:44px;font-weight:700;line-height:1.35}
+.terms button small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+.chip{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;font-weight:700;background:var(--greenbg);color:var(--green)}
+.chip.法則{background:var(--bluebg);color:var(--blue)}
+.chip.単位{background:light-dark(#fbf1dc,#3a301c);color:var(--gold)}
+.chip.器具{background:light-dark(#e2f2f7,#18303a);color:light-dark(#1b7390,#7fd0ea)}
+.pop{position:fixed;inset:0;z-index:20;display:none;background:rgba(20,10,15,.35);align-items:flex-end;justify-content:center}
+.pop.on{display:flex}
+.pop .sheetbox{background:var(--paper);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .2s ease-out;max-height:86vh;overflow-y:auto}
+@media(min-width:700px){.pop{align-items:center}.pop .sheetbox{border-radius:20px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop .sheetbox{animation:none}.rs{transition:none}}
+.pop h4{font-size:26px;margin:4px 0 0;line-height:1.3}
+.pop .rd{color:var(--sub);font-size:14px;margin:0 0 8px}
+.pop p{margin:8px 0 14px}
+.dl{margin:10px 0}.dl b{display:block;font-size:14px;color:var(--sub)}
+.more{background:var(--greenbg);border-radius:12px;padding:8px 12px}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.relb{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;min-height:38px}
+.exam{background:light-dark(#fbf1dc,#3a301c);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:8px}
+.exam::before{content:"テストに出る！";display:block;font-weight:900;color:var(--gold);font-size:13px}
+.mtq{border-top:1px dashed var(--line);padding:12px 0 4px}.mtq .q{font-size:17px;margin:0 0 8px}.mtq .choices button{font-size:15.5px;min-height:46px;padding:8px 12px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.fab button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:48px}
+.fab .main{background:var(--sheet);color:#fff;font-size:16px}
+.fab .ohmfab{background:var(--blue);color:#fff;font-size:16px}
+.secmini{border-color:var(--gold);color:var(--gold);min-height:40px;padding:4px 14px;font-size:15px}
+.burst{position:fixed;z-index:40;pointer-events:none;font-size:22px;animation:burst .9s ease-out forwards}@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+.hide{display:none!important}
+.vo{position:fixed;inset:0;z-index:25;display:none;background:var(--bg);overflow-y:auto}
+.vo.on{display:block}
+.voin{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.vohead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vohead h4{margin:0;font-size:19px;color:var(--red);line-height:1.35}
+.vohead .btn{white-space:nowrap;flex:none}
+.credit{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.vobar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.vobar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.vosub{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:19px;line-height:1.9;min-height:6.5em}
+.vosub .rs{cursor:default}
+.voctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.voctl .btn{min-width:64px}
+.vopops{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:6px 0 12px}
+.vopop{background:var(--redbg);border-radius:14px;padding:10px 14px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.vopop b{display:block;font-size:22px;color:var(--red);line-height:1.3}.vopop small{color:var(--sub);font-size:13px}.vopop p{margin:4px 0 0;font-size:14.5px;line-height:1.6}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vopop{animation:none}}
+.secbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.vobtn{border-color:var(--green);color:var(--green);min-height:40px;padding:4px 14px;font-size:15px}
+.kp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
+.kp table{margin:4px 0 10px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.howto{font-size:14px;color:var(--sub);margin:6px 0 16px}
+.fig{margin:12px 0;background:var(--bg);border-radius:12px;padding:10px;border:1px solid var(--line)}
+.fig figcaption{font-weight:900;font-size:15px;margin-bottom:4px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.fig svg text{font-family:inherit;fill:var(--ink)}
+.fig svg .w{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .bx{stroke:var(--ink);stroke-width:2.4;fill:var(--paper)}
+.fig svg .vw{fill:var(--bluebg);stroke:var(--blue);stroke-width:2}
+.fig svg .vwt{fill:var(--blue);font-weight:900}
+.fig svg .nm{font-weight:900;fill:var(--red)}
+.fig svg .gr{stroke:var(--line);stroke-width:1}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px}
+.fr>i{font-style:normal;padding:0 3px}.fr>i:first-child{border-bottom:2px solid currentColor}
+sub{font-size:.72em}
+/* 横幅モデル */
+.wide{background:var(--bluebg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15.5px;line-height:1.8}
+.wide::before{content:var(--wl,"📏 電圧を「横幅」にたとえると");display:block;font-weight:900;color:var(--blue);font-size:13px}
+/* 段階解法 */
+.prob{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.prob.done{border-color:var(--green)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.phead h3{margin:0;font-size:18px}
+.given{font-size:15.5px;margin:4px 0 8px;background:var(--bg);border-radius:10px;padding:6px 12px}
+.step{border-top:1px dashed var(--line);padding:10px 0 6px}
+.step.lock{opacity:.4;pointer-events:none}
+.sq{font-weight:700;font-size:16.5px}
+.sq b{color:var(--red)}
+.how{display:none;background:var(--bluebg);border-radius:10px;padding:6px 12px;font-size:15px;margin:6px 0}
+.how.on{display:block}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:18px;margin:8px 0;font-weight:700}
+.eq input{width:3.6em;font:inherit;font-weight:900;text-align:center;border:2px solid var(--ink);border-radius:6px;padding:2px 4px;background:var(--paper);color:var(--ink);min-height:38px}
+.eq input.ok{border-color:var(--green);background:var(--greenbg)}
+.eq input.ng{border-color:var(--red);background:var(--redbg)}
+.eq .tx{white-space:pre}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sbtn .btn{min-height:40px;padding:4px 12px;font-size:15px}
+.ansbadge{display:none;margin-left:auto;font-weight:900;color:var(--green);border:2px solid var(--green);background:var(--greenbg);border-radius:8px;padding:2px 12px}
+.step.solved .ansbadge{display:inline-block}
+.pfoot{display:none;margin-top:8px;font-weight:900;color:var(--green)}
+.prob.done .pfoot{display:block}
+/* オームの法則の図 */
+.tri{display:block;margin:6px auto;width:200px;max-width:60%;height:auto;touch-action:manipulation}
+.tri circle{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.tri line{stroke:var(--ink);stroke-width:3}
+.tri text{font-size:34px;font-weight:900;fill:var(--ink);cursor:pointer;text-anchor:middle;font-family:inherit}
+.tri text.hid{fill:var(--red)}
+.tri .Vc{fill:var(--red)}.tri .Ac{fill:var(--blue)}.tri .Oc{fill:var(--green)}
+.triform{font-size:26px;font-weight:900;text-align:center;margin:6px 0;min-height:1.6em}
+.trib{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.trib button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:900;min-height:44px}
+.trib button.on{border-color:var(--red);background:var(--redbg)}
+@media(max-width:600px){body{font-size:16.5px}.card{padding:14px}table{font-size:13.5px}th,td{padding:6px}.eq{font-size:16px}.eq input{width:3.2em}}
+.vosub .rs{color:var(--red)!important;background:none!important;box-shadow:none!important}
+.vosub .rs rt{color:var(--sub)!important}
+.sym{width:90px;height:34px;display:block}.sym .w{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round}.sym .bx{stroke:var(--ink);stroke-width:2.4;fill:var(--paper)}.sym text{fill:var(--ink);font-family:inherit}
+td .sym{margin:2px 0}
+
+.qfig{margin:.4rem 0 .8rem}.qfig svg{max-width:100%;height:auto;max-height:220px;display:block}
+
+.wb{margin:14px 0;padding:14px;border:2px dashed var(--gold,#b07a12);border-radius:16px;background:#fffaf0}
+.wbh{font-weight:900;color:var(--gold,#b07a12);margin-bottom:6px}.wbq{font-weight:700;margin:8px 0}
+.wbrows{display:grid;gap:8px;margin:8px 0}.wbr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wbn{font-weight:900;color:var(--red);font-size:1.15rem;min-width:1.6em}
+.wbs{min-width:9em;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-weight:900;cursor:pointer}
+.wbs.ok{border-color:#2f7d5b;background:#e8f4ee;color:#2f7d5b}.wbs.ng{border-color:var(--red);background:var(--redbg,#fde9ea);color:var(--red)}
+.wbbank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:10px;background:#fff;border-radius:12px}
+.wbc{min-height:44px;padding:6px 14px;border:2px solid var(--blue);border-radius:22px;background:var(--bluebg);color:var(--blue);font:inherit;font-weight:900;cursor:pointer}
+.wbc.sel{background:var(--blue);color:#fff}.wbc:disabled{opacity:.3;cursor:default}
+.wbres{font-weight:900;margin:8px 0}.wbnote{background:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.92rem}
+.fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+
+.simfig{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:16/9;margin:0 auto;border-radius:12px;background:#fff}
+.qfig .simfig{max-width:440px}
+.mv{background:var(--paper);border:2px solid var(--red);border-radius:18px;padding:14px;margin:0 0 18px}
+.mvh{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-weight:900;font-size:19px;line-height:1.4;color:var(--red)}
+.mvtag{flex:none;font-size:13px;border-radius:999px;padding:3px 12px;background:var(--redbg);color:var(--red)}
+.mvtag.free{background:var(--bluebg);color:var(--blue)}
+.mvs{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.mvs canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.mvs canvas.drag{cursor:grab;touch-action:none}
+.mvbig{position:absolute;inset:0;border:0;background:rgba(20,20,40,.28);display:grid;place-items:center}
+.mvbig span{background:var(--red);color:#fff;border-radius:999px;padding:14px 30px;font-weight:900;font-size:22px;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.mvsub{display:flex;gap:10px;margin-top:10px;min-height:5.6em}
+.mvsub b{flex:none;align-self:flex-start;background:#c23b86;color:#fff;border-radius:12px;padding:3px 10px;font-size:14px}
+.mvsub p{margin:0;font-size:18px;line-height:1.75;font-weight:700}
+.mvbar{display:flex;gap:4px;margin:8px 0}
+.mvbar button{flex:1;height:26px;border:0;background:none;padding:9px 0}.mvbar i{display:block;height:8px;border-radius:9px;background:var(--line)}
+.mvbar .past i{background:var(--gold)}.mvbar .now i{background:var(--red)}
+.mvctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mvq{margin-top:10px;background:light-dark(#fbf1dc,#3a301c);border-radius:14px;padding:12px 14px}
+.mvq .q{font-size:18px;margin:0 0 10px}
+.mvq .auto{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 14px;font-weight:700;margin:6px 0}
+.mvq .auto.ok{border-color:var(--green);background:var(--greenbg)}
+.mvq .cd{font-weight:900;color:var(--gold)}
+.lab{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.labh{font-weight:900;color:var(--blue);margin-bottom:6px}
+.labg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px}
+.labg .lb{font-weight:700;font-size:15px}.labg .lb em{font-style:normal;color:var(--blue);margin-left:6px}
+.labg input{width:100%;accent-color:var(--blue);height:32px}
+.seg{display:flex;gap:6px;margin-top:4px}.seg button{flex:1;border:2px solid var(--line);background:var(--paper);border-radius:10px;font-weight:700;font-size:15px;min-height:44px;line-height:1.25}
+.seg button.on{border-color:var(--blue);background:var(--bluebg);color:var(--blue)}
+.hands figure{margin:10px 0}
+@media(max-width:600px){.fab{gap:6px;right:8px}.fab button,.fab .main,.fab .ohmfab{font-size:13px;padding:6px 12px;min-height:44px}.lab{padding-bottom:0}.mvsub p{font-size:16.5px}.mvh{font-size:17px}.mv{padding:10px}}
+</style></head><body>
+<header><div class="in"><h1>中学理科　電流と磁界</h1><p class="lead">江原予備校 GAMBA／中2 ｜ <a class="txtlink" href="print/jikai_text_all.pdf" target="_blank" rel="noopener">印刷用テキスト</a> ｜ <a class="txtlink" href="print/jikai_kakikomi.pdf" target="_blank" rel="noopener">書きこみ版</a> ｜ <a class="txtlink" href="print/jikai_kaito.pdf" target="_blank" rel="noopener">解答</a></p><nav class="units" id="units" aria-label="講の選択"></nav></div></header>
+<div class="wrap"><div class="modes" id="modes" role="tablist"></div><main id="view"></main></div>
+<div class="fab" id="fab"><button class="ohmfab" id="fabOhm"></button><button class="main" id="fabSheet">赤シート ON</button></div>
+<div class="pop" id="pop"><div class="sheetbox" id="popBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="vo" id="vo" role="dialog" aria-label="音声解説"></div>
+<script>
+/* ===== 動く図（電流と磁界）: 向きはすべてベクトルの式から計算しています ===== */
+const Sims=(function(){
+const W=800,H=450,COL={I:"#f07000",B:"#7a4fd0",F:"#1f8a5a",N:"#e2384a",S:"#2d6cc0",ink:"#24232b",sub:"#6b6875",wire:"#b8702a",e:"#1c7fc4"};
+const FONT='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif';
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
+const mul=(a,k)=>a.map(x=>x*k),len=a=>Math.hypot(...a),nrm=a=>{const l=len(a)||1;return a.map(x=>x/l)};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),sg=x=>x>0?1:x<0?-1:0;
+/* x:右 y:上 z:手前（右手系） */
+function view(cx,cy,s,yaw,pitch){const c=Math.cos(yaw),n=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const f=p=>{const x=p[0]*c+p[2]*n,z=-p[0]*n+p[2]*c;return [cx+s*x,cy-s*(p[1]*cp-z*sp),p[1]*sp+z*cp]};f.s=s;
+  f.inv=(sx,sy)=>{const x=(sx-cx)/s,z=(sy-cy)/s/sp;return [x*c-z*n,0,x*n+z*c]};return f}
+function txt(g,t,x,y,o={}){g.font=`900 ${o.s||20}px ${FONT}`;g.textAlign=o.a||"center";g.textBaseline="middle";g.lineJoin="round";
+  if(o.halo!==0){g.strokeStyle=o.hc||"#fff";g.lineWidth=5;g.strokeText(t,x,y)}g.fillStyle=o.c||COL.ink;g.fillText(t,x,y)}
+function ln(g,pts,c,w,o={}){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(o.close)g.closePath();
+  g.lineCap=o.cap||"round";g.lineJoin="round";g.setLineDash(o.dash||[]);if(o.fill){g.fillStyle=o.fill;g.fill()}if(c){g.strokeStyle=c;g.lineWidth=w;g.stroke()}g.setLineDash([])}
+function head(g,b,ang,c,h){g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(b[0]-h*Math.cos(ang-.45),b[1]-h*Math.sin(ang-.45));g.lineTo(b[0]-h*Math.cos(ang+.45),b[1]-h*Math.sin(ang+.45));g.closePath();g.fillStyle=c;g.fill()}
+function arrow(g,a,b,c,w=6,o={}){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<4)return;const an=Math.atan2(b[1]-a[1],b[0]-a[0]),h=Math.min(o.h||w*3.2,L);
+  const e=[b[0]-h*.8*Math.cos(an),b[1]-h*.8*Math.sin(an)];
+  if(o.halo!==0){ln(g,[a,e],"#fff",w+4)}ln(g,[a,e],c,w,{cap:"butt"});head(g,b,an,c,h);
+  if(o.t){const k=o.k||20;txt(g,o.t,b[0]+k*Math.cos(an)+(o.dx||0),b[1]+k*Math.sin(an)+(o.dy||0),{c,s:o.ts||20})}}
+function faces(g,v,lo,hi,col,o={}){const [a,b,c]=lo,[d,e,f]=hi;
+  const F=[[[0,1,0],[[a,e,c],[d,e,c],[d,e,f],[a,e,f]],1.12],[[0,-1,0],[[a,b,c],[d,b,c],[d,b,f],[a,b,f]],.8],[[0,0,1],[[a,b,f],[d,b,f],[d,e,f],[a,e,f]],1],[[0,0,-1],[[a,b,c],[d,b,c],[d,e,c],[a,e,c]],.9],[[1,0,0],[[d,b,c],[d,b,f],[d,e,f],[d,e,c]],.85],[[-1,0,0],[[a,b,c],[a,b,f],[a,e,f],[a,e,c]],.85]];
+  const o0=v([0,0,0])[2];g.globalAlpha=o.al||1;
+  F.forEach(([n,p,k])=>{if(v(n)[2]-o0>1e-6)ln(g,p.map(v),"rgba(0,0,0,.45)",1.5,{close:1,fill:shade(col,k)})});g.globalAlpha=1}
+function shade(h,k){const n=parseInt(h.slice(1),16),f=x=>clamp(Math.round(k>1?x+(255-x)*(k-1)*2:x*k),0,255);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+/* 方位磁針：dir=N極のさす向き（3D） nor=面の法線 */
+function compass(g,v,c,dir,r,nor,o={}){const u=nrm(Math.abs(nor[1])>.9?[1,0,0]:[1,0,0]),w=cross(nor,u),P=[];
+  for(let i=0;i<40;i++){const a=i/40*6.2832;P.push(v(add(add(c,u,r*Math.cos(a)),w,r*Math.sin(a))))}
+  ln(g,P,o.hot?"#b07a12":"#555",o.hot?4:2.5,{close:1,fill:"#fffdf4"});
+  if(o.q){const q=v(c);txt(g,"？",q[0],q[1],{s:26,c:COL.N});return}
+  const d=nrm(dir),p=cross(nor,d),t=v(add(c,d,r*.86)),b=v(add(c,d,-r*.86)),l=v(add(c,p,r*.24)),m=v(add(c,p,-r*.24));
+  ln(g,[t,l,m],"#7c1822",1,{close:1,fill:COL.N});ln(g,[b,l,m],"#777",1,{close:1,fill:"#d9d9de"})}
+/* 右手（親指を立てたグー）。rot=0で親指が上、指先は手前側を右へ */
+function hand(g,x,y,k,rot,al=1){g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(rot);g.scale(k,k);g.strokeStyle="#7a4a2a";g.lineWidth=2.4;g.fillStyle="#ffd9b8";
+  const rr=(a,b,w,h,r)=>{g.beginPath();g.roundRect(a,b,w,h,r);g.fill();g.stroke()};
+  g.beginPath();g.moveTo(-34,34);g.lineTo(-70,62);g.lineTo(-52,86);g.lineTo(-6,48);g.closePath();g.fill();g.stroke();
+  rr(-44,-36,46,82,18);
+  g.beginPath();g.moveTo(-34,-24);g.lineTo(-24,-74);g.quadraticCurveTo(-13,-90,-3,-74);g.lineTo(-2,-22);g.closePath();g.fill();g.stroke();
+  for(let i=0;i<4;i++){rr(-30,-30+i*19,64-(i===3?8:0),19,9);g.fillStyle="#fff1ea";rr(20-(i===3?8:0),-25+i*19,11,9,4);g.fillStyle="#ffd9b8"}
+  g.restore()}
+function battery(g,x,y,plusLeft,o={}){ /* 横向きの電池の記号（長い線が＋） */
+  g.clearRect(x-9,y-3,18,6);g.fillStyle="#fff";g.fillRect(x-9,y-6,18,12);
+  const L=plusLeft?-9:9;ln(g,[[x+L,y-22],[x+L,y+22]],COL.ink,3.5);ln(g,[[x-L,y-12],[x-L,y+12]],COL.ink,8,{cap:"butt"});
+  txt(g,"＋",x+L*3.2,y-20,{s:18,c:COL.N});txt(g,"−",x-L*3.2,y-20,{s:18,c:COL.S})}
+function along(P,d){let i=0;while(i<P.length-1){const L=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);if(d<=L)return [P[i][0]+(P[i+1][0]-P[i][0])*d/L,P[i][1]+(P[i+1][1]-P[i][1])*d/L];d-=L;i++}return P[P.length-1]}
+const plen=P=>P.reduce((s,p,i)=>i?s+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0,0);
+function dots(g,P,ph,gap,c,r){const L=plen(P);for(let d=((ph%gap)+gap)%gap;d<L;d+=gap){const q=along(P,d);g.beginPath();g.arc(q[0],q[1],r,0,7);g.fillStyle=c;g.fill()}}
+function badge(g,t,x,y,c){g.font=`900 20px ${FONT}`;const w=g.measureText(t).width+26;g.beginPath();g.roundRect(x-w/2,y-18,w,36,18);g.fillStyle=c||COL.ink;g.fill();txt(g,t,x,y+1,{c:"#fff",halo:0})}
+/* 磁力線（2つの極のモデル）。N極(−a,0)→S極(a,0) */
+const LC={};
+function flines(a,xm,ym,n){const key=[a,xm,ym,n].join();if(LC[key])return LC[key];const out=[];
+  for(let i=0;i<n;i++){const th=(i+.5)/n*Math.PI*2;let x=-a+7*Math.cos(th),y=7*Math.sin(th);const P=[[x,y]];
+    for(let k=0;k<1600;k++){const [bx,by]=dip(a,x,y),l=Math.hypot(bx,by);x+=bx/l*4;y+=by/l*4;P.push([x,y]);if(Math.hypot(x-a,y)<7||Math.abs(x)>xm||Math.abs(y)>ym)break}
+    out.push(P)}
+  /* 外へ出た線は、左右対称にS極へ入る線としても描く */
+  out.slice().forEach(P=>{const e=P[P.length-1];if(Math.hypot(e[0]-a,e[1])>=7)out.push(P.map(p=>[-p[0],p[1]]).reverse())});
+  return LC[key]=out}
+function dip(a,x,y){const r1=Math.hypot(x+a,y)**3+1,r2=Math.hypot(x-a,y)**3+1;return [(x+a)/r1-(x-a)/r2,y/r1-y/r2]}
+function drawLines(g,L,f,rev,al,c=COL.B){g.globalAlpha=al;L.forEach(P=>{const Q=P.map(f);ln(g,Q,c,2.2);if(P.length>24){const i=(P.length>>1),a=Q[i-2],b=Q[i+2],s=rev?-1:1;head(g,s>0?b:a,Math.atan2((b[1]-a[1])*s,(b[0]-a[0])*s),c,13)}});g.globalAlpha=1}
+
+const S={};
+/* ---------- 1. 真空放電・電子線 ---------- */
+S.tube={def:{mode:"gas",p:0,on:1,rev:0,v:0,lab:1},
+ ctl:[{k:"mode",t:"seg",l:"装置",o:[["gas","放電管"],["cross","十字板"],["plate","電極板"]]},
+  {k:"p",t:"range",l:"空気をぬく",min:0,max:4,step:1,f:x=>["ふつうの空気","少しぬく","もっとぬく","さらにぬく","ほぼ真空"][Math.round(x)],when:s=>s.mode==="gas"},
+  {k:"rev",t:"seg",l:"電極Aは",o:[[0,"−極"],[1,"＋極"]],when:s=>s.mode==="cross"},
+  {k:"v",t:"seg",l:"上の電極板",o:[[1,"＋極"],[0,"つながない"],[-1,"−極"]],when:s=>s.mode==="plate"}],
+ draw(g,s,T){
+  if(s.mode==="gas"){const x0=130,x1=670,y=215,r=52,w=i=>s.on*clamp(1-Math.abs(s.p-i),0,1);
+   g.save();g.beginPath();g.roundRect(x0,y-r,x1-x0,2*r,r);g.fillStyle="#20202c";g.fill();g.clip();
+   if(w(1)>0){g.globalAlpha=w(1);for(let k=0;k<3;k++){const P=[];for(let x=180;x<=620;x+=10)P.push([x,y+Math.sin(x*.035+T*5+k)*9*Math.sin((x-180)/440*Math.PI)+(k-1)*3]);ln(g,P,["#ff5fa8","#ffc0de","#c44bff"][k],k===1?3:7)}}
+   if(w(2)>0){g.globalAlpha=w(2)*(.85+.1*Math.sin(T*9));const q=g.createLinearGradient(0,y-r,0,y+r);q.addColorStop(0,"#5a2540");q.addColorStop(.5,"#ff9ec4");q.addColorStop(1,"#5a2540");g.fillStyle=q;g.fillRect(190,y-r,430,2*r)}
+   if(w(3)>0){for(let x=230;x<620;x+=34){g.globalAlpha=w(3)*.85;g.beginPath();g.ellipse(x+Math.sin(T*2)*3,y,9,r*.86,0,0,7);g.fillStyle="#ffb3cf";g.fill()}}
+   if(w(4)>0){g.globalAlpha=w(4);const q=g.createRadialGradient(560,y,20,560,y,330);q.addColorStop(0,"#d9ff5a");q.addColorStop(1,"#3b5a18");g.fillStyle=q;g.fillRect(x0,y-r,x1-x0,2*r);g.globalAlpha=w(4)*.55;g.fillStyle="#20202c";g.beginPath();g.roundRect(x0+14,y-r+13,x1-x0-28,2*r-26,38);g.fill()}
+   g.restore();g.beginPath();g.roundRect(x0,y-r,x1-x0,2*r,r);g.strokeStyle="#8fa6b8";g.lineWidth=5;g.stroke();
+   ln(g,[[60,y],[176,y]],COL.ink,5);ln(g,[[740,y],[624,y]],COL.ink,5);ln(g,[[176,y-26],[176,y+26]],"#c9ccd6",9);ln(g,[[624,y-26],[624,y+26]],"#c9ccd6",9);
+   txt(g,"−極",70,y-32,{c:COL.S,s:24});txt(g,"＋極",735,y-32,{c:COL.N,s:24});
+   ln(g,[[400,y+r],[400,y+92]],"#8fa6b8",14,{cap:"butt"});badge(g,"真空ポンプで空気をぬく",400,y+110,"#5b6b7a");
+   const i=Math.round(s.p);if(s.lab)txt(g,["まだ何も見えません","赤むらさきの、ひものような光","管全体が、うすい桃色に光る","しま模様の光","ガラスのかべが、黄緑色に光る"][i],400,95,{s:26});
+   txt(g,"数万ボルトの大きな電圧（誘導コイル）",400,405,{s:20,c:COL.sub});return}
+  /* クルックス管 */
+  const y=215;g.beginPath();
+  if(s.mode==="cross"){g.moveTo(110,y-34);g.bezierCurveTo(250,y-40,420,y-140,610,y-140);g.bezierCurveTo(690,y-140,690,y+140,610,y+140);g.bezierCurveTo(420,y+140,250,y+40,110,y+34);g.closePath()}
+  else g.roundRect(100,y-95,610,190,70);
+  g.fillStyle="#1f2430";g.fill();g.strokeStyle="#8fa6b8";g.lineWidth=5;g.stroke();
+  if(s.mode==="cross"){const fire=s.on&&!s.rev;
+   g.beginPath();g.ellipse(632,y,34,126,0,0,7);g.fillStyle=fire?"#c8f04a":"#46502f";g.fill();
+   const crossShape=(cx,k,c)=>{g.fillStyle=c;g.fillRect(cx-5*k,y-46*k,10*k,92*k);g.fillRect(cx-16*k,y-16*k,32*k,32*k)};
+   if(fire)crossShape(632,1.45,"#26301a");
+   if(fire)for(let i=0;i<70;i++){const h=(i*0.6180339)%1*2-1,z=((i*0.4142135)%1)*2-1,ph=(T*.55+i*.0377)%1,x=150+ph*478,sp=(x-150)/478,yy=y+h*112*sp,at=(420-150)/478;
+     const hy=h*112*at,hz=z*70*at,hit=(Math.abs(hy)<48&&Math.abs(hz)<10)||(Math.abs(hy)<16&&Math.abs(hz)<34);if(hit&&x>414)continue;electron(g,x,yy,6)}
+   ln(g,[[420,y+46],[420,y+150]],"#9aa3b2",5);crossShape(420,1,"#dfe3ea");
+   ln(g,[[60,y],[150,y]],"#c9ccd6",6);ln(g,[[150,y-22],[150,y+22]],"#c9ccd6",9);ln(g,[[420,y+130],[420,y+178]],COL.ink,6);
+   const a=s.rev?"＋極":"−極",b=s.rev?"−極":"＋極";txt(g,"A "+a,62,y-34,{s:22,c:s.rev?COL.N:COL.S});txt(g,b,466,y+168,{s:22,c:s.rev?COL.S:COL.N});
+   txt(g,"十字板",420,y-66,{s:19,c:"#fff",halo:0});if(s.lab){txt(g,fire?"十字の影":"影はできない",700,45,{s:22});arrow(g,[690,62],[648,112],COL.ink,3,{h:12});if(fire){arrow(g,[90,408],[230,408],COL.e,6,{h:20});txt(g,"電子の進む向き",160,382,{s:19,c:COL.e})}}
+   return}
+  const f=x=>x<330?0:-s.v*(x-330)*(x-330)*.00085;
+  g.fillStyle="#33402a";g.fillRect(280,y-62,340,124);
+  if(s.on){const P=[];for(let x=150;x<=618;x+=6){const yy=y+f(x);if(Math.abs(f(x))<60)P.push([x,yy])}g.globalAlpha=.45;ln(g,P,"#d9ff5a",16);g.globalAlpha=1;ln(g,P,"#f4ffb0",5);
+   const L=plen(P);for(let i=0;i<7;i++){const q=along(P,((T*160+i*70)%Math.max(L,1)));electron(g,q[0],q[1],7)}}
+  ln(g,[[330,y-72],[570,y-72]],"#dfe3ea",9,{cap:"butt"});ln(g,[[330,y+72],[570,y+72]],"#dfe3ea",9,{cap:"butt"});ln(g,[[450,y-72],[450,y-130]],"#8a8f9b",5);ln(g,[[450,y+72],[450,y+130]],"#8a8f9b",5);
+  ln(g,[[262,y-60],[262,y-9]],"#aeb6c4",8,{cap:"butt"});ln(g,[[262,y+9],[262,y+60]],"#aeb6c4",8,{cap:"butt"});
+  ln(g,[[50,y],[150,y]],"#c9ccd6",6);ln(g,[[150,y-22],[150,y+22]],"#c9ccd6",9);ln(g,[[760,y],[660,y]],"#c9ccd6",6);ln(g,[[660,y-22],[660,y+22]],"#c9ccd6",9);
+  txt(g,"−極",66,y-32,{s:22,c:COL.S});txt(g,"＋極",748,y-32,{s:22,c:COL.N});
+  if(s.v){const c=v=>v>0?COL.N:COL.S;badge(g,s.hide?"？":s.v>0?"＋極":"−極",450,y-146,s.hide?"#5b6b7a":c(s.v));badge(g,s.hide?"？":s.v>0?"−極":"＋極",450,y+146,s.hide?"#5b6b7a":c(-s.v))}
+  if(s.lab)txt(g,s.v?"光のすじは、＋極の板のほうへ曲がる":"光のすじは、まっすぐ進む",400,420,{s:24})}};
+function electron(g,x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle="#38a7f0";g.fill();g.strokeStyle="#0b4f80";g.lineWidth=1.2;g.stroke();g.fillStyle="#fff";g.fillRect(x-r*.6,y-r*.17,r*1.2,r*.34)}
+
+/* ---------- 2. 電子の流れと電流 ---------- */
+S.wire={def:{on:0,vlt:1.5,rev:0,e:1,i:0,ph:0,q:0},
+ ctl:[{k:"on",t:"seg",l:"スイッチ",o:[[1,"入れる"],[0,"切る"]]},{k:"vlt",t:"range",l:"電圧",min:1,max:3,step:.5,f:x=>x<1.5?"小さい":x<2.5?"ふつう":"大きい"},{k:"rev",t:"seg",l:"電池の向き",o:[[0,"＋が右"],[1,"＋が左"]]},{k:"i",t:"seg",l:"電流の矢印",o:[[1,"出す"],[0,"かくす"]]}],
+ tick(s,dt){if(s.on>.5)s.ph+=dt*38*s.vlt*(s.rev?-1:1)},
+ draw(g,s,T){const d=s.rev?-1:1,P=[[380,380],[90,380],[90,130],[710,130],[710,380],[420,380]];
+  ln(g,P,COL.wire,7);if(s.on>.5)dots(g,P,s.ph*1.6,46,"#38a7f0",6);
+  battery(g,400,380,!!s.rev);txt(g,"電池",400,425,{s:18,c:COL.sub});
+  /* スイッチ */g.fillStyle="#fff";g.fillRect(180,366,70,28);ln(g,s.on>.5?[[182,380],[248,380]]:[[182,380],[242,346]],COL.ink,6);[182,248].forEach(x=>{g.beginPath();g.arc(x,380,6,0,7);g.fillStyle=COL.ink;g.fill()});txt(g,"スイッチ",214,412,{s:17,c:COL.sub});
+  /* 拡大した導線 */ln(g,[[400,130],[240,190]],"#bbb",2,{dash:[6,6]});
+  g.save();g.beginPath();g.roundRect(130,60,540,150,70);g.fillStyle="#fff3e2";g.fill();g.strokeStyle=COL.wire;g.lineWidth=6;g.stroke();g.clip();
+  for(let i=0;i<7;i++)for(let j=0;j<2;j++){const x=185+i*72+(j?30:0),y=102+j*66;g.beginPath();g.arc(x,y,17,0,7);g.fillStyle="#ffd9c9";g.fill();txt(g,"＋",x,y,{s:20,c:"#c9573a",halo:0})}
+  for(let i=0;i<16;i++){const jx=Math.sin(T*3+i*2.1)*(s.on>.5?2:9),jy=Math.cos(T*3.7+i*1.3)*(s.on>.5?3:9);let x=((i*37.7+s.ph*1.6)%600+600)%600+100;electron(g,x+jx,82+((i*47)%104)+jy,11)}
+  g.restore();txt(g,"導線の中を大きく見ると",400,34,{s:21});
+  const y=250;if(s.on>.5){const L=(a,b,c,t,q)=>{if(q){txt(g,"？",400,a,{s:30,c});return}const x0=400-b*150,x1=400+b*150;arrow(g,[x0,a],[x1,a],c,10,{h:30});txt(g,t,400,a-27,{c,s:23})};
+   if(s.e)L(y+12,d,COL.e,"電子の動く向き（−極 → ＋極）",s.q);if(s.i)L(y+76,-d,COL.I,"電流の向き（＋極 → −極）",s.q)}
+  else txt(g,"電子は、ばらばらに動いています",400,y+20,{s:22,c:COL.e})}};
+
+/* ---------- 3. 棒磁石のまわりの磁界 ---------- */
+S.bar={def:{cx:0,cy:-150,lines:0,many:0,flip:0,q:0,one:1,lab:0},
+ hint:"方位磁針を、指やマウスで動かせます",
+ ctl:[{k:"lines",t:"seg",l:"磁力線",o:[[1,"見る"],[0,"かくす"]]},{k:"many",t:"seg",l:"方位磁針",o:[[0,"1つ"],[1,"たくさん"]]},{k:"flip",t:"seg",l:"磁石の向き",o:[[0,"N極が左"],[1,"N極が右"]]}],
+ drag(s,x,y){let X=clamp(x-400,-360,360),Y=clamp(y-225,-190,190);if(Math.abs(X)<172&&Math.abs(Y)<62){Y=Y<0?-62:62}s.cx=X;s.cy=Y},
+ dir(s,x,y){const b=dip(130,x,y),k=s.flip?-1:1;return [b[0]*k,b[1]*k]},
+ draw(g,s){const f=p=>[400+p[0],225+p[1]],v=p=>[400+p[0],225-p[1],0];
+  if(s.lines>0)drawLines(g,flines(130,420,250,18),f,s.flip,s.lines*.8);
+  const c=s.flip?[COL.S,COL.N,"S","N"]:[COL.N,COL.S,"N","S"];
+  g.fillStyle=c[0];g.fillRect(260,191,140,68);g.fillStyle=c[1];g.fillRect(400,191,140,68);g.strokeStyle="rgba(0,0,0,.5)";g.lineWidth=2;g.strokeRect(260,191,280,68);
+  txt(g,c[2],300,226,{s:42,c:"#fff",halo:0});txt(g,c[3],500,226,{s:42,c:"#fff",halo:0});
+  const put=(x,y,r,o)=>{const b=this.dir(s,x,y);compass(g,v,[x,-y,0],[b[0],-b[1],0],r,[0,0,1],o)};
+  if(s.many>.5)for(let i=0;i<9;i++)for(let j=0;j<5;j++){const x=-352+i*88,y=-176+j*88;if(Math.abs(x)<180&&Math.abs(y)<60)continue;put(x,y,26)}
+  if(s.one){if(s.many>.5){}put(s.cx,s.cy,42,{hot:1,q:s.q})}
+  if(s.lab)txt(g,"磁界の向き ＝ 方位磁針のN極がさす向き",400,430,{s:21,c:COL.B})}};
+
+/* ---------- 4. 直線電流のまわりの磁界 ---------- */
+S.line={def:{I:0,ca:.9,cr:2,four:1,one:0,ring:1,screw:0,hand:0,q:0,lab:0,ph:0},
+ hint:"金色の方位磁針を、指やマウスで動かせます",
+ ctl:[{k:"I",t:"range",l:"電流",min:-2,max:2,step:1,f:x=>x===0?"流さない":(x>0?"上向き":"下向き")+(Math.abs(x)>1?"・強い":"・弱い")},{k:"screw",t:"seg",l:"右ねじ",o:[[1,"出す"],[0,"かくす"]]},{k:"hand",t:"seg",l:"右手",o:[[1,"出す"],[0,"かくす"]]}],
+ v:view(400,275,72,0,.62),
+ drag(s,x,y){const p=this.v.inv(x,y);s.cr=clamp(Math.hypot(p[0],p[2]),.9,3);s.ca=Math.atan2(p[2],p[0]);s.one=1},
+ B(I,p){const r=[p[0],0,p[2]],R=len(r);const w=mul(cross([0,1,0],nrm(r)),I/R);return add(w,[0,0,-1],.6*Math.max(0,1-Math.abs(I)*3))},
+ tick(s,dt){s.ph+=dt*s.I},
+ draw(g,s){const v=this.v,a=Math.min(1,Math.abs(s.I)),d=sg(s.I);
+  ln(g,[v([0,-1.9,0]),v([0,0,0])],COL.wire,12);
+  ln(g,[[-4,0,-2.6],[4,0,-2.6],[4,0,2.6],[-4,0,2.6]].map(v),"#b9b2a2",2,{close:1,fill:"rgba(250,245,232,.93)"});
+  const ringP=(r,y=0,a0=0,a1=6.2832)=>{const P=[];for(let i=0;i<=60;i++){const t=a0+(a1-a0)*i/60;P.push(v([r*Math.cos(t),y,r*Math.sin(t)]))}return P};
+  if(s.ring&&a>.05){g.globalAlpha=a;(Math.abs(s.I)>1.4?[.7,1.05,1.5,2.05,2.6]:[.8,1.45,2.4]).forEach(r=>{ln(g,ringP(r),COL.B,2.6);if(!s.q)[.78,3.9].forEach(t=>{const p=[r*Math.cos(t),0,r*Math.sin(t)],q=add(p,nrm(cross([0,1,0],p)),d*.12),A=v(p),C=v(q);head(g,C,Math.atan2(C[1]-A[1],C[0]-A[0]),COL.B,15)})});g.globalAlpha=1}
+  const cs=[];if(s.four)[0,1,2,3].forEach(k=>cs.push([k*Math.PI/2,1.9,0]));if(s.one)cs.push([s.ca,s.cr,1]);
+  const dr=c=>{const p=[c[1]*Math.cos(c[0]),.02,c[1]*Math.sin(c[0])];compass(g,v,p,this.B(s.I,p),c[2]?.52:.44,[0,1,0],{hot:c[2],q:s.q&&c[2]})};
+  cs.filter(c=>Math.sin(c[0])<-.05).forEach(dr);
+  const up=[v([0,0,0]),v([0,3.1,0])];ln(g,up,COL.wire,12);
+  if(a>.05){const A=v([0,d>0?1.7:2.9,0]),C=v([0,d>0?2.9:1.7,0]);g.globalAlpha=a;arrow(g,[A[0]+26,A[1]],[C[0]+26,C[1]],COL.I,s.I*s.I>2?13:9,{h:28});txt(g,"電流",A[0]+68,(A[1]+C[1])/2,{c:COL.I,s:24});g.globalAlpha=1}
+  cs.filter(c=>Math.sin(c[0])>=-.05).forEach(dr);
+  if(s.screw>.05&&d){g.globalAlpha=s.screw;/* 右ねじ：進む向き=電流, 回る向き=磁界 */
+   const cx=125,cy=130;g.save();g.translate(cx,cy);if(d<0)g.scale(1,1);const tip=d>0?-1:1;
+   g.fillStyle="#9aa3b2";g.strokeStyle="#4a5160";g.lineWidth=2;g.beginPath();g.moveTo(-15,-46*tip);g.lineTo(-11,44*tip);g.lineTo(0,66*tip);g.lineTo(11,44*tip);g.lineTo(15,-46*tip);g.closePath();g.fill();g.stroke();
+   for(let i=0;i<6;i++){const y=(-36+((i*15+Math.abs(s.ph)*14)%88))*tip;g.beginPath();g.moveTo(-15,y+5);g.lineTo(15,y-5);g.stroke()}
+   g.beginPath();g.ellipse(0,-52*tip,31,12,0,0,7);g.fill();g.stroke();g.restore();
+   const P=[];for(let i=0;i<=30;i++){const t=(200-220*i/30)*Math.PI/180;P.push([cx+54*Math.cos(t),cy-52*tip+(tip<0?0:0)+17*Math.sin(t)])}
+   if(d<0)P.reverse();ln(g,P.slice(0,-2),COL.B,6);const n=P.length;head(g,P[n-1],Math.atan2(P[n-1][1]-P[n-4][1],P[n-1][0]-P[n-4][0]),COL.B,20);
+   arrow(g,[cx+48,cy-34*tip],[cx+48,cy+52*tip],COL.I,7,{h:20});txt(g,"右ねじ",cx-58,cy,{s:20});g.globalAlpha=1}
+  if(s.hand>.05&&d){g.globalAlpha=s.hand;hand(g,665,125,1.05,d>0?0:Math.PI,s.hand);txt(g,"右手",745,d>0?165:85,{s:20});txt(g,"親指＝電流",700,d>0?22:228,{s:18,c:COL.I});g.globalAlpha=1}
+  if(s.lab)txt(g,d?(s.q?"":d>0?"真上から見ると、反時計回り":"真上から見ると、時計回り"):"電流なし：針は北をさす",400,432,{s:22,c:COL.B})}};
+
+/* ---------- コイル（共通） ---------- */
+function coil(g,v,o){ /* 中心線はx軸。cd=+1で左→右に電流, wind=巻き方。手前側の向き= −cd*wind(下向きが+) */
+  const {n,R,L,wind,ph=0,cd=0,core}=o,N=n*2*Math.PI,pt=t=>[-L/2+L*t/N,R*Math.cos(t),wind*R*Math.sin(t)];
+  const seg=[[],[]];let cur=null,last=null;
+  for(let t=0;t<=N+1e-6;t+=Math.PI/14){const p=pt(t),f=p[2]>=-1e-6?1:0;if(f!==last){if(cur)cur.push(v(p));cur=[];seg[f].push(cur);last=f}cur.push(v(p))}
+  seg[0].forEach(P=>ln(g,P,"#d79a63",8));
+  if(core>.05){g.globalAlpha=core;const r=R*.62,e=L/2+.35;const P=[];for(let i=0;i<=20;i++){const a=i/20*6.2832;P.push([Math.cos(a)*r,Math.sin(a)*r])}
+   const tl=v([-e,r,0]),tr=v([e,r,0]),br=v([e,-r,0]),bl=v([-e,-r,0]);ln(g,[tl,tr,br,bl],null,0,{fill:"#a7aebb"});ln(g,[tl,tr],"#5a6272",2);ln(g,[bl,br],"#5a6272",2);
+   ln(g,P.map(p=>v([-e,p[0],p[1]])),"#5a6272",2,{fill:"#c6ccd6",close:1});ln(g,P.map(p=>v([e,p[0],p[1]])),"#5a6272",2,{fill:"#8d95a4",close:1});g.globalAlpha=1}
+  if(o.mid)o.mid();
+  seg[1].forEach(P=>{ln(g,P,"#8a5220",11);ln(g,P,COL.wire,8)});
+  if(cd){const down=cd*wind>0;seg[1].forEach((P,i)=>{if(P.length<8)return;const m=P.length>>1,A=P[m-3],C=P[m+3],fw=cd>0;const a=fw?A:C,b=fw?C:A;const an=Math.atan2(b[1]-a[1],b[0]-a[0]);if(!o.hideI)head(g,[b[0]+4*Math.cos(an),b[1]+4*Math.sin(an)],an,COL.I,22)})}
+  return {a:v(pt(0)),b:v(pt(N)),front:-cd*wind}}
+function leads(g,A,B,yb,cd,ph,mid,o=108){const P=[[mid-14,yb],[A[0]-o,yb],[A[0]-o,A[1]],A],Q=[B,[B[0]+o,B[1]],[B[0]+o,yb],[mid+14,yb]];ln(g,P,COL.wire,7);ln(g,Q,COL.wire,7);
+  if(cd){dots(g,P,ph*cd,44,COL.I,5.5);dots(g,Q,ph*cd,44,COL.I,5.5)}}
+function pole(g,x,y,t,al=1){g.globalAlpha=al;g.beginPath();g.arc(x,y,27,0,7);g.fillStyle=t==="N"?COL.N:t==="S"?COL.S:"#777";g.fill();txt(g,t,x,y+1,{s:32,c:"#fff",halo:0});g.globalAlpha=1}
+/* ---------- 5. コイルの磁界 ---------- */
+S.coil={def:{s:0,amp:1,n:5,core:0,wind:1,hand:0,lines:0,poles:0,cmp:1,q:0,clip:0,ph:0},
+ ctl:[{k:"s",t:"seg",l:"電流",o:[[1,"左から"],[0,"切る"],[-1,"右から"]]},{k:"amp",t:"range",l:"電流の強さ",min:1,max:3,step:1,f:x=>["","弱い","ふつう","強い"][Math.round(x)]},{k:"n",t:"range",l:"巻数",min:4,max:10,step:1,f:x=>Math.round(x)+"回"},{k:"core",t:"seg",l:"鉄しん",o:[[1,"入れる"],[0,"なし"]]},{k:"wind",t:"seg",l:"巻き方",o:[[1,"ふつう"],[-1,"逆"]]},{k:"hand",t:"seg",l:"右手",o:[[1,"出す"],[0,"かくす"]]}],
+ v:view(400,205,70,.42,.12),
+ pw(s){return Math.abs(s.s)*s.amp*s.n/5*(1+1.6*s.core)},
+ tick(s,dt){s.ph+=dt*55*s.amp},
+ draw(g,s){const v=this.v,nr=sg(s.s)*s.wind,pw=this.pw(s),L=4.4,on=Math.abs(s.s)>.4,cd=on?sg(s.s):0; /* nr=+1: 右がN */
+  if(on&&s.lines>0){const f=p=>{const q=v([p[0]/56,p[1]/56,0]);return q},n=pw<1.3?10:pw<3?16:24;drawLines(g,flines(118,330,200,n),f,nr>0,s.lines*.75)}
+  if(s.cmp){const B=x=>on?[nr,0,0]:[0,0,-1];[-5.05,5.05].forEach(X=>{const p=v([X,0,0]);compass(g,view(p[0],p[1],70,.42,.62),[0,0,0],B(X),.5,[0,1,0],{q:s.q&&on})})}
+  const c=coil(g,v,{n:Math.round(s.n),R:1.05,L,wind:s.wind,cd,core:s.core,ph:s.ph,mid:()=>{if(on&&s.lines>.5&&!s.core){const a=v([-1.6*nr,0,0]),b=v([1.6*nr,0,0]);arrow(g,a,b,COL.B,6,{h:20})}}});
+  leads(g,c.a,c.b,385,cd,s.ph,400);
+  if(on)battery(g,400,385,s.s>0);else{g.fillStyle="#fff";g.fillRect(386,370,28,30);txt(g,"電流を切っています",400,415,{s:18,c:COL.sub})}
+  if(on&&s.poles>0&&!s.q){pole(g,v([-2.95,0,0])[0],v([-2.95,0,0])[1],nr>0?"S":"N",s.poles);pole(g,v([2.95,0,0])[0],v([2.95,0,0])[1],nr>0?"N":"S",s.poles)}
+  if(on&&s.q){pole(g,v([-2.95,0,0])[0],v([-2.95,0,0])[1],"P");pole(g,v([2.95,0,0])[0],v([2.95,0,0])[1],"Q")}
+  if(s.hand>.05&&on){hand(g,650,70,.8,nr>0?Math.PI/2:-Math.PI/2,s.hand);g.globalAlpha=s.hand;txt(g,"右手の4本の指＝電流　親指＝N極",300,28,{s:20});g.globalAlpha=1}
+  if(s.clip>.05){g.globalAlpha=s.clip;const w=clamp(pw/7.8,0,1);txt(g,"磁界の強さ",92,412,{s:18});g.fillStyle="#e8e4dc";g.fillRect(150,402,170,20);g.fillStyle=COL.B;g.fillRect(150,402,170*w,20);g.globalAlpha=1}}};
+
+/* ---------- 6. 電気ブランコ（フレミング左手） ---------- */
+function triad(g,cx,cy,k,I,B,F,v0,al,q){const v=view(cx,cy,k,v0[0],v0[1]);g.globalAlpha=al;const o=[0,0,0];
+  const L=[[I,COL.I,"電流","中指",.95],[B,COL.B,"磁界","人差し指",1.0],[F,COL.F,"力","親指",.9]].map(x=>({d:x[0],c:x[1],t:x[2],f:x[3],e:v(mul(x[0],x[4]))}));L.sort((a,b)=>a.e[2]-b.e[2]);
+  L.forEach(l=>{if(q&&l.t==="力")return;const a=v(o);ln(g,[a,l.e],"#7a4a2a",25);ln(g,[a,l.e],"#ffd9b8",20)});
+  const a=v(o);g.beginPath();g.arc(a[0],a[1],20,0,7);g.fillStyle="#ffd9b8";g.fill();
+  L.forEach(l=>{if(q&&l.t==="力")return;const an=Math.atan2(l.e[1]-a[1],l.e[0]-a[0]),b=[l.e[0]+24*Math.cos(an),l.e[1]+24*Math.sin(an)];arrow(g,a,b,l.c,6,{h:20});txt(g,l.f+"＝"+l.t,b[0]+30*Math.cos(an),b[1]+20*Math.sin(an)+(Math.abs(Math.sin(an))<.4?-14:0),{c:l.c,s:17})});g.globalAlpha=1}
+S.swing={def:{I:0,b:1,th:0,w:0,sb:0,si:1,sf:0,tri:0,q:0,lab:0,dyn:1,ph:0},
+ ctl:[{k:"I",t:"range",l:"電流",min:-2,max:2,step:1,f:x=>x===0?"流さない":(x>0?"手前向き":"奥向き")+(Math.abs(x)>1?"・強い":"・弱い")},{k:"b",t:"seg",l:"磁石",o:[[1,"N極が下"],[-1,"N極が上"]]},{k:"tri",t:"seg",l:"左手の指",o:[[1,"出す"],[0,"かくす"]]}],
+ F(s){return cross([0,0,s.I],[0,s.b,0])}, /* 力＝電流×磁界 */
+ tick(s,dt){const t=this.F(s)[0]*.17;s.w+=((t-s.th)*26-s.w*3.2)*dt;s.th+=s.w*dt;s.ph+=dt*46*s.I},
+ draw(g,s){const v=view(300,280,70,.62,.36),th=s.q?0:s.dyn?s.th:this.F(s)[0]*.17,Lp=2.7,z=1.45,on=Math.abs(s.I)>.1;
+  const x=Lp*Math.sin(th),y=Lp-Lp*Math.cos(th),low=s.b>0?COL.N:COL.S,upc=s.b>0?COL.S:COL.N;
+  ln(g,[v([-.9,Lp,-z]),v([1.4,Lp,-z])],"#8a8f9b",8);
+  ln(g,[v([0,Lp,-z]),v([x,y,-z])],COL.wire,6);
+  faces(g,v,[-2.2,-1.05,-.75],[-1.75,1.05,.75],"#8d95a4");
+  faces(g,v,[-1.75,-1.05,-.75],[1.0,-.62,.75],low);
+  const l=v([.75,-.83,.75]);txt(g,s.b>0?"N":"S",l[0],l[1],{s:28,c:"#fff",halo:0});
+  if(s.sb>.05){g.globalAlpha=s.sb;[-1.1,-.3,.5].forEach(X=>[-.4,.4].forEach(Z=>{const a=v([X,-.55*s.b,Z]),b=v([X,.55*s.b,Z]);arrow(g,a,b,COL.B,4,{h:13})}));g.globalAlpha=1}
+  const A=v([x,y,-z]),C=v([x,y,z]);ln(g,[A,C],"#8a5220",11);ln(g,[A,C],COL.wire,8);if(on)dots(g,[A,C],s.ph,38,"#fff",3.4);
+  if(on&&s.si){const a=v([x,y,-s.I/Math.abs(s.I)*.9]),b=v([x,y,s.I/Math.abs(s.I)*2.15]);arrow(g,a,b,COL.I,8,{h:24,t:"電流",k:22,dy:s.I>0?10:-6})}
+  faces(g,v,[-1.75,.62,-.75],[1.0,1.05,.75],upc,{al:.55});
+  const u=v([.75,.83,.75]);txt(g,s.b>0?"S":"N",u[0],u[1],{s:28,c:"#fff",halo:0});
+  if(on&&s.sf>.05&&!s.q){const f=sg(this.F(s)[0]),a=v([x,y,0]),b=v([x+f*(Math.abs(s.I)>1?1.75:1.2),y,0]);g.globalAlpha=s.sf;arrow(g,a,b,COL.F,12,{h:32,t:"力",k:24,ts:26});g.globalAlpha=1}
+  ln(g,[v([-.9,Lp,z]),v([1.4,Lp,z])],"#8a8f9b",8);ln(g,[v([0,Lp,z]),C],COL.wire,6);
+  if(s.q){const a=v([-1.5,0,z]),b=v([1.5,0,z]);arrow(g,v([-.4,0,z]),a,COL.sub,6,{t:"ア",k:20,ts:26});arrow(g,v([.4,0,z]),b,COL.sub,6,{t:"イ",k:20,ts:26})}
+  if(s.tri>.05&&on){triad(g,625,235,88,[0,0,sg(s.I)],[0,s.b,0],nrm(this.F(s)),[.62,.36],s.tri,s.q);g.globalAlpha=s.tri;txt(g,"左手の3本の指",625,38,{s:22});g.globalAlpha=1}
+  if(s.lab)txt(g,on?`導線は、${this.F(s)[0]<0?"左（磁石の内側）":"右（磁石の外側）"}へ動く`:"電流なし：動かない",400,430,{s:23,c:COL.F})}};
+
+/* ---------- 7. モーター ---------- */
+S.motor={def:{I:1,b:1,phi:Math.PI,w:0,comm:1,run:0,sf:1,sb:0,q:0,lab:0,ph:0,lbl:1},
+ ctl:[{k:"run",t:"seg",l:"モーター",o:[[1,"回す"],[0,"止める"]]},{k:"I",t:"range",l:"電流",min:-2,max:2,step:1,f:x=>x===0?"流さない":(x>0?"左が＋":"右が＋")+(Math.abs(x)>1?"・強い":"・弱い")},{k:"b",t:"seg",l:"磁石",o:[[1,"左がN極"],[-1,"左がS極"]]},{k:"comm",t:"seg",l:"整流子",o:[[1,"あり"],[0,"なし"]]}],
+ /* 辺Aの電流のz成分。整流子あり：左にある辺は、いつもブラシ左につながる */
+ ia(s){const c=Math.cos(s.phi);if(s.comm>.5)return Math.abs(c)<.12?0:s.I*sg(c);return -s.I},
+ tq(s){return Math.cos(s.phi)*cross([0,0,this.ia(s)],[s.b,0,0])[1]*2},
+ tick(s,dt){s.ph+=dt*50;if(s.run>.5){const n=6;for(let i=0;i<n;i++){const h=dt/n;s.w+=(this.tq(s)*3.4-s.w*(s.comm>.5?1.5:2.2))*h;s.phi+=s.w*h}}else s.w=0},
+ draw(g,s){const v=view(400,185,82,.3,.36),R=1.2,z0=-1.3,z1=.85,ia=this.ia(s),pa=[R*Math.cos(s.phi),R*Math.sin(s.phi)],pb=mul([pa[0],pa[1],0],-1);
+  const cN=s.b>0?COL.N:COL.S,cS=s.b>0?COL.S:COL.N;
+  faces(g,v,[1.7,-.75,-1.25],[2.8,.75,.35],cS);
+  if(s.sb>.05){g.globalAlpha=s.sb*.8;[-.55,.15,.85].forEach(y=>arrow(g,v([-1.6*s.b,y,-.9]),v([1.6*s.b,y,-.9]),COL.B,3.5,{h:14}));g.globalAlpha=1}
+  const r=v([2.25,0,.35]);txt(g,s.b>0?"S":"N",r[0],r[1],{s:44,c:"#fff",halo:0});faces(g,v,[-2.8,-.75,-1.25],[-1.7,.75,.35],cN);const l=v([-2.25,0,.35]);txt(g,s.b>0?"N":"S",l[0],l[1],{s:44,c:"#fff",halo:0});
+  const A=[pa[0],pa[1]],B=[pb[0],pb[1]],p3=(p,z)=>[p[0],p[1],z],r2=.3,mA=[r2*Math.cos(s.phi),r2*Math.sin(s.phi)],mB=mul([mA[0],mA[1],0],-1);
+  const cA="#c2410c",cB="#0f766e";
+  ln(g,[v(p3(A,z0)),v(p3(B,z0))],COL.wire,8);
+  const side=(p,c,m,i,name)=>{ln(g,[p3(p,z0),p3(p,z1),p3(m,z1+.12),p3(m,1.6)].map(v),"#fff",12);ln(g,[p3(p,z0),p3(p,z1),p3(m,z1+.12),p3(m,1.6)].map(v),c,8);
+    if(i){const d=sg(i);arrow(g,v(p3(p,-d*.75)),v(p3(p,d*.6)),COL.I,7,{h:22});if(s.sf&&!s.q){const f=cross([0,0,i],[s.b,0,0])[1],e=v([p[0],p[1]+sg(f)*(Math.abs(s.I)>1?1.05:.75),-.1]);arrow(g,v(p3(p,-.1)),e,COL.F,9,{h:26,t:"力",k:18})}}
+    if(s.lbl){const q=v(p3([p[0]*1.0,p[1]],z0));g.beginPath();g.arc(q[0],q[1],15,0,7);g.fillStyle=c;g.fill();txt(g,name,q[0],q[1]+1,{s:19,c:"#fff",halo:0})}};
+  const two=[[A,cA,mA,ia,"A"],[B,cB,mB,-ia,"B"]].sort((a,b)=>v(p3(a[0],0))[2]-v(p3(b[0],0))[2]);two.forEach(t=>side(...t));
+  /* 整流子とブラシ */
+  const zc=1.75,arc=(c0,col)=>{const P=[];for(let i=0;i<=24;i++){const a=c0-1.4+2.8*i/24;P.push([.36*Math.cos(a),.36*Math.sin(a)])}const F=P.map(p=>v([p[0],p[1],zc+.25])),K=P.map(p=>v([p[0],p[1],zc-.2]));ln(g,F.concat(K.slice().reverse()),"rgba(0,0,0,.4)",1,{close:1,fill:col});ln(g,F,col,8,{cap:"butt"})};
+  const yb=400,bl=v([-.47,0,zc+.1]),br=v([.47,0,zc+.1]);
+  ln(g,[br,[br[0]+70,br[1]],[br[0]+70,yb],[bl[0]-70,yb],[bl[0]-70,bl[1]],bl],COL.wire,6);
+  if(s.comm>.5){arc(s.phi,cA);arc(s.phi+Math.PI,cB)}else{[[mA,cA],[mB,cB]].forEach(([m,c])=>{const q=v(p3(m,zc));g.beginPath();g.arc(q[0],q[1],9,0,7);g.fillStyle=c;g.fill()})}
+  [[bl,-1],[br,1]].forEach(([p,d])=>{g.fillStyle="#3b3b46";g.fillRect(p[0]-6+d*7,p[1]-15,12,30)});
+  const bx=(bl[0]+br[0])/2;if(Math.abs(s.I)>.1){battery(g,bx,yb,s.I>0)}else{g.fillStyle="#fff";g.fillRect(bx-14,yb-12,28,24)}
+  if(s.lbl>.5){ln(g,[[br[0]-12,br[1]-6],[br[0]+128,br[1]+32]],COL.sub,2);ln(g,[[bl[0]-8,bl[1]+8],[bl[0]-128,bl[1]+32]],COL.sub,2);txt(g,s.comm>.5?"整流子":"整流子なし",br[0]+170,br[1]+36,{s:20});txt(g,"ブラシ",bl[0]-165,bl[1]+36,{s:20})}
+  
+  if(!s.q&&s.lab&&Math.abs(s.I)>.1){const t={...s,phi:Math.PI-.3,comm:1},q=this.tq(t);txt(g,s.comm>.5?(q<0?"時計回りに、回り続ける":"反時計回りに、回り続ける"):"たての位置で止まってしまう",400,30,{s:24,c:COL.F})}
+  else if(s.comm>.5&&Math.abs(Math.cos(s.phi))<.12)txt(g,"電流が切れる（いきおいで通りすぎる）",400,30,{s:22,c:COL.sub})}};
+
+/* ---------- 8. 電磁誘導 ---------- */
+S.ind={def:{x:-5.0,pole:1,n:5,cur:0,nd:0,nw:0,px:null,fc:null,poles:1,q:0,lab:1,far:0,mv:0,ph:0},
+ hint:"磁石を、指やマウスで左右に動かしてください",
+ ctl:[{k:"pole",t:"seg",l:"コイル側の極",o:[[1,"N極"],[-1,"S極"]]},{k:"n",t:"range",l:"巻数",min:3,max:9,step:1,f:x=>Math.round(x)+"回"}],
+ v:view(500,186,66,.36,.12),
+ phi(x){const d=x+1.55;return 1/Math.pow(1+Math.pow(Math.min(d,0)/1.35,2),1.5)}, /* 磁石の先(x)がコイル端に近いほど大きい */
+ drag(s,x){s.x=clamp((x-500)/62,-6.4,-1.1)},
+ tick(s,dt){if(s.px==null)s.px=s.x;const v=(this.phi(s.x)-this.phi(s.px))/Math.max(dt,.004);s.px=s.x;
+  const c=s.pole*v*s.n/5; /* c>0: 磁石側にN極ができる */ s.cur+=(c-s.cur)*Math.min(1,dt*14);if(Math.abs(s.cur)<.004)s.cur=0;
+  s.nd+=(clamp(-s.cur*.95,-1.05,1.05)-s.nd)*Math.min(1,dt*9);s.ph+=dt*60},
+ draw(g,s){const v=this.v,c=s.fc!=null?s.fc:s.cur,nd=s.fc!=null?(s.q?0:clamp(-c*.95,-1,1)):s.nd,L=2.7,cx=.55,vs=p=>v([p[0]+cx,p[1],p[2]]);
+  /* 左がN: x軸負向き → 手前は上向き → wind=+1なら右→左の電流 cd=−1 */
+  const cd=Math.abs(c)>.06&&!s.q?-sg(c):0;
+  const m1=s.x,m0=s.x-2.6,N=s.pole>0;
+  const mag=()=>{faces(g,v,[m0,-.42,-.42],[(m0+m1)/2,.42,.42],N?COL.S:COL.N);faces(g,v,[(m0+m1)/2,-.42,-.42],[m1,.42,.42],N?COL.N:COL.S);
+   const a=v([m0+.65,0,.42]),b=v([m1-.65,0,.42]);txt(g,N?"S":"N",a[0],a[1],{s:32,c:"#fff",halo:0});txt(g,N?"N":"S",b[0],b[1],{s:32,c:"#fff",halo:0})};
+  const k=coil(g,vs,{n:Math.round(s.n),R:1.02,L,wind:1,cd,core:0,mid:mag});
+  /* 検流計 */const gx=k.a[0]*.5+k.b[0]*.5,gy=370;ln(g,[k.a,[k.a[0]-34,k.a[1]],[k.a[0]-34,gy+38],[gx-60,gy+38]],COL.wire,6);ln(g,[k.b,[k.b[0]+34,k.b[1]],[k.b[0]+34,gy+38],[gx+60,gy+38]],COL.wire,6);
+  if(cd){const P=[k.a,[k.a[0]-34,k.a[1]],[k.a[0]-34,gy+38],[gx-60,gy+38]],Q=[k.b,[k.b[0]+34,k.b[1]],[k.b[0]+34,gy+38],[gx+60,gy+38]];const w=cd<0?1:-1;dots(g,P,s.ph*w,36,COL.I,5);dots(g,Q,-s.ph*w,36,COL.I,5)}
+  g.beginPath();g.roundRect(gx-88,gy-72,176,140,16);g.fillStyle="#3c4252";g.fill();g.beginPath();g.roundRect(gx-76,gy-60,152,88,10);g.fillStyle="#fffdf4";g.fill();
+  for(let i=-4;i<=4;i++){const a=i*.22;ln(g,[[gx+Math.sin(a)*66,gy+22-Math.cos(a)*66],[gx+Math.sin(a)*(i?74:78),gy+22-Math.cos(a)*(i?74:78)]],COL.ink,i?2:3.5)}
+  ln(g,[[gx,gy+22],[gx+Math.sin(nd*.88)*64,gy+22-Math.cos(nd*.88)*64]],COL.N,4.5);txt(g,"検流計",gx,gy+47,{s:19,c:"#fff",halo:0});txt(g,"−",gx-74,gy+50,{s:20,c:"#fff",halo:0});txt(g,"＋",gx+74,gy+50,{s:20,c:"#fff",halo:0});
+  if(s.poles&&!s.q&&Math.abs(c)>.06){const al=clamp(Math.abs(c)*1.6,.25,1),a=vs([-L/2-.1,1.5,0]),b=vs([L/2+.1,1.5,0]);pole(g,a[0],a[1],c>0?"N":"S",al);pole(g,b[0],b[1],c>0?"S":"N",al)}
+  if(s.q){const a=vs([-L/2-.1,1.5,0]);pole(g,a[0],a[1],"P")}
+  if(s.mv){const a=v([m0+1.3-s.mv*.7,-.95,0]),b=v([m0+1.3+s.mv*.7,-.95,0]);arrow(g,a,b,COL.sub,9,{h:26})}
+  if(s.lab&&!s.q)txt(g,cd?(c>0?"磁石側がN極になる":"磁石側がS極になる")+"　誘導電流が流れる":"磁石が止まっていると、誘導電流は流れない",400,24,{s:22,c:cd?COL.I:COL.sub})}};
+
+/* ---------- 直流と交流 ---------- */
+S.acdc={def:{ac:0,ph:0,run:1},ctl:[{k:"ac",t:"seg",l:"電源",o:[[0,"直流（乾電池）"],[1,"交流（コンセント）"]]}],
+ tick(s,dt){s.ph+=dt},
+ draw(g,s){const f=t=>s.ac>.5?Math.sin(t*3):.8,x0=70,x1=500,y=215,now=f(s.ph);
+  arrow(g,[x0,350],[x0,70],COL.ink,3,{h:14,halo:0});arrow(g,[x0,y],[x1+20,y],COL.ink,3,{h:14,halo:0});txt(g,"電流",x0,50,{s:20});txt(g,"時間",x1+48,y,{s:20});txt(g,"＋",42,120,{s:22,c:COL.N});txt(g,"−",42,310,{s:22,c:COL.S});
+  const P=[];for(let i=0;i<=200;i++)P.push([x0+(x1-x0)*i/200,y-f(s.ph-(200-i)/200*6)*105]);ln(g,P,COL.I,5);g.beginPath();g.arc(x1,y-now*105,10,0,7);g.fillStyle=COL.I;g.fill();
+  const led=(cy,on,d,c,t)=>{const x=665;if(on>.12){g.globalAlpha=clamp(on,0,1)*.5;g.beginPath();g.arc(x,cy,62,0,7);g.fillStyle=c;g.fill();g.globalAlpha=1}
+   ln(g,[[x-90,cy],[x+90,cy]],COL.wire,5);const D=d;ln(g,[[x-24*D,cy-26],[x-24*D,cy+26],[x+22*D,cy]],COL.ink,3,{close:1,fill:on>.12?c:"#ddd"});ln(g,[[x+22*D,cy-26],[x+22*D,cy+26]],COL.ink,4);txt(g,t,x,cy+52,{s:18})};
+  led(120,now,1,"#ff5a5a","赤のLED（右向きに流す）");led(290,-now,-1,"#3fbf6a","緑のLED（左向きに流す）");
+  txt(g,s.ac>.5?"交流：向きと大きさが、周期的に変わる":"直流：向きが、いつも同じ",400,410,{s:25})}};
+
+function paint(cv,name,st,T=0,scale){const k=scale||Math.min(3,(window.devicePixelRatio||1)*1.25);if(cv.width!==W*k){cv.width=W*k;cv.height=H*k}const g=cv.getContext("2d");g.setTransform(k,0,0,k,0,0);g.fillStyle="#fff";g.fillRect(0,0,W,H);g.globalAlpha=1;S[name].draw(g,st,T)}
+const init=(n,o)=>Object.assign({},S[n].def,o||{});
+return {S,W,H,COL,paint,init,sg};
+})();
+/* 問題用：極の表示をかくした電極板 */
+Sims.S.tubeq=Object.assign({},Sims.S.tube,{draw(g,s,T){Sims.S.tube.draw(g,Object.assign({},s,{hide:1}),T)}});
+
+const SIMCH="×→−　、。あいうえおかがきぎくぐけさしじすせただっつてでとどなにぬねのはばひふへべほぼまむめもやよらりるれわをんアイウガクグコシスセタチッデトフブプベボポマミモラルレン・ー万上下中乾交人位体何側先光入全共内出分切前力動北十印反右号同向周問回図圧変外大奥子字対導小少左差巻式弱強影心成手拡指描放数整方時曲期本板桃棒検極様模横止気池法流源用界的直真矢石磁示称空立端算管系続緑線置色表装見親計記誘負赤軸辺近逆通進金針鉄長間電面題黄（）＋：＝？";
+/* 音声解説用：読み上げ文の作成（Web版・音声ファイル作成用の台本で共通） */
+const stripF=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
+function sayText(x){
+  const hasT=typeof TERMS!=="undefined";
+  x=x.replace(/\[\[(.+?)\]\]/g,(m,a)=>{const [t,k]=a.split("=");return t})
+     .replace(/\(\((.+?)\)\)/g,(m,a)=>a.split("=")[0])
+     .replace(/\{([^:{}]+):([^{}]+)\}/g,"$2").replace(/\*\*/g,"");
+  x=x.replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,(m,n,d)=>d+"ぶんの"+n);
+  x=x.replace(/([NS])極/g,(m,a)=>(a==="N"?"エヌ":"エス")+"きょく").replace(/([PQ])（/g,"$1 （").replace(/U字/g,"ユーじ").replace(/X線/g,"エックスせん").replace(/人差し指/g,"ひとさしゆび").replace(/LED/g,"エルイーディー").replace(/ヘルツ（Hz）/g,"ヘルツ").replace(/Hz/g,"ヘルツ").replace(/(プラス|マイナス)極/g,"$1きょく").replace(/「極」/g,"「きょく」").replace(/整流子/g,"せいりゅうし").replace(/巻数/g,"まきすう").replace(/辺/g,"へん").replace(/東日本/g,"ひがしにほん").replace(/西日本/g,"にしにほん").replace(/電・磁・力/g,"でん、じ、りょく");
+  x=x.replace(/[＋+]極/g,"プラスきょく").replace(/[−－-]極/g,"マイナスきょく").replace(/[＋+]端子/g,"プラスたんし").replace(/[−－-]端子/g,"マイナスたんし").replace(/＋と＋/g,"プラスとプラス").replace(/−と−/g,"マイナスとマイナス").replace(/＋と−/g,"プラスとマイナス").replace(/＋(?=[のだ])/g,"プラス").replace(/−(?=[のだ])/g,"マイナス");
+  x=x.replace(/<sub>(.*?)<\/sub>/g,"$1").replace(/<[^>]+>/g,"");
+  x=x.replace(/1\/1000/g,"1000分の1").replace(/R₁/g,"アールいち").replace(/R₂/g,"アールに").replace(/R₃/g,"アールさん").replace(/I₁/g,"アイいち").replace(/I₂/g,"アイに").replace(/I₃/g,"アイさん").replace(/I₄/g,"アイよん");
+  x=x.replace(/(\d)\s*kWh/g,"$1キロワットアワー").replace(/(\d)\s*Wh/g,"$1ワットアワー").replace(/(\d)\s*mA/g,"$1ミリアンペア").replace(/(\d)\s*kW/g,"$1キロワット").replace(/(\d)\s*W/g,"$1ワット").replace(/(\d)\s*V/g,"$1ボルト").replace(/(\d)\s*A/g,"$1アンペア").replace(/(\d)\s*J/g,"$1ジュール").replace(/(\d)\s*Ω/g,"$1オーム").replace(/(\d)\s*℃/g,"$1度");
+  x=x.replace(/Ω/g,"オーム").replace(/℃/g,"度").replace(/mA/g,"ミリアンペア").replace(/kWh/g,"キロワットアワー").replace(/Wh/g,"ワットアワー");
+  x=x.replace(/\bV\b/g,"ブイ").replace(/\bA\b/g,"エー").replace(/\bW\b/g,"ダブリュー").replace(/\bR\b/g,"アール").replace(/\bI\b/g,"アイ").replace(/\bE\b/g,"イー");
+  x=x.replace(/(アイ(?:いち|に|さん|よん)|アール(?:いち|に|さん))\s*＝/g,"$1 イコール ").replace(/(イコール\s*(?:アイ(?:いち|に|さん|よん)|アール(?:いち|に|さん)))\s*＝/g,"$1 イコール ").replace(/→/g,"、").replace(/＝/g,"は、").replace(/×/g,"かける").replace(/÷/g,"わる").replace(/＋/g,"たす").replace(/[−]/g,"ひく").replace(/[「」『』（）()【】]/g," ").replace(/〔|〕/g," ");
+  return x.replace(/\s+/g," ").trim();
+}
+function sentences(s){
+  const out=[];
+  const push=(txt,label)=>{(txt.match(/[^。！？]+[。！？]?/g)||[]).forEach((x,i)=>{if(x.trim())out.push({t:x.trim(),label:i===0?label:""})})};
+  s.p.forEach(p=>push(p,""));
+  if(s.wide)push(s.wide,typeof COURSE!=="undefined"&&COURSE.wideLabel?COURSE.wideLabel:"横幅でイメージ");
+  if(s.point)push(s.point,"つながりポイント");
+  if(s.exam)push(s.exam,"テストに出る");
+  return out;
+}
+
+
+const fig=(sim,st,cap)=>({cap:cap||"",svg:`<canvas class="simfig" data-fig="${sim}" data-st='${JSON.stringify(st||{})}' role="img" aria-label="${cap||"図"}"></canvas>`});
+const F=(sim,st)=>fig(sim,st).svg;
+const COURSE={prefix:"jikai:",title:"中学理科 電流と磁界",vp:"j",ohm:true,secTri:false,fab:"🖐 右手と左手",
+ tri:{L:[],F:{},name:""},
+ ext:u=>[[`print/jikai_u${u.no}.pdf`,"🖨 プリント(PDF)",1]],pdf:u=>`print/jikai_u${u.no}.pdf`};
+const TERMS={
+ "静電気":{r:"せいでんき",c:"語句",d:"ちがう種類の物質を摩擦したときに、物質にたまる電気。＋と−の2種類がある。",rel:["電気の力","放電"]},
+ "電気の力":{r:"でんきのちから",c:"語句",d:"電気をもつ物体の間にはたらく力。同じ種類の電気は反発し合い、ちがう種類の電気は引き合う。",tip:"同じ＝反発する、ちがう＝引き合う。磁石と同じです。"},
+ "放電":{r:"ほうでん",c:"語句",d:"たまっていた電気が流れ出したり、電流が空間を流れたりする現象。",rel:["火花放電","真空放電"]},
+ "火花放電":{r:"ひばなほうでん",c:"語句",d:"大きな電圧によって、空気中を一気に電流が流れ、火花が見える現象。いなずまは、その大きな例。",rel:["放電"]},
+ "真空放電":{r:"しんくうほうでん",c:"語句",d:"圧力を小さくした気体の中を、電流が流れる現象。蛍光灯やネオンサインに利用されている。",rel:["放電","クルックス管"]},
+ "誘導コイル":{r:"ゆうどうこいる",c:"器具",d:"数万ボルトという、とても大きな電圧をつくる器具。"},
+ "クルックス管":{r:"くるっくすかん",c:"器具",d:"中の空気をほとんどぬいた、放電の実験用のガラス管。電子線を調べるときに使う。",rel:["電子線"]},
+ "電子":{r:"でんし",c:"語句",d:"−の電気をもつ、とても小さな粒。導線の中を−極から＋極へ動く。",tip:"電子は「−極 → ＋極」、電流は「＋極 → −極」。",rel:["電子線","電流の向き"]},
+ "電子線":{r:"でんしせん",c:"語句",d:"クルックス管の−極から出る、−の電気をもつ小さな粒の流れ。陰極線ともいう。",tip:"①まっすぐ進む　②＋極の板のほうへ曲がる",rel:["電子","クルックス管"]},
+ "放射線":{r:"ほうしゃせん",c:"語句",d:"目に見えず、物質を通りぬける性質（透過性）や、物質の性質を変える性質をもつもの。α線・β線・γ線・X線などがある。",rel:["放射性物質","放射能"]},
+ "放射性物質":{r:"ほうしゃせいぶっしつ",c:"語句",d:"ウランやラジウムのように、放射線を出す物質。",rel:["放射線","放射能"]},
+ "放射能":{r:"ほうしゃのう",c:"語句",d:"放射性物質が、放射線を出す能力。",tip:"出てくるものが放射線、出す能力が放射能です。",rel:["放射線","放射性物質"]},
+ "電流の向き":{r:"でんりゅうのむき",c:"語句",d:"電池の＋極から出て、−極にもどる向き。電子の動く向きとは反対になる。",rel:["電子"]},
+ "磁力":{r:"じりょく",c:"語句",d:"磁石と磁石の間や、磁石と鉄の間にはたらく力。"},
+ "磁界":{r:"じかい",c:"語句",d:"磁力がはたらいている空間。磁場ともいう。",rel:["磁界の向き","磁力線"]},
+ "磁界の向き":{r:"じかいのむき",c:"語句",d:"方位磁針を置いたとき、そのN極がさす向き。",rel:["磁界","磁力線"]},
+ "磁力線":{r:"じりょくせん",c:"語句",d:"磁界のようすを表した線。N極から出てS極に入る。線の間隔がせまいところほど、磁界が強い。",tip:"N極から出て、S極に入る。とちゅうで交わったり、枝分かれしたりしません。",rel:["磁界"]},
+ "同心円":{r:"どうしんえん",c:"語句",d:"中心が同じで、大きさがちがう円の集まり。まっすぐな導線のまわりの磁界は、この形になる。",rel:["右ねじの法則"]},
+ "右ねじの法則":{r:"みぎねじのほうそく",c:"法則",d:"電流の向きにねじの進む向きを合わせると、ねじを回す向きが磁界の向きになるという決まり。",tip:"右手なら、親指＝電流、4本の指＝磁界。",rel:["同心円"]},
+ "コイル":{r:"こいる",c:"器具",d:"導線を何回も同じ向きに巻いたもの。電流を流すと、棒磁石のような磁界ができる。",tip:"右手の4本の指＝電流、親指＝N極。",rel:["電磁石"]},
+ "電磁石":{r:"でんじしゃく",c:"器具",d:"コイルに鉄しんを入れ、電流を流している間だけ磁石になるようにしたもの。",rel:["コイル","鉄しん"]},
+ "鉄しん":{r:"てっしん",c:"器具",d:"コイルの中に入れる鉄の棒。入れると、磁界がとても強くなる。",rel:["電磁石"]},
+ "フレミングの左手の法則":{r:"ふれみんぐのひだりてのほうそく",c:"法則",d:"左手の中指を電流、人差し指を磁界の向きに合わせると、親指が力の向きになるという決まり。",tip:"中指から順に「電・磁・力」。",rel:["磁界の向き"]},
+ "モーター":{r:"もーたー",c:"器具",d:"磁界の中のコイルに電流を流し、受ける力で回転を続けるようにした装置。",rel:["整流子","ブラシ"]},
+ "整流子":{r:"せいりゅうし",c:"器具",d:"コイルといっしょに回り、半回転ごとに、コイルに流れる電流の向きを切りかえる部品。",rel:["ブラシ","モーター"]},
+ "ブラシ":{r:"ぶらし",c:"器具",d:"回っている整流子にふれて、電流をコイルに伝える部品。",rel:["整流子"]},
+ "電磁誘導":{r:"でんじゆうどう",c:"語句",d:"コイルの中の磁界が変化すると、コイルに電圧が生じ、電流が流れる現象。",rel:["誘導電流","検流計"]},
+ "誘導電流":{r:"ゆうどうでんりゅう",c:"語句",d:"コイルの中の磁界が変化したときに流れる電流。磁界の変化をさまたげる向きに流れる。",tip:"大きくするには、①速く動かす ②強い磁石 ③巻数をふやす。",rel:["電磁誘導"]},
+ "検流計":{r:"けんりゅうけい",c:"器具",d:"とても小さな電流が流れたことと、その向きを調べる器具。"},
+ "発電機":{r:"はつでんき",c:"器具",d:"電磁誘導を利用して、電流を連続してつくる装置。",rel:["電磁誘導"]},
+ "直流":{r:"ちょくりゅう",c:"語句",d:"向きが、いつも同じ電流。乾電池の電流など。",rel:["交流"]},
+ "交流":{r:"こうりゅう",c:"語句",d:"向きと大きさが、周期的に変わる電流。家庭のコンセントの電流など。",rel:["直流","周波数"]},
+ "周波数":{r:"しゅうはすう",c:"語句",d:"交流で、1秒間にくり返す電流の変化の回数。単位はヘルツ（Hz）。東日本は50Hz、西日本は60Hz。",rel:["交流"]}
+};
+const UNITS=[];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ===== 第1講 ===== */
+UNITS.push({no:1,title:"静電気と真空放電",short:"真空放電・電子線",page:"電子の正体と放射線",era:"見えない電気の粒を、光で見る",
+ catch:"ドアノブで「パチッ」とくる静電気から始めます。空気をぬいた管に電流を流すと、電気の正体である「電子」のことがわかります。",
+ flowSteps:["静電気","放電","真空放電","電子線","放射線"],
+ movie:{sim:"tube",title:"電子線は、どんなもの？",steps:[
+  {say:"こんにちは、四国めたんです。今日は、電気の正体を、光を使って見てみましょう。",set:{mode:"gas",p:0}},
+  {say:"ガラスの管の両はしに、数万ボルトの大きな電圧をかけます。ふつうの空気が入っていると、電流は流れません。",set:{p:0}},
+  {say:"真空ポンプで、空気を少しずつぬいていきます。すると、光が見えてきます。",a:[[.8,{p:1},2.5]]},
+  {say:"さらに空気をぬくと、光のようすが変わり、最後は、ガラスのかべが黄緑色に光ります。これを、真空放電といいます。",a:[[.3,{p:2},1.5],[2.8,{p:3},1.5],[5,{p:4},1.8]]},
+  {say:"では、何が飛んでいるのでしょうか。十字の板を入れた、クルックス管で調べます。",set:{mode:"cross",rev:0}},
+  {say:"板のうしろに、くっきりと十字の影ができました。マイナス極から何かが出て、まっすぐ進んでいるからです。"},
+  {q:"電極Aを＋極につなぎかえると、十字の影はどうなると思いますか。",c:["影はできない","影は同じようにできる"],e:"電子は−極から出ます。Aが＋極だと、Aからは何も出ないので、影はできません。",set:{rev:0},rev:{rev:1}},
+  {say:"次は、光のすじが見えるクルックス管です。電極板に電圧をかけていないとき、すじはまっすぐです。",set:{mode:"plate",v:0}},
+  {say:"上の板をプラス極、下の板をマイナス極につなぐと、すじは上に曲がります。プラス極に引きつけられたのです。",a:[[.6,{v:1},1.6]]},
+  {say:"このことから、飛んでいる粒は、マイナスの電気をもつことがわかります。この粒が電子で、電子の流れを電子線、または陰極線といいます。"}]},
+ secs:[
+  {h:"① 静電気と電気の力",
+   p:["ちがう種類の物質をこすり合わせると、物質に電気がたまります。この電気を[[静電気]]といいます。−の電気をもつ[[電子]]が、一方の物質からもう一方へ移るためです。",
+      "電子を失った物質は＋の電気を、電子を受けとった物質は−の電気をもちます。",
+      "電気をもつ物体の間には、[[電気の力]]がはたらきます。同じ種類の電気は反発し合い、ちがう種類の電気は引き合います。"],
+   point:"磁石の「同じ極は反発、ちがう極は引き合う」と同じように覚えると、かんたんです。",
+   exam:"＋と＋は反発し合います。−と−も反発し合います。＋と−は引き合います。"},
+  {h:"② 放電と真空放電",
+   p:["たまっていた電気が流れ出したり、電流が空間を流れたりする現象を[[放電]]といいます。空気中で火花が飛ぶものを[[火花放電]]といい、いなずまがその例です。",
+      "[[誘導コイル]]で数万ボルトの電圧をかけ、放電管の空気をぬいていくと、管の中を電流が流れて光が見えます。圧力を小さくした気体の中を電流が流れる現象を、[[真空放電]]といいます。"],
+   figs:[fig("tube",{p:2},"空気をぬくと、管の中が光る（真空放電）")],
+   exam:"空気中で火花が飛ぶのが火花放電、圧力の小さい気体の中を流れるのが真空放電です。"},
+  {h:"③ 電子線（陰極線）の性質",
+   p:["[[クルックス管]]の−極から出る、−の電気をもつ小さな粒の流れを、[[電子線]]（陰極線）といいます。",
+      "十字板の影ができることから、電子線はまっすぐ進むことがわかります。",
+      "電極板に電圧をかけると、電子線は＋極の板のほうへ曲がります。このことから、電子が−の電気をもつことがわかります。"],
+   figs:[fig("tube",{mode:"cross"},"−極の反対側に、十字の影ができる"),fig("tube",{mode:"plate",v:1},"光のすじは、＋極の板のほうへ曲がる")],
+   point:"影ができるのは、まっすぐ進むからです。＋極側へ曲がるのは、−の電気をもつからです。この2つをセットで覚えましょう。",
+   exam:"「影ができる」と「＋極側に曲がる」から、それぞれ何がわかるかが、よく問われます。"},
+  {h:"④ 放射線の性質",
+   p:["真空放電の研究から、X線が見つかりました。X線は[[放射線]]の一種です。放射線には、アルファ線・ベータ線・ガンマ線・エックス線などがあります。",
+      "放射線を出す物質を[[放射性物質]]、放射線を出す能力を[[放射能]]といいます。放射線は目に見えず、物質を通りぬける性質（透過性）をもちます。",
+      "この性質は、病院のレントゲン検査や、空港の手荷物検査に利用されています。一方、体にたくさん受けると害があるので、あつかいには注意が必要です。"],
+   tbl:`<div class="scroll"><table><thead><tr><th>放射線</th><th>通りぬける力</th><th>何で止まるか</th></tr></thead><tbody><tr><td>α（アルファ）線</td><td>弱い</td><td>紙</td></tr><tr><td>β（ベータ）線</td><td>中くらい</td><td>アルミニウムなどの、うすい金属板</td></tr><tr><td>γ（ガンマ）線・X線</td><td>強い</td><td>鉛などの、厚い板で弱まる</td></tr></tbody></table></div>`,
+   exam:"出てくるものが放射線、出す物質が放射性物質、出す能力が放射能です。3つを区別しましょう。"}],
+ quiz:[
+  {s:0,q:"＋の電気をもつ物体と、＋の電気をもつ物体を近づけると、どうなるか。",c:["反発し合う","引き合う","何も起こらない","必ず火花が出る"],e:"同じ種類の電気どうしは、反発し合います。"},
+  {s:0,q:"ストローをティッシュでこすると、ストローは−の電気をもった。何が移動したか。",c:["電子がティッシュからストローへ移った","電子がストローからティッシュへ移った","＋の粒がストローからティッシュへ移った","空気がストローへ移った"],e:"電子（−）を受けとったほうが、−の電気をもちます。"},
+  {s:1,q:"圧力を小さくした気体の中を、電流が流れる現象を何というか。",c:["真空放電","火花放電","静電気","電磁誘導"],e:"空気をぬいた管の中の放電が、真空放電です。"},
+  {s:1,q:"数万ボルトの大きな電圧をつくる器具は、どれか。",c:["誘導コイル","検流計","整流子","電圧計"],e:"誘導コイルで、とても大きな電圧をつくります。"},
+  {s:2,q:"図のように十字の影ができた。電子線のどんな性質がわかるか。",f:F("tube",{mode:"cross",lab:0}),c:["まっすぐ進む","−の電気をもつ","質量をもつ","磁石につく"],e:"まっすぐ進むので、板にさえぎられた部分が影になります。"},
+  {s:2,q:"図で、上の電極板は何極につながれているか。",f:F("tube",{mode:"plate",v:1,lab:0}).replace("tube","tubeq"),c:["＋極","−極","つながれていない","どちらでも同じ"],e:"電子は−の電気をもつので、＋極のほうへ曲がります。"},
+  {s:2,q:"電子線は、クルックス管の何極から出るか。",c:["−極","＋極","両方の極","ガラスのかべ"],e:"電子線は−極（陰極）から出るので、陰極線ともいいます。"},
+  {s:2,q:"電子がもっている電気の種類は、どれか。",c:["−の電気","＋の電気","＋と−の両方","電気をもたない"],e:"電子は−の電気をもちます。"},
+  {s:3,q:"放射性物質が、放射線を出す能力を何というか。",c:["放射能","放射線","透過性","真空放電"],e:"出てくるものが放射線、出す能力が放射能です。"},
+  {s:3,q:"次の放射線のうち、紙1枚で止まるものはどれか。",c:["α線","β線","γ線","X線"],e:"α線は、通りぬける力が弱く、紙で止まります。"}],
+ print:{term:[["2種類の物質をこすり合わせたときに、物質にたまる電気を何といいますか。","静電気"],["＋の電気と＋の電気の間には、引き合う力と反発する力のどちらがはたらきますか。","反発する力"],["空気中で、一気に電流が流れて火花が見える現象を何といいますか。","火花放電"],["圧力を小さくした気体の中を、電流が流れる現象を何といいますか。","真空放電"],["クルックス管の−極から出る、小さな粒の流れを何といいますか。","電子線（陰極線）"],["−の電気をもつ、とても小さな粒を何といいますか。","電子"],["放射性物質が、放射線を出す能力を何といいますか。","放射能"]],
+  figq:[{sim:"tube",st:{mode:"cross",lab:0},q:"十字の影ができました。このことから、電子線にはどのような性質があるとわかりますか。",a:"まっすぐ進む（直進する）性質"},{sim:"tubeq",st:{mode:"plate",v:1,lab:0},q:"光のすじが上に曲がりました。\n①上の電極板は、何極につながれていますか。\n②このことから、電子は何の電気をもつとわかりますか。",a:"①＋極　②−の電気"}]}});
+
+/* ===== 第2講 ===== */
+UNITS.push({no:2,title:"電子の流れと電流",short:"電子と電流",page:"電流の正体",era:"電子と電流は、向きが反対",
+ catch:"導線の中では、電子が動いています。電子の動く向きと、電流の向きは反対です。動画で、導線の中をのぞいてみましょう。",
+ flowSteps:["導線の中の電子","電圧をかける","−極から＋極へ","電流は＋極から−極へ"],
+ movie:{sim:"wire",title:"導線の中を、のぞいてみましょう",steps:[
+  {say:"電池と導線をつないだ回路です。導線の中を、大きくしてのぞいてみましょう。",set:{on:0,i:0,rev:0}},
+  {say:"導線は金属でできています。金属の中には、自由に動ける電子が、たくさんあります。"},
+  {say:"スイッチを切っているとき、電子は、ばらばらな向きに動いています。"},
+  {say:"スイッチを入れます。電圧がかかると、電子は、いっせいに同じ向きへ動き始めます。",a:[[.3,{on:1},.1]]},
+  {q:"電子は、どちらの極からどちらの極へ動いていますか。図の電池の記号を見て、考えましょう。",c:["−極から＋極","＋極から−極"],e:"電子は−の電気をもつので、＋極に引きつけられます。だから、−極から＋極へ動きます。",set:{on:1,e:0},rev:{e:1}},
+  {say:"一方、電流の向きは、プラス極から出て、マイナス極にもどる向きと決められています。",set:{on:1,e:1},a:[[.8,{i:1},.1]]},
+  {say:"電子が見つかる前に、電流の向きが先に決められたので、2つの向きは反対になりました。"},
+  {say:"電圧を大きくすると、電子の動きが速くなり、電流も大きくなります。",a:[[.5,{vlt:3},2]]},
+  {say:"電池の向きを逆にすると、電子の向きも、電流の向きも、逆になります。",set:{vlt:1.5},a:[[.6,{rev:1},.1]]}]},
+ secs:[
+  {h:"① 導線の中の電子",
+   p:["金属の中には、自由に動ける[[電子]]がたくさんあります。だから、金属は電流をよく通します。",
+      "電圧をかけていないとき、電子はばらばらな向きに動いています。電圧をかけると、いっせいに−極から＋極へ動きます。この電子の流れが、電流の正体です。"],
+   figs:[fig("wire",{on:1,i:1},"電子の動く向きと、電流の向きは反対")],
+   point:"電子は−の電気をもつので、＋極に引きつけられます。理由といっしょに覚えると、忘れません。"},
+  {h:"② 電流の向きと電子の向き",
+   p:["[[電流の向き]]は、＋極から出て−極にもどる向きです。電子の動く向きは、−極から＋極で、反対になります。",
+      "電子が発見される前に、電流の向きを「＋極から−極」と決めていたため、反対になりました。どちらの考え方も、今でもそのまま使われています。"],
+   exam:"電流は「＋極から−極」、電子は「−極から＋極」です。問題文が、どちらの向きをきいているかに注意しましょう。"}],
+ quiz:[
+  {s:0,q:"電圧をかけたとき、導線の中の電子はどちらへ動くか。",c:["−極から＋極","＋極から−極","ばらばらな向き","動かない"],e:"−の電気をもつ電子は、＋極に引きつけられます。"},
+  {s:0,q:"金属が電流をよく通すのは、なぜか。",c:["自由に動ける電子があるから","表面が光っているから","磁石につくから","かたいから"],e:"金属の中には、自由に動ける電子がたくさんあります。"},
+  {s:0,q:"スイッチを切っているとき、導線の中の電子はどうなっているか。",c:["ばらばらな向きに動いている","電子はなくなっている","−極から＋極へ動いている","すべて−極に集まっている"],e:"電圧がかかっていないと、動く向きはそろいません。"},
+  {s:1,q:"図の青い粒の動く向きが右のとき、電流の向きはどちらか。",f:F("wire",{on:1,e:0,i:0}),c:["左","右","上","電流は流れない"],e:"電流の向きは、電子の動く向きと反対です。"},
+  {s:1,q:"電流の向きと電子の動く向きの関係は、どれか。",c:["反対","同じ","直角","決まっていない"],e:"電流は＋極から−極、電子は−極から＋極です。"},
+  {s:1,q:"電流の向きと電子の動く向きが反対なのは、なぜか。",c:["電子の発見より前に、電流の向きが決められていたから","電子が＋の電気をもつから","電池の種類がちがうから","導線が長いから"],e:"先に「＋極から−極」と決めてあり、そのあとで電子が見つかりました。"}],
+ print:{term:[["電圧をかけたとき、導線の中を動く、−の電気をもつ粒を何といいますか。","電子"],["電子は、何極から何極へ動きますか。","−極から＋極"],["電流は、何極から何極へ流れると決められていますか。","＋極から−極"],["電流の向きと電子の動く向きは、同じですか、反対ですか。","反対"]],
+  figq:[{sim:"wire",st:{on:1,e:1,i:1,q:1},q:"電池の＋極と−極を見て答えましょう。\n①電子の動く向きは、図の右と左のどちらですか。\n②電流の向きは、右と左のどちらですか。\n（導線の中を大きく見た部分で答えます）",a:"①右　②左"}],
+  write:[["電流の向きと、電子の動く向きが反対になっているのは、なぜですか。「電子の発見」という語句を使って説明しましょう。","電子の発見より前に、電流は＋極から−極へ流れると決められていたから。"]]}});
+
+/* ===== 第3講 ===== */
+UNITS.push({no:3,title:"磁石のまわりの磁界",short:"磁界・磁力線",page:"磁界の基本",era:"見えない磁界を、線でかく",
+ catch:"磁石のまわりには、目に見えない「磁界」があります。方位磁針が動くようすを見て、磁界の向きをさがしましょう。",
+ flowSteps:["磁力","磁界","方位磁針","磁力線","NからSへ"],
+ movie:{sim:"bar",title:"方位磁針で、磁界をさがしましょう",steps:[
+  {say:"棒磁石のまわりに、方位磁針を置いてみましょう。赤いほうが、N極です。",set:{cx:0,cy:-150,lines:0,many:0,flip:0}},
+  {say:"方位磁針を動かしていくと、場所によって、N極のさす向きが変わります。",a:[[.6,{cx:250,cy:-120},1.6],[2.4,{cx:300,cy:0},1.3],[3.9,{cx:200,cy:140},1.3]]},
+  {say:"方位磁針のN極がさす向きを、その場所の、磁界の向きといいます。磁界とは、磁力がはたらく空間のことです。",a:[[.5,{cx:0,cy:150},1.5]],set:{lab:1}},
+  {q:"方位磁針を、磁石のN極（左はし）の、すぐ左に置きます。針のN極は、どちらをさしますか。",c:["左（磁石からはなれる向き）","右（磁石に近づく向き）"],e:"N極とN極は反発します。だから、針のN極は、磁石のN極からはなれる向きをさします。",set:{cx:-240,cy:0,q:1,lab:0},rev:{q:0}},
+  {say:"たくさんの方位磁針を置くと、流れのような模様が見えてきます。",set:{q:0,many:1}},
+  {say:"この向きをつないだ線が、磁力線です。N極から出て、S極に入ります。",a:[[.4,{lines:1},1.5]]},
+  {say:"磁力線の間がせまいところほど、磁界は強くなります。磁石の極の近くが、いちばん強いところです。",a:[[.5,{cx:-215,cy:-45},1.5]],set:{many:0}}]},
+ secs:[
+  {h:"① 磁力と磁界",
+   p:["磁石と鉄の間や、磁石どうしの間にはたらく力を[[磁力]]といいます。同じ極どうしは反発し合い、ちがう極どうしは引き合います。",
+      "磁力がはたらいている空間を[[磁界]]といいます。方位磁針のN極がさす向きが、その場所の[[磁界の向き]]です。"],
+   figs:[fig("bar",{many:1,one:0},"方位磁針の赤いほう（N極）がさす向き＝磁界の向き")],
+   point:"磁界の向きに迷ったら、「そこに方位磁針を置いたら、N極はどちらをさすか」と考えましょう。"},
+  {h:"② 磁力線",
+   p:["磁界のようすを線で表したものを[[磁力線]]といいます。磁力線は、N極から出てS極に入ります。矢印の向きが、磁界の向きです。",
+      "磁力線の間隔がせまいところほど、磁界が強くなります。磁力線は、とちゅうで交わったり、枝分かれしたりしません。"],
+   figs:[fig("bar",{lines:1,one:0},"磁力線は、N極から出て、S極に入る")],
+   exam:"磁力線はN極からS極です。間隔がせまいところほど磁界が強い、という点もよく出ます。"}],
+ drill:()=>{const flip=pick([0,1]),[cx,cy,k]=pick([[0,-140,"m"],[0,140,"m"],[-250,0,"l"],[250,0,"r"]]);const nl=!flip;
+   const dir=k==="m"?(nl?"右":"左"):(nl?"左":"右");
+   return {sim:"bar",st:{flip,cx,cy,q:1},rev:{q:0,lines:1},ask:"？の方位磁針のN極は、左右どちらをさしますか。",ch:["左","右"],a:dir,
+    e:`磁界の向きは、N極から出てS極に入る向きです。N極は磁石の${nl?"左":"右"}側なので、この場所では${dir}をさします。`}},
+ quiz:[
+  {s:0,q:"磁力がはたらいている空間を何というか。",c:["磁界","電流","電圧","真空"],e:"磁界（磁場）といいます。"},
+  {s:0,q:"ある場所の「磁界の向き」とは、何の向きか。",c:["方位磁針のN極がさす向き","方位磁針のS極がさす向き","電流の流れる向き","いつも北の向き"],e:"N極がさす向きと決められています。"},
+  {s:0,q:"図の？に置いた方位磁針のN極は、どちらをさすか。",f:F("bar",{cx:250,cy:0,q:1}),c:["左","右","上","下"],e:"磁力線は、外側からS極（右はし）へ入ります。だから左をさします。"},
+  {s:1,q:"磁力線の向きは、どれか。",c:["N極から出て、S極に入る","S極から出て、N極に入る","N極からもS極からも出る","決まっていない"],e:"N極から出て、S極に入ります。"},
+  {s:1,q:"磁力線の間隔がせまいところは、どんなところか。",c:["磁界が強いところ","磁界が弱いところ","磁界がないところ","電流が流れるところ"],e:"せまいところほど、磁界が強くなります。"},
+  {s:1,q:"磁力線について、正しいものはどれか。",c:["とちゅうで交わらない","とちゅうで枝分かれする","磁石の真ん中がいちばん多く出る","S極から出る"],e:"磁力線は、交わったり枝分かれしたりしません。"}],
+ print:{term:[["磁石どうしや、磁石と鉄の間にはたらく力を何といいますか。","磁力"],["磁力がはたらいている空間を何といいますか。","磁界（磁場）"],["磁界の向きは、方位磁針の何極がさす向きですか。","N極"],["磁界のようすを表した線を何といいますか。","磁力線"],["磁力線は、何極から出て何極に入りますか。","N極から出てS極に入る"],["磁力線の間隔がせまいところの磁界は、強いですか、弱いですか。","強い"]],
+  figq:[{sim:"bar",st:{cx:0,cy:-150,q:1},q:"？の位置に方位磁針を置きます。N極は、左と右のどちらをさしますか。",a:"右"},{sim:"bar",st:{cx:-250,cy:0,q:1,flip:1},q:"？の位置に方位磁針を置きます。N極は、左と右のどちらをさしますか。",a:"右"}]}});
+
+/* ===== 第4講 ===== */
+UNITS.push({no:4,title:"電流のまわりの磁界",short:"右ねじの法則",page:"まっすぐな導線",era:"ねじを回す向きが、磁界の向き",
+ catch:"導線に電流を流すと、まわりに磁界ができます。向きは「右ねじの法則」、または右手でわかります。",
+ flowSteps:["電流を流す","同心円の磁界","右ねじの法則","右手で確かめる","強さの決まり"],
+ movie:{sim:"line",free:1,title:"電流のまわりに、磁界ができます",steps:[
+  {say:"まっすぐな導線のまわりに、方位磁針を4つ置きました。電流を流していないとき、針は、みんな北をさします。",set:{I:0,lab:1}},
+  {say:"導線に、下から上へ電流を流します。針の動きに注目してください。",a:[[1.6,{I:1},1.6]],set:{lab:0}},
+  {say:"方位磁針が、導線をぐるりと囲むように向きを変えました。電流のまわりに、同心円の磁界ができたのです。"},
+  {say:"磁界の向きは、右ねじで覚えます。ねじの進む向きを、電流の向きに合わせます。",a:[[.3,{screw:1},.8]]},
+  {say:"すると、ねじを回す向きが、磁界の向きになります。これを、右ねじの法則といいます。",set:{lab:1}},
+  {say:"右手でも、確かめられます。親指を電流の向きに合わせると、残りの4本の指の向きが、磁界の向きです。",a:[[.3,{hand:1},.8]]},
+  {q:"電流を、上から下の向きに変えます。手前に置いた方位磁針のN極は、どちらをさしますか。",c:["左","右"],e:"電流が逆になると、磁界の向きも逆になります。真上から見ると時計回りなので、手前では左をさします。",set:{I:-1,screw:0,hand:0,lab:0,four:0,one:1,ca:1.5708,cr:1.9,q:1},rev:{q:0,screw:1,hand:1,lab:1}},
+  {say:"電流を強くすると、磁界も強くなります。また、導線に近いところほど、磁界は強くなります。",set:{q:0,four:1,one:0,screw:0,hand:0,lab:0,I:1},a:[[.6,{I:2},1.5]]}]},
+ secs:[
+  {h:"① まっすぐな導線のまわりの磁界",
+   p:["まっすぐな導線に電流を流すと、導線を中心とした[[同心円]]の形の磁界ができます。",
+      "電流の向きを逆にすると、磁界の向きも逆になります。"],
+   figs:[fig("line",{I:1,lab:1},"電流が上向きのとき"),fig("line",{I:-1,lab:1},"電流が下向きのとき")],
+   point:"磁界の強さは、電流が大きいほど強く、導線に近いほど強くなります。"},
+  {h:"② 右ねじの法則",
+   p:["ねじの進む向きを電流の向きに合わせると、ねじを回す向きが磁界の向きになります。これを[[右ねじの法則]]といいます。",
+      "右手を使うときは、親指を電流の向きに合わせます。残りの4本の指の向きが、磁界の向きです。"],
+   figs:[fig("line",{I:1,screw:1,hand:1,four:0},"親指＝電流、4本の指＝磁界")],
+   point:"右手を、導線をにぎるように近づけましょう。テスト中も、自分の手を見て確かめられます。",
+   exam:"まっすぐな導線では「親指が電流」です。次のコイルでは役目が入れかわるので、区別しましょう。"}],
+ drill:()=>{const I=pick([1,-1]),[t,k,n]=pick([[Math.PI/2,1,"手前"],[-Math.PI/2,-1,"おく"]]);const r=I*k>0?"右":"左";
+   return {sim:"line",st:{I,four:0,one:1,ca:t,cr:1.9,q:1},rev:{q:0,hand:1,screw:1},ask:`電流は${I>0?"上":"下"}向きです。${n}に置いた方位磁針のN極は、左右どちらをさしますか。`,ch:["左","右"],a:r,
+    e:`右手の親指を${I>0?"上":"下"}に向けると、4本の指は、真上から見て${I>0?"反時計回り":"時計回り"}です。だから、${n}では${r}をさします。`}},
+ quiz:[
+  {s:0,q:"まっすぐな導線に電流を流したとき、できる磁界の形はどれか。",c:["導線を中心とした同心円","導線に平行な直線","導線の先から広がる直線","磁界はできない"],e:"導線をぐるりと囲む同心円になります。"},
+  {s:0,q:"電流の向きを逆にすると、まわりの磁界の向きはどうなるか。",c:["逆になる","変わらない","磁界がなくなる","直角に変わる"],e:"電流が逆になると、磁界も逆になります。"},
+  {s:0,q:"導線のまわりの磁界を強くする方法は、どれか。",c:["電流を大きくする","電流を小さくする","電流の向きを逆にする","導線からはなれる"],e:"電流が大きいほど、また、導線に近いほど強くなります。"},
+  {s:1,q:"右ねじの法則で、ねじの進む向きは何の向きに合わせるか。",c:["電流の向き","磁界の向き","力の向き","電子の動く向き"],e:"進む向き＝電流、回す向き＝磁界です。"},
+  {s:1,q:"図のように、電流が上向きに流れている。手前の方位磁針（？）のN極は、どちらをさすか。",f:F("line",{I:1,four:0,one:1,ca:1.5708,cr:1.9,q:1}),c:["右","左","手前","おく"],e:"真上から見て反時計回りなので、手前では右をさします。"},
+  {s:1,q:"電流が上から下へ流れている。真上から見ると、磁界の向きはどうなるか。",c:["時計回り","反時計回り","外向き","内向き"],e:"右手の親指を下に向けると、4本の指は時計回りになります。"}],
+ print:{term:[["まっすぐな導線に電流を流すと、どのような形の磁界ができますか。","同心円"],["ねじの進む向きを電流の向きに合わせると、回す向きが磁界の向きになる。この決まりを何といいますか。","右ねじの法則"],["右手を使うとき、親指は何の向きに合わせますか。","電流"],["電流を大きくすると、まわりの磁界は強くなりますか、弱くなりますか。","強くなる"]],
+  figq:[{sim:"line",st:{I:1,four:0,one:1,ca:1.5708,cr:1.9,q:1},q:"電流は上向きです。\n①手前に置いた方位磁針（？）のN極は、左と右のどちらをさしますか。\n②真上から見ると、磁界は時計回りですか、反時計回りですか。",a:"①右　②反時計回り"},{sim:"line",st:{I:-1,four:0,one:1,ca:1.5708,cr:1.9,q:1},q:"電流は下向きです。手前に置いた方位磁針（？）のN極は、左と右のどちらをさしますか。",a:"左"}]}});
+
+/* ===== 第5講 ===== */
+UNITS.push({no:5,title:"コイルのまわりの磁界",short:"コイルとN極",page:"コイルと電磁石",era:"4本の指が電流、親指がN極",
+ catch:"導線をぐるぐる巻いたコイルに電流を流すと、棒磁石のようになります。右手でコイルをつつむと、N極がわかります。",
+ flowSteps:["導線を巻く","磁界が重なる","右手でつつむ","親指がN極","強くする方法"],
+ movie:{sim:"coil",title:"コイルのN極は、どちらでしょう",steps:[
+  {say:"導線を何回も巻いたものを、コイルといいます。両どなりに、方位磁針を置きました。",set:{s:0,lines:0,poles:0}},
+  {say:"電流を流します。導線のまわりの磁界が重なり合って、コイル全体が、1本の棒磁石のようになります。",a:[[.8,{s:1},.05],[1.5,{lines:1},1.5]]},
+  {say:"では、どちらがN極でしょうか。まず、コイルの手前側の、電流の矢印を見てください。下向きに流れています。",set:{lines:.25}},
+  {say:"右手の4本の指を、電流の向きに合わせて、コイルをつつみます。すると、親指のさすほうが、N極です。",a:[[.5,{hand:1},.8],[4.2,{poles:1},.8]]},
+  {say:"まっすぐな導線のときは、親指が電流でした。コイルのときは、4本の指が電流です。ここが、まちがえやすいところです。"},
+  {q:"電池の向きを逆にして、電流を逆に流します。N極は、左右どちらになりますか。",c:["左","右"],e:"手前側の電流が上向きになります。4本の指を上向きに合わせると、親指は左をさすので、左がN極です。",set:{s:-1,hand:0,poles:0,lines:0,q:1},rev:{q:0,hand:1,poles:1,lines:.4}},
+  {say:"コイルの磁界を強くする方法は、3つあります。1つ目は、電流を大きくすることです。",set:{q:0,s:1,hand:0,lines:.6,poles:1,clip:1,amp:1,n:5,core:0},a:[[4.2,{amp:3},1.4]]},
+  {say:"2つ目は、巻数をふやすこと。3つ目は、中に鉄しんを入れることです。",a:[[.5,{n:9},1.4],[3.2,{core:1},1]]}]},
+ secs:[
+  {h:"① コイルのまわりの磁界",
+   p:["導線を何回も巻いた[[コイル]]に電流を流すと、導線のまわりの磁界が重なり合い、棒磁石のような磁界ができます。",
+      "コイルの内側では、磁界の向きがそろって、強い磁界になります。"],
+   figs:[fig("coil",{s:1,lines:1,poles:1},"コイルの磁界は、棒磁石の磁界とよく似ている")]},
+  {h:"② コイルのN極の見つけ方",
+   p:["右手の4本の指を、電流の向きに合わせてコイルをつつみます。このとき、親指のさすほうがN極です。",
+      "手順は3つです。1、電池の＋極から、電流の向きをたどります。2、コイルの手前側の電流が、上向きか下向きかを見ます。3、右手の4本の指をその向きに合わせ、親指を見ます。"],
+   figs:[fig("coil",{s:1,hand:1,poles:1},"手前側の電流が下向き → 右がN極"),fig("coil",{s:-1,hand:1,poles:1},"手前側の電流が上向き → 左がN極")],
+   point:"まっすぐな導線は「親指＝電流」、コイルは「4本の指＝電流、親指＝N極」です。",
+   exam:"コイルの巻き方が逆の図も出ます。必ず、手前側の矢印を自分でかいてから考えましょう。"},
+  {h:"③ 電磁石を強くする方法",
+   p:["コイルに[[鉄しん]]を入れ、電流を流している間だけ磁石になるようにしたものを[[電磁石]]といいます。",
+      "コイルの磁界を強くするには、電流を大きくする、巻数をふやす、鉄しんを入れる、の3つの方法があります。"],
+   exam:"「磁界を強くする方法を答えなさい」には、電流・巻数・鉄しんの3つで答えます。"}],
+ drill:()=>{const s=pick([1,-1]),wind=pick([1,1,-1]),r=s*wind>0;return {sim:"coil",st:{s,wind,q:1,cmp:0},rev:{q:0,poles:1,hand:1,lines:.5,cmp:1},ask:"このコイルのN極は、P（左）とQ（右）のどちらですか。",ch:["P（左）","Q（右）"],a:r?"Q（右）":"P（左）",
+   e:`コイルの手前側の電流は、${r?"下":"上"}向きです。右手の4本の指を${r?"下":"上"}向きに合わせると、親指は${r?"右":"左"}をさします。`}},
+ quiz:[
+  {s:0,q:"コイルに電流を流したときの磁界は、何のまわりの磁界に似ているか。",c:["棒磁石","まっすぐな導線","乾電池","豆電球"],e:"両はしがN極とS極になり、棒磁石に似ています。"},
+  {s:1,q:"コイルのN極を右手で調べるとき、4本の指は何の向きに合わせるか。",c:["電流の向き","N極の向き","力の向き","電子の動く向き"],e:"4本の指が電流、親指がN極です。"},
+  {s:1,q:"図のコイルで、N極になるのはどちらか。",f:F("coil",{s:1,q:1,cmp:0}),c:["Q（右）","P（左）","両方","どちらもならない"],e:"手前側の電流が下向きなので、右手の親指は右をさします。"},
+  {s:1,q:"図のコイルで、N極になるのはどちらか。",f:F("coil",{s:-1,q:1,cmp:0}),c:["P（左）","Q（右）","両方","どちらもならない"],e:"手前側の電流が上向きなので、右手の親指は左をさします。"},
+  {s:2,q:"コイルの磁界を強くする方法として、まちがっているものはどれか。",c:["電流の向きを逆にする","電流を大きくする","巻数をふやす","鉄しんを入れる"],e:"向きを逆にすると、N極とS極が入れかわるだけで、強さは変わりません。"},
+  {s:2,q:"電磁石の性質として、正しいものはどれか。",c:["電流を流している間だけ、磁石になる","電流を切っても、強い磁石のまま","N極とS極は入れかえられない","巻数をふやすと弱くなる"],e:"電流を切ると、磁石のはたらきはほとんどなくなります。"}],
+ print:{term:[["導線を何回も巻いたものを何といいますか。","コイル"],["右手の4本の指を電流の向きに合わせてコイルをつつむと、親指は何極をさしますか。","N極"],["コイルに鉄しんを入れ、電流を流している間だけ磁石になるようにしたものを何といいますか。","電磁石"],["コイルの電流の向きを逆にすると、N極とS極はどうなりますか。","入れかわる（逆になる）"]],
+  figq:[{sim:"coil",st:{s:1,q:1,cmp:0},q:"P、Qは、それぞれ何極になりますか。",a:"P：S極　Q：N極"},{sim:"coil",st:{s:-1,q:1,cmp:0},q:"P、Qは、それぞれ何極になりますか。",a:"P：N極　Q：S極"},{sim:"coil",st:{s:1,wind:-1,q:1,cmp:0},q:"巻き方が逆のコイルです。P、Qは、それぞれ何極になりますか。",a:"P：N極　Q：S極"}],
+  write:[["コイルの磁界を強くする方法を、3つ書きましょう。","電流を大きくする。／コイルの巻数をふやす。／コイルに鉄しんを入れる。"]]}});
+
+/* ===== 第6講 ===== */
+UNITS.push({no:6,title:"電流が磁界から受ける力",short:"フレミング左手",page:"電気ブランコ",era:"中指から「電・磁・力」",
+ catch:"磁石の間の導線に電流を流すと、導線が動きます。動く向きは「フレミングの左手の法則」でわかります。",
+ flowSteps:["電気ブランコ","力がはたらく","左手をつくる","電・磁・力","向きを変える"],
+ movie:{sim:"swing",free:1,title:"電気ブランコは、どちらに動く？",steps:[
+  {say:"U字形の磁石の間に、導線をつるしました。電気ブランコといいます。",set:{I:0,b:1,sb:0,sf:0,tri:0}},
+  {say:"磁石の間には、N極からS極へ向かう磁界があります。この図では、下から上の向きです。",a:[[.6,{sb:1},.8]]},
+  {say:"では、電流を手前の向きに流します。どうなるでしょうか。",a:[[2.6,{I:1},.2]]},
+  {say:"導線が、左に動きました。磁界の中で電流を流すと、導線は力を受けるのです。",a:[[.3,{sf:1},.6]]},
+  {say:"力の向きは、左手でわかります。左手の、中指、人差し指、親指を、たがいに直角に開いてください。",a:[[.6,{tri:1},.8]]},
+  {say:"中指が電流、人差し指が磁界、親指が力の向きです。中指から順に「電・磁・力」と覚えましょう。これが、フレミングの左手の法則です。"},
+  {q:"電流の向きを逆にして、おくの向きに流します。導線は、ア（左）とイ（右）の、どちらに動きますか。",c:["イ（右）","ア（左）"],e:"中指をおくに向け、人差し指を上に向けると、親指は右をさします。電流が逆になると、力も逆になります。",set:{I:-1,sf:0,q:1,tri:0},rev:{q:0,sf:1,tri:1}},
+  {say:"次に、電流を手前向きにもどして、磁石のN極とS極を入れかえます。磁界が逆になるので、力の向きも、逆になります。",set:{q:0,I:1,b:1},a:[[3.2,{b:-1},.05]]},
+  {say:"では、電流と磁界を、両方とも逆にするとどうなるでしょう。逆の逆なので、力の向きは、もとと同じ左になります。",a:[[2.5,{I:-1},.1]]},
+  {say:"電流を大きくしたり、強い磁石を使ったりすると、力は大きくなり、導線は大きく動きます。",set:{I:1,b:1},a:[[1,{I:2},.6]]}]},
+ secs:[
+  {h:"① 磁界の中の電流は、力を受ける",
+   p:["磁界の中にある導線に電流を流すと、導線は力を受けて動きます。力の向きは、電流の向きと磁界の向きの、両方に直角です。",
+      "電流か磁界の、どちらか一方を逆にすると、力の向きは逆になります。両方を逆にすると、力の向きは変わりません。",
+      "電流を大きくしたり、磁界を強くしたりすると、受ける力は大きくなります。"],
+   figs:[fig("swing",{I:1,sb:1,sf:1,dyn:0,lab:1},"電流は手前向き、磁界は上向き → 力は左向き")],
+   point:"どちらか1つを逆にすると、力は逆です。2つとも逆にすると、もとの向きです。"},
+  {h:"② フレミングの左手の法則",
+   p:["左手の中指、人差し指、親指を、たがいに直角に開きます。中指を電流、人差し指を磁界の向きに合わせると、親指が力の向きになります。これを[[フレミングの左手の法則]]といいます。",
+      "合わせる順番は、まず中指を電流に合わせます。次に、中指を軸にして手首を回し、人差し指をN極からS極の向きに合わせます。最後に、親指を見ます。"],
+   figs:[fig("swing",{I:1,sb:1,sf:1,tri:1,dyn:0},"中指から順に「電・磁・力」")],
+   point:"使うのは「左手」です。右手でやると、力の向きが逆になってしまいます。",
+   exam:"磁界の向きはN極からS極です。人差し指を「S極に向ける」と覚えると、まちがえません。"}],
+ drill:()=>{const I=pick([1,-1]),b=pick([1,-1]),l=I*b>0;return {sim:"swing",st:{I,b,q:1},rev:{q:0,sf:1,sb:1,tri:1},ask:`電流は${I>0?"手前":"おく"}向き、磁石は${b>0?"下":"上"}がN極です。導線はどちらに動きますか。`,ch:["ア（左）","イ（右）"],a:l?"ア（左）":"イ（右）",
+   e:`左手の中指を${I>0?"手前":"おく"}に、人差し指を${b>0?"上":"下"}（N極からS極の向き）に合わせると、親指は${l?"左":"右"}をさします。`}},
+ quiz:[
+  {s:0,q:"磁界の中の導線が受ける力の向きを、逆にする方法はどれか。",c:["電流の向きだけを逆にする","電流と磁界の向きを両方とも逆にする","電流を大きくする","磁石を強いものにかえる"],e:"どちらか一方だけを逆にすると、力の向きが逆になります。"},
+  {s:0,q:"電流の向きと磁界の向きを、両方とも逆にした。力の向きはどうなるか。",c:["もとと同じ","逆になる","上向きになる","力がはたらかなくなる"],e:"逆の逆なので、もとの向きになります。"},
+  {s:0,q:"導線が受ける力を大きくする方法は、どれか。",c:["電流を大きくする","電流を小さくする","電流の向きを逆にする","磁石を弱いものにかえる"],e:"電流が大きいほど、磁界が強いほど、力は大きくなります。"},
+  {s:1,q:"フレミングの左手の法則で、中指が表すのは何か。",c:["電流の向き","磁界の向き","力の向き","電子の向き"],e:"中指から順に「電・磁・力」です。"},
+  {s:1,q:"図の導線は、ア（左）とイ（右）のどちらに動くか。",f:F("swing",{I:1,b:1,q:1}),c:["ア（左）","イ（右）","動かない","上に動く"],e:"中指を手前、人差し指を上（下のN極から上のS極）に合わせると、親指は左です。"},
+  {s:1,q:"図の導線は、ア（左）とイ（右）のどちらに動くか。",f:F("swing",{I:1,b:-1,q:1}),c:["イ（右）","ア（左）","動かない","上に動く"],e:"磁界が下向きなので、人差し指は下です。親指は右をさします。"}],
+ print:{term:[["電流の向き、磁界の向き、力の向きの関係を、左手の3本の指で表した法則を何といいますか。","フレミングの左手の法則"],["その法則で、中指は何の向きを表しますか。","電流"],["その法則で、人差し指は何の向きを表しますか。","磁界"],["その法則で、親指は何の向きを表しますか。","力"],["電流の向きだけを逆にすると、力の向きはどうなりますか。","逆になる"],["電流と磁界の向きを両方とも逆にすると、力の向きはどうなりますか。","変わらない（もとと同じ）"]],
+  figq:[{sim:"swing",st:{I:1,b:1,q:1},q:"導線は、ア、イのどちらに動きますか。",a:"ア"},{sim:"swing",st:{I:-1,b:1,q:1},q:"導線は、ア、イのどちらに動きますか。",a:"イ"},{sim:"swing",st:{I:-1,b:-1,q:1},q:"導線は、ア、イのどちらに動きますか。",a:"ア"}]}});
+
+/* ===== 第7講 ===== */
+UNITS.push({no:7,title:"モーターのしくみ",short:"モーター",page:"整流子とブラシ",era:"回り続ける、ひみつ",
+ catch:"磁界の中のコイルが、力を受けて回ります。回り続けるひみつは「整流子」と「ブラシ」です。整流子をなくすと、どうなるでしょうか。",
+ flowSteps:["コイルに電流","左右で逆の力","回り始める","整流子が切りかえる","回り続ける"],
+ movie:{sim:"motor",title:"モーターは、なぜ回り続けるのでしょう",steps:[
+  {say:"モーターの中を見てみましょう。N極とS極の間に、コイルが入っています。",set:{I:0,phi:Math.PI,run:0,sf:0,sb:0,comm:1}},
+  {say:"磁界は、N極からS極へ向かう、右向きです。",a:[[.4,{sb:1},.7]]},
+  {say:"電流を流します。コイルの左側と右側では、電流の向きが反対です。",a:[[.4,{I:1},.05]],set:{sb:.5}},
+  {say:"フレミングの左手の法則を使うと、左側は下向き、右側は上向きの力を受けます。だから、コイルは回り始めます。",a:[[.5,{sf:1},.05],[4.6,{phi:Math.PI+.7},2.4]]},
+  {say:"コイルが、たての向きになると、整流子のすき間がブラシのところにきて、電流が切れます。コイルは、いきおいで通りすぎます。",a:[[.5,{phi:Math.PI*1.5},2.2]]},
+  {say:"通りすぎると、整流子が、ふれるブラシを入れかえます。すると、コイルに流れる電流の向きが、逆になります。",a:[[.5,{phi:Math.PI*1.5+.8},2.5]]},
+  {say:"このため、左側にきた辺は、いつも下向きの力を受けます。だから、同じ向きに回り続けるのです。",set:{lab:1},a:[[.5,{run:1},.05]]},
+  {q:"もし、整流子がなくて、コイルの電流の向きが切りかわらなかったら、どうなると思いますか。",c:["とちゅうで止まる","同じように回り続ける"],e:"たての位置を通りすぎると、もどす向きの力がはたらいてしまいます。だから、たての位置で、ゆれながら止まります。",set:{run:0,lab:0,phi:Math.PI,w:0},rev:{comm:0,run:1,lab:1}},
+  {say:"電流の向きか、磁石の向きの、どちらか一方を逆にすると、モーターは逆に回ります。",set:{comm:1,run:1,lab:1,I:1,phi:Math.PI,w:0},a:[[2,{I:-1},.1]]},
+  {say:"電流を大きくしたり、磁石を強くしたりすると、力が大きくなり、速く回ります。",set:{I:1,run:1},a:[[.6,{I:2},.3]]}]},
+ secs:[
+  {h:"① コイルが回るわけ",
+   p:["磁界の中のコイルに電流を流すと、コイルの左右の辺で、電流の向きが反対になります。だから、受ける力の向きも反対になり、コイルが回ります。",
+      "このしくみを利用して、回転を続けるようにした装置が[[モーター]]です。"],
+   figs:[fig("motor",{I:1,sb:1,phi:Math.PI-.35},"左の辺は下向き、右の辺は上向きの力を受ける")],
+   point:"左右それぞれの辺で、フレミングの左手の法則を使えば、回る向きがわかります。"},
+  {h:"② 整流子とブラシのはたらき",
+   p:["コイルといっしょに回る金属の輪を[[整流子]]、整流子にふれて電流を伝える部品を[[ブラシ]]といいます。",
+      "整流子とブラシは、半回転ごとに、コイルに流れる電流の向きを切りかえます。このため、コイルはいつも同じ向きに力を受けて、回り続けます。",
+      "整流子がないと、たての位置を通りすぎたところで、もどす向きの力がはたらき、コイルは止まってしまいます。"],
+   figs:[fig("motor",{I:1,phi:Math.PI*1.5,sf:0},"たての位置：整流子のすき間で、電流が切れる")],
+   exam:"整流子のはたらきは、「半回転ごとに、コイルに流れる電流の向きを切りかえる」と書きます。記述問題でよく出ます。"},
+  {h:"③ 回る向きと速さ",
+   p:["電流の向きか磁界の向きの、どちらか一方を逆にすると、回る向きが逆になります。両方を逆にすると、回る向きは変わりません。",
+      "電流を大きくしたり、磁界を強くしたり、コイルの巻数をふやしたりすると、力が大きくなって、速く回ります。"],
+   exam:"「回る向きを逆にする」と「速く回す」は、答えがちがいます。問題文をよく読みましょう。"}],
+ drill:()=>{const I=pick([1,-1]),b=pick([1,-1]),ccw=I*b>0;return {sim:"motor",st:{I,b,phi:Math.PI-.3,q:1,sf:0},rev:{q:0,sf:1,run:1,lab:1,sb:.6},ask:"このモーターは、手前から見て、どちら回りに回りますか。",ch:["時計回り","反時計回り"],a:ccw?"反時計回り":"時計回り",
+   e:`左の辺の電流は${I>0?"おく":"手前"}向き、磁界は${b>0?"右":"左"}向きです。左手の法則で、左の辺は${ccw?"下":"上"}向きの力を受けるので、${ccw?"反時計回り":"時計回り"}です。`}},
+ quiz:[
+  {s:0,q:"モーターのコイルの左右の辺が受ける力の向きは、どうなっているか。",c:["たがいに反対向き","同じ向き","どちらも内向き","力は受けない"],e:"電流の向きが反対なので、力の向きも反対になり、回転します。"},
+  {s:1,q:"半回転ごとに、コイルに流れる電流の向きを切りかえる部品は、どれか。",c:["整流子","ブラシ","鉄しん","検流計"],e:"整流子が、電流の向きを切りかえます。"},
+  {s:1,q:"整流子にふれて、電流をコイルに伝える部品は、どれか。",c:["ブラシ","磁石","コイル","誘導コイル"],e:"ブラシは動かず、回る整流子にふれています。"},
+  {s:1,q:"整流子がないと、コイルはどうなるか。",c:["とちゅうで止まってしまう","速く回り続ける","逆向きに回り続ける","まったく力を受けない"],e:"たての位置を通りすぎると、もどす向きの力がはたらき、回り続けられません。"},
+  {s:2,q:"モーターの回る向きを、逆にする方法はどれか。",c:["電流の向きだけを逆にする","電流を大きくする","電流と磁界の向きを両方とも逆にする","巻数をふやす"],e:"電流か磁界の、どちらか一方を逆にします。"},
+  {s:2,q:"図のモーターで、A（左の辺）はどちら向きの力を受けるか。電池は左が＋極である。",f:F("motor",{I:1,phi:Math.PI,q:1}),c:["下","上","右","左"],e:"左の辺の電流はおく向き、磁界は右向きです。左手の法則で、親指は下をさします。"}],
+ print:{term:[["磁界の中のコイルが受ける力で、回転を続けるようにした装置を何といいますか。","モーター"],["コイルといっしょに回り、半回転ごとに電流の向きを切りかえる部品を何といいますか。","整流子"],["整流子にふれて、電流をコイルに伝える部品を何といいますか。","ブラシ"],["電流の向きだけを逆にすると、モーターの回る向きはどうなりますか。","逆になる"],["電流を大きくすると、モーターの回る速さはどうなりますか。","速くなる"]],
+  figq:[{sim:"motor",st:{I:1,phi:Math.PI,q:1},q:"電池は左が＋極です。\n①左の辺Aを流れる電流は、手前向きですか、おく向きですか。\n②Aは、上と下のどちら向きの力を受けますか。\n③手前から見て、コイルは時計回りと反時計回りのどちらに回りますか。",a:"①おく向き　②下　③反時計回り"},{sim:"motor",st:{I:-1,phi:Math.PI,q:1},q:"電池を逆にしました。手前から見て、コイルは時計回りと反時計回りのどちらに回りますか。",a:"時計回り"}],
+  write:[["整流子は、どのようなはたらきをしますか。「半回転」「電流の向き」という語句を使って書きましょう。","半回転ごとに、コイルに流れる電流の向きを切りかえるはたらき。"]]}});
+
+/* ===== 第8講 ===== */
+UNITS.push({no:8,title:"電磁誘導と発電",short:"電磁誘導",page:"誘導電流・直流と交流",era:"磁石を動かすと、電流が生まれる",
+ catch:"電池がなくても、磁石を動かすだけで電流が流れます。これが、発電所で電気をつくるしくみです。",
+ flowSteps:["磁石を動かす","電磁誘導","誘導電流の向き","大きくする方法","直流と交流"],
+ movie:{sim:"ind",title:"磁石を動かすと、電流が流れます",steps:[
+  {say:"コイルと検流計をつなぎました。電池は、どこにもありません。",set:{x:-5,pole:1,n:5,lab:0,poles:0}},
+  {say:"磁石のN極を、コイルに近づけます。検流計の針を見ていてください。",a:[[3,{x:-1.4},1.5]]},
+  {say:"針がふれました。コイルの中の磁界が変化すると、電流が流れるのです。この現象を、電磁誘導といい、流れた電流を、誘導電流といいます。",set:{x:-5},a:[[2.2,{x:-1.4},1.5]]},
+  {q:"では、磁石をコイルの中に入れたまま、止めておくと、電流は流れるでしょうか。",c:["流れない","流れ続ける"],e:"磁石が止まっていると、コイルの中の磁界は変化しません。だから、誘導電流は流れません。",set:{x:-1.4,lab:0},rev:{lab:1}},
+  {say:"誘導電流の向きには、決まりがあります。N極を近づけると、コイルは、近づくのをじゃましようとして、磁石側がN極になります。",set:{lab:1,poles:1},a:[[.1,{x:-5},1],[4.6,{x:-1.5},2.6]]},
+  {say:"N極を遠ざけると、今度は、はなれるのをじゃましようとして、磁石側がS極になります。電流の向きも、逆になります。",set:{x:-1.5},a:[[1.6,{x:-5},3]]},
+  {q:"S極を、コイルに近づけます。磁石側は、何極になりますか。",c:["S極","N極"],e:"近づくのをじゃまするので、同じS極になって反発します。",set:{pole:-1,x:-5,lab:0,poles:0},rev:{lab:1,poles:1,x:-1.4}},
+  {say:"誘導電流を大きくするには、磁石を速く動かします。ゆっくりのときと、比べてみましょう。",set:{pole:1,x:-5,lab:0,poles:1},a:[[3,{x:-1.4},3],[6.2,{x:-5},.5]]},
+  {say:"ほかにも、強い磁石を使う、コイルの巻数をふやす、という方法があります。",set:{x:-5},a:[[.8,{n:9},1],[3,{x:-1.4},1.2]]},
+  {say:"このしくみを使って、電流を連続してつくる装置が、発電機です。わたしたちの毎日の電気も、多くは、電磁誘導でつくられています。",a:[[.5,{x:-5},1],[2,{x:-1.4},1],[3.4,{x:-5},1],[4.8,{x:-1.4},1],[6.2,{x:-5},1]]}]},
+ secs:[
+  {h:"① 電磁誘導と誘導電流",
+   p:["コイルに磁石を近づけたり遠ざけたりすると、コイルの中の磁界が変化して、電流が流れます。この現象を[[電磁誘導]]、流れる電流を[[誘導電流]]といいます。",
+      "小さな電流や、その向きは、[[検流計]]で調べます。磁石を動かさないときは、磁界が変化しないので、誘導電流は流れません。"],
+   figs:[fig("ind",{x:-2.3,fc:.8,mv:1,lab:0},"磁石を動かしている間だけ、電流が流れる")],
+   point:"大切なのは「磁石があること」ではなく、「磁界が変化すること」です。",
+   exam:"電磁誘導は「コイルの中の磁界が変化して、電流が流れる現象」と説明できるようにしましょう。"},
+  {h:"② 誘導電流の向き",
+   p:["誘導電流は、磁界の変化をさまたげる向きに流れます。近づくものは押し返し、遠ざかるものは引きとめる、と考えましょう。",
+      "N極を近づけると、磁石側はN極になります。N極を遠ざけると、磁石側はS極になります。S極のときは、それぞれ反対です。",
+      "コイルにできる極がわかれば、右手の親指をN極に合わせて、4本の指の向きから、電流の向きがわかります。"],
+   figs:[fig("ind",{x:-2.5,fc:.8,mv:1},"N極を近づける → 磁石側がN極"),fig("ind",{x:-2.5,fc:-.8,mv:-1},"N極を遠ざける → 磁石側がS極")],
+   tbl:`<div class="scroll"><table><thead><tr><th>磁石の動き</th><th>磁石側にできる極</th><th>電流の向き</th></tr></thead><tbody><tr><td>N極を近づける</td><td>N極（反発）</td><td>これを「もと」とする</td></tr><tr><td>N極を遠ざける</td><td>S極（引き合う）</td><td>もとと逆</td></tr><tr><td>S極を近づける</td><td>S極（反発）</td><td>もとと逆</td></tr><tr><td>S極を遠ざける</td><td>N極（引き合う）</td><td>もとと同じ</td></tr></tbody></table></div>`,
+   exam:"「極」か「動かす向き」の一方を変えると、電流は逆になります。両方を変えると、もとと同じ向きです。"},
+  {h:"③ 誘導電流を大きくする方法",
+   p:["誘導電流を大きくするには、磁石を速く動かす、磁力の強い磁石を使う、コイルの巻数をふやす、の3つの方法があります。",
+      "磁石やコイルを回転させて、誘導電流を連続してつくる装置を[[発電機]]といいます。火力発電や水力発電では、発電機を回して電気をつくっています。"],
+   exam:"「速く動かす・強い磁石・巻数をふやす」の3つを、セットで覚えましょう。"},
+  {h:"④ 直流と交流",
+   p:["乾電池の電流のように、向きがいつも同じ電流を[[直流]]といいます。家庭のコンセントの電流のように、向きと大きさが周期的に変わる電流を[[交流]]といいます。",
+      "交流で、1秒間にくり返す変化の回数を[[周波数]]といい、単位はヘルツ（Hz）です。東日本では50ヘルツ、西日本では60ヘルツの交流が使われています。"],
+   html:'<div data-lab="acdc"></div>',pfig:[fig("acdc",{ac:0,ph:2},"直流：向きがいつも同じ"),fig("acdc",{ac:1,ph:2.62},"交流：向きと大きさが周期的に変わる")],
+   point:"発光ダイオード（LED）は、決まった向きに電流が流れたときだけ光ります。交流では、2つが交互に光ります。",
+   exam:"向きを逆にした2つの発光ダイオードをつなぐと、直流では片方だけが光り、交流では交互に光ります。"}],
+ drill:()=>{const pole=pick([1,-1]),mv=pick([1,-1]),c=pole*mv;return {sim:"ind",st:{pole,mv,x:mv>0?-2.9:-2.3,fc:c*.8,q:1},rev:{q:0},ask:`${pole>0?"N":"S"}極を${mv>0?"近づけます":"遠ざけます"}。コイルのP（磁石側）は、何極になりますか。`,ch:["N極","S極"],a:c>0?"N極":"S極",
+   e:mv>0?`近づくのをじゃまするので、同じ${pole>0?"N":"S"}極になって、反発します。`:`遠ざかるのをじゃまするので、反対の${pole>0?"S":"N"}極になって、引き合います。`}},
+ quiz:[
+  {s:0,q:"コイルの中の磁界が変化して、コイルに電流が流れる現象を何というか。",c:["電磁誘導","真空放電","静電気","右ねじの法則"],e:"流れる電流は、誘導電流といいます。"},
+  {s:0,q:"磁石をコイルの中に入れたまま、止めておいた。誘導電流はどうなるか。",c:["流れない","流れ続ける","だんだん大きくなる","向きが交互に変わる"],e:"磁界が変化しないので、流れません。"},
+  {s:1,q:"図のように、N極をコイルに近づけた。P（磁石側）は何極になるか。",f:F("ind",{x:-2.9,fc:.8,mv:1,q:1}),c:["N極","S極","極はできない","N極とS極が交互に入れかわる"],e:"近づくのをじゃまするので、N極になって反発します。"},
+  {s:1,q:"N極を近づけると、検流計の針が左にふれた。針が右にふれるのは、どれか。",c:["S極を近づける","S極を遠ざける","N極をもう一度近づける","磁石を止めておく"],e:"極か動きの一方だけを変えると、電流が逆になります。S極を遠ざけると、両方変わるので左のままです。"},
+  {s:2,q:"誘導電流を大きくする方法として、まちがっているものはどれか。",c:["磁石をゆっくり動かす","磁石を速く動かす","磁力の強い磁石を使う","コイルの巻数をふやす"],e:"ゆっくり動かすと、磁界の変化が小さくなり、電流も小さくなります。"},
+  {s:2,q:"電磁誘導を利用して、電流を連続してつくる装置は、どれか。",c:["発電機","検流計","クルックス管","電磁石"],e:"発電機です。"},
+  {s:3,q:"向きと大きさが、周期的に変わる電流を何というか。",c:["交流","直流","誘導コイル","電子線"],e:"家庭のコンセントの電流が、交流です。"},
+  {s:3,q:"交流が1秒間にくり返す変化の回数を何というか。",c:["周波数","電圧","巻数","磁力"],e:"周波数といい、単位はヘルツ（Hz）です。"}],
+ print:{term:[["コイルの中の磁界が変化すると、コイルに電流が流れる現象を何といいますか。","電磁誘導"],["そのとき流れる電流を何といいますか。","誘導電流"],["電磁誘導を利用して、電流を連続してつくる装置を何といいますか。","発電機"],["向きが、いつも同じ電流を何といいますか。","直流"],["向きと大きさが、周期的に変わる電流を何といいますか。","交流"],["交流が1秒間にくり返す変化の回数を何といいますか。","周波数"]],
+  figq:[{sim:"ind",st:{x:-2.9,fc:.8,mv:1,q:1},q:"N極をコイルに近づけます。\nPは何極になりますか。",a:"N極"},{sim:"ind",st:{x:-2.3,fc:.8,mv:-1,q:1,pole:-1},q:"S極をコイルから遠ざけます。\nPは何極になりますか。",a:"N極"}],
+  write:[["誘導電流を大きくする方法を、3つ書きましょう。","磁石を速く動かす。／磁力の強い磁石を使う。／コイルの巻数をふやす。"],["磁石をコイルの中に入れたまま止めると、電流が流れないのはなぜですか。","コイルの中の磁界が変化しないから。"]]}});
+
+/* ===== 画面のしくみ ===== */
+const $=s=>document.querySelector(s);
+const C=COURSE,esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const ruby=s=>s.replace(/\{([^:{}]+):([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+function fmt(s){
+  s=s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/\[\[(.+?)\]\]/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="rs" data-k="${esc(k||stripF(t))}" tabindex="0">${ruby(t)}</span>`});
+  s=s.replace(/\(\((.+?)\)\)/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="gl" data-k="${esc(k||stripF(t))}" tabindex="0">${ruby(t)}</span>`});
+  return ruby(s);
+}
+const store={get(k,d){try{const v=localStorage.getItem(C.prefix+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(C.prefix+k,JSON.stringify(v));return true}catch(e){return false}}};
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ansOf=q=>q.c[0];
+
+const MODES=[["flow","説明"],["drill","🧭 向きトレーニング"],["quiz","4択テスト"],["terms","用語"]];
+let st={u:0,m:"flow",sheet:false};
+{const h=(location.hash||"").slice(1).match(/^u(\d+)(?:-(\w+))?$/);
+ if(h){const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]===h[2]))st.m=h[2]}}
+const done=new Set(store.get("done",[]));
+
+function renderTabs(){
+  $("#units").innerHTML=`<div class="erarow" role="tablist" aria-label="講">${UNITS.map((u,i)=>`<button role="tab" aria-selected="${i==st.u}" data-u="${i}" title="第${u.no}講 ${esc(u.title)}"><b>${u.no}</b>${esc(u.short||u.title)}</button>`).join("")}</div>`;
+  const u=UNITS[st.u];
+  $("#modes").innerHTML=MODES.filter(([k])=>k!=="drill"||u.drill).map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("")+
+   C.ext(u).map(x=>`<a class="ext" href="${x[0]}"${x[2]?` target="_blank" rel="noopener"`:""}>${x[1]}</a>`).join("");
+}
+const head=u=>`<h2>第${u.no}講　${esc(u.title)}</h2><p class="meta">${esc(u.era)}／${esc(u.page)}</p>`;
+
+/* ----- 流れで学ぶ ----- */
+function figs(s){return (s.figs||[]).map(f=>`<figure class="fig"><figcaption>${esc(f.cap)}</figcaption><div class="scroll">${f.svg}</div></figure>`).join("")}
+const keysIn=o=>{const strs=[];(function w(x){if(typeof x==="string")strs.push(x);else if(x&&typeof x==="object"&&!Array.isArray(x)||Array.isArray(x))Object.values(x).forEach(w)})(o&&o.p?{p:o.p,point:o.point,exam:o.exam,wide:o.wide}:o);
+  return [...new Set((strs.join("\n").match(/\[\[(.+?)\]\]/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||stripF(x[0])}))].filter(k=>TERMS[k])};
+const unitKeys=u=>[...new Set(u.secs.flatMap(s=>keysIn(s)))];
+const short=d=>{const i=d.indexOf("。");return i>0?d.slice(0,i+1):d};
+function kpTable(s){const r=keysIn(s);if(!r.length)return "";
+  return `<details class="kp"><summary>📋 重要ポイントの整理（${r.length}語）</summary><div class="scroll"><table><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody>${r.map(k=>`<tr><td>${esc(k)}<br><small>${esc(TERMS[k].r)}</small></td><td>${esc(short(TERMS[k].d))}</td></tr>`).join("")}</tbody></table></div>${s.point?`<div class="point">${fmt(s.point)}</div>`:""}</details>`}
+function flow(u){
+  return head(u)+`<div class="catch">${esc(u.catch)}</div>`+
+  `<section class="illus"><div class="steps">${u.flowSteps.map(s=>`<div><span>${esc(s)}</span></div>`).join("")}</div></section>`+
+  movieHtml(u)+
+  `<p class="howto">赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。語句をタップすると説明が出ます。🔊で、四国めたんの音声解説が聞けます。</p>`+
+  u.secs.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.wide?`<div class="wide">${fmt(s.wide)}</div>`:""}${figs(s)}${s.tbl||""}${s.html||""}${wbHtml(s,u,si)}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説</button>${secQs(u,si).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">${"①②③④⑤"[si]} のミニテスト</button>`:""}</div></section>`).join("")+
+  `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">ミニテスト（5問）</button>${u.drill?`<button class="btn fill" data-m="drill">🧭 向きトレーニングへ</button>`:""}</div>`+
+  (C.pdf(u)?`<p class="howto" style="text-align:center">この講の印刷用プリント：<a href="${C.pdf(u)}" target="_blank" rel="noopener">PDF（A4表裏）</a></p>`:"");
+}
+
+
+/* ----- 語群から選んで当てはめる問題（図の①②③に語句を入れる） ----- */
+function wbHtml(s,u,si){
+  if(!s.wb||!s.wb.length)return "";
+  return s.wb.map((w,k)=>{
+    const bank=shuffle(w.bank||w.blanks.map(b=>b.a));
+    return `<div class="wb" data-wb="${u.no}-${si}-${k}"><div class="wbh">🧩 図を見て、語群から選んで当てはめましょう</div>${w.fig?`<figure class="fig"><div class="scroll">${w.fig}</div></figure>`:""}
+    <p class="wbq">${fmt(w.q)}</p>
+    <div class="wbrows">${w.blanks.map((b,i)=>`<div class="wbr"><span class="wbn">${esc(b.m)}</span><button class="wbs" data-i="${i}" data-a="${esc(b.a)}">　</button>${b.s?`<span class="wbsfx">${fmt(b.s)}</span>`:""}</div>`).join("")}</div>
+    <div class="wbbank">${bank.map(t=>`<button class="wbc" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div class="row"><button class="btn fill" data-act="wbcheck">✓ 判定</button><button class="btn" data-act="wbreset">↻ やりなおし</button></div>
+    <div class="wbres"></div>${w.note?`<div class="wbnote" hidden>${fmt(w.note)}</div>`:""}</div>`}).join("")}
+function wbPick(box,chip){box.querySelectorAll(".wbc.sel").forEach(x=>x.classList.remove("sel"));if(!chip.disabled)chip.classList.add("sel")}
+function wbPut(box,slot){
+  if(slot.dataset.v){const c=[...box.querySelectorAll(".wbc")].find(x=>x.dataset.t===slot.dataset.v&&x.disabled);if(c)c.disabled=false;slot.dataset.v="";slot.textContent="　";slot.classList.remove("ok","ng");return}
+  const c=box.querySelector(".wbc.sel");if(!c){toast("先に、下の語群から語句をタップしてください");return}
+  slot.dataset.v=c.dataset.t;slot.textContent=c.dataset.t;c.disabled=true;c.classList.remove("sel")}
+function wbCheck(box){
+  let ok=0;const slots=[...box.querySelectorAll(".wbs")];
+  slots.forEach(s=>{const g=s.dataset.v===s.dataset.a;s.classList.toggle("ok",g);s.classList.toggle("ng",!g);if(g)ok++});
+  const r=box.querySelector(".wbres");r.innerHTML=ok===slots.length?"🎉 すべて正解！":`${ok} / ${slots.length} 正解。まちがいは赤くなっています。タップして入れかえてみましょう。`;
+  if(ok===slots.length){const n=box.querySelector(".wbnote");if(n)n.hidden=false;burst(box)}}
+function wbReset(box){box.querySelectorAll(".wbs").forEach(s=>{s.dataset.v="";s.textContent="　";s.classList.remove("ok","ng")});box.querySelectorAll(".wbc").forEach(c=>{c.disabled=false;c.classList.remove("sel")});box.querySelector(".wbres").textContent="";const n=box.querySelector(".wbnote");if(n)n.hidden=true}
+
+
+/* ----- ミニテスト ----- */
+let mt=null;
+function termQ(k,u,keys){
+  const t=TERMS[k],re=new RegExp([k,t.r].filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+  const def=t.d.replace(re,"〇〇"),ok=x=>x!==k&&!x.includes(k)&&!k.includes(x);
+  let pool=shuffle((keys||[]).filter(x=>ok(x)&&TERMS[x].c===t.c));
+  const add=l=>{pool=pool.concat(shuffle(l.filter(x=>ok(x)&&!pool.includes(x))))};
+  if(pool.length<3)add(unitKeys(u).filter(x=>TERMS[x].c===t.c));
+  if(pool.length<3)add(Object.keys(TERMS).filter(x=>TERMS[x].c===t.c));
+  if(pool.length<3)add(Object.keys(TERMS));
+  const lead={単位:"この説明にあてはまる単位は？",器具:"この説明にあてはまる器具は？",法則:"この説明にあてはまる法則は？"}[t.c]||"この説明にあてはまる語句は？";
+  return {q:lead+"\n「"+def+"」",c:[k].concat(pool.slice(0,3)),e:k+"（"+t.r+"）"+(t.tip?"　"+t.tip:"")};
+}
+function secQs(u,si){
+  const own=u.quiz.filter(q=>q.s===si),ks=keysIn(u.secs[si]);
+  const qs=shuffle(own).slice(0,5);
+  shuffle(ks).forEach(k=>{if(qs.length<5)qs.push(termQ(k,u,ks))});
+  return shuffle(qs);
+}
+function miniOpen(u,sec){
+  let qs,title;
+  if(sec!=null){title=u.secs[sec].h;qs=secQs(u,sec)}else{title="第"+u.no+"講　"+u.title;qs=shuffle(u.quiz).slice(0,5)}
+  mt={u:u.no,sec,title,items:qs.map(q=>({q,ch:shuffle(q.c),ans:null}))};
+  miniRender();$("#pop").classList.add("on");$("#popBox").scrollTop=0;
+}
+function miniRender(){
+  const dn=mt.items.filter(x=>x.ans!=null),ok=dn.filter(x=>x.ans===ansOf(x.q)).length,n=mt.items.length;
+  $("#popBox").innerHTML=`<span class="chip">ミニテスト</span><h4 style="font-size:21px">${esc(mt.title)}</h4><p class="rd">${n}問をいっぺんに。答えをタップしましょう。</p>`+
+   mt.items.map((x,k)=>{const q=x.q,A=ansOf(q),d=x.ans!=null;
+    return `<div class="mtq">${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${k+1}. ${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div>`:""}</div>`}).join("")+
+   (dn.length===n?`<div class="card" style="text-align:center;margin-top:12px"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*0.6?"いい調子！":"説明をもう一度読んでみましょう。"}</p></div>`:"")+
+   `<div class="row" style="justify-content:flex-end;margin-top:10px">${dn.length===n?`<button class="btn" data-act="mini" ${mt.sec!=null?`data-sec="${mt.sec}"`:""}>別の問題でもう一度</button>`:""}<button class="btn fill" data-act="close">とじる</button></div>`;
+}
+
+/* ----- 動く図の描画 ----- */
+function paintFigs(){document.querySelectorAll("canvas[data-fig]:not([data-done])").forEach(c=>{c.dataset.done=1;const st=Sims.init(c.dataset.fig,JSON.parse(c.dataset.st));Sims.paint(c,c.dataset.fig,st,1.3)});
+  document.querySelectorAll("[data-movie]:not([data-done])").forEach(e=>{e.dataset.done=1;new Mv(e,UNITS.find(u=>u.no==e.dataset.movie))});
+  document.querySelectorAll("[data-lab]:not([data-done])").forEach(e=>{e.dataset.done=1;autoLab(e,e.dataset.lab)})}
+new MutationObserver(paintFigs).observe(document.body,{childList:true,subtree:true});
+if(document.fonts)document.fonts.load('900 20px "Zen Maru Gothic"',SIMCH).then(()=>{document.querySelectorAll("canvas[data-done]").forEach(c=>c.removeAttribute("data-done"));paintFigs()}).catch(()=>{});
+function loop(el,f){let p=0;const go=t=>{if(!el.isConnected)return;const dt=p?Math.min(.05,(t-p)/1000):0;p=t;const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)f(dt,t/1000);requestAnimationFrame(go)};requestAnimationFrame(go)}
+/* 直流と交流：自動で切りかわる */
+function autoLab(el,n){el.innerHTML='<figure class="fig"><figcaption>🎬 直流と交流（自動で切りかわります）</figcaption><canvas class="simfig" role="img" aria-label="直流と交流"></canvas></figure>';
+  const c=el.querySelector("canvas"),s=Sims.init(n);let t=0;loop(el,(dt,T)=>{t+=dt;s.ac=(t%12)<5?0:1;Sims.S[n].tick(s,dt);Sims.paint(c,n,s,T)})}
+
+/* ----- めたんの動画（音声つきアニメーション） ----- */
+const FADE=["sb","sf","tri","hand","screw","poles","lines","clip","core"];
+function movieHtml(u){const m=u.movie;return `<section class="mv" data-movie="${u.no}"></section>`}
+class Mv{
+  constructor(el,u){Object.assign(this,{el,u,m:u.movie,sim:Sims.S[u.movie.sim],i:0,play:false,tw:[],ev:[],rate:1,started:false,manual:false});Mv.all=(Mv.all||[]).filter(x=>x.el.isConnected);Mv.all.push(this);
+    this.s=this.at(0);const m=this.m;
+    el.innerHTML=`<div class="mvh"><span class="mvtag${m.free?" free":""}">${m.free?"🖐 動画＋操作":"🎬 動画"}</span><span>${esc(m.title)}</span></div>
+     <div class="mvs"><canvas${m.free&&this.sim.drag?' class="drag"':""} role="img" aria-label="${esc(m.title)}"></canvas><button class="mvbig" data-mv="play"><span>▶ 動画を見る</span></button></div>
+     <div class="mvbar">${m.steps.map((x,i)=>`<button data-mvs="${i}" aria-label="場面${i+1}"><i></i></button>`).join("")}</div>
+     <div class="mvsub"><b>四国めたん</b><p aria-live="polite">${m.free?"動画のあとに、下のつまみで自分でも動かせます。":"「動画を見る」をおすと、自動で進みます。"}</p></div><div class="mvqa"></div>
+     <div class="mvctl"><button class="btn" data-mv="prev">⏮ もどる</button><button class="btn fill" data-mv="toggle">▶ 再生</button><button class="btn" data-mv="next">つぎへ ⏭</button><button class="btn ghost" data-mv="rate">速さ：ふつう</button></div>
+     ${m.free?`<div class="lab"><div class="labh">🖐 自分で動かしてみましょう${this.sim.hint?`　<small>${this.sim.hint}</small>`:""}</div><div class="labg"></div></div>`:""}
+     <p class="credit">音声：VOICEVOX:四国めたん</p>`;
+    this.cv=el.querySelector("canvas");this.sub=el.querySelector(".mvsub p");this.qa=el.querySelector(".mvqa");this.tg=el.querySelector('[data-mv="toggle"]');
+    el.addEventListener("click",e=>this.click(e));if(m.free){this.labUI();this.drag()}this.bar();
+    loop(el,(dt,T)=>this.frame(dt,T))}
+  at(n){const s=Sims.init(this.m.sim);const ap=o=>{if(o)Object.assign(s,o)};
+    this.m.steps.forEach((x,i)=>{if(i<n){ap(x.set);(x.a||[]).forEach(a=>ap(a[1]));ap(x.rev)}});if(n<this.m.steps.length)ap(this.m.steps[n].set);if("px" in s)s.px=s.x;return s}
+  tween(o,d){for(const k in o){this.tw=this.tw.filter(t=>t.k!==k);if(typeof o[k]!=="number"||d<=0)this.s[k]=o[k];else this.tw.push({k,a:+this.s[k]||0,b:o[k],t:0,d})}}
+  frame(dt,T){const d=dt*this.rate;if(this.play||this.manual||!this.started||this.ended||this.wait){
+      if(this.play)this.clk+=d;
+      this.ev=this.ev.filter(e=>{if(this.clk>=e[0]){this.tween(e[1],e[2]);return false}return true});
+      this.tw=this.tw.filter(t=>{t.t+=d;const p=Math.min(1,t.t/t.d),q=p*p*(3-2*p);this.s[t.k]=t.a+(t.b-t.a)*q;return p<1});
+      if(this.sim.tick&&this.started)this.sim.tick(this.s,d)}
+    if(this.play&&this.done&&!this.ev.length&&!this.tw.length&&this.clk>=this.done){this.done=0;this.after()}
+    Sims.paint(this.cv,this.m.sim,this.s,T)}
+  hush(){clearTimeout(this.tm);if(this.au){this.au.onended=this.au.onerror=null;this.au.pause();this.au=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+  static stopAll(x){(Mv.all||[]).forEach(m=>{if(m!==x)m.pause()})}
+  pause(){this.hush();this.play=false;if(this.tg)this.tg.textContent="▶ 再生"}
+  say(txt,file,cb){this.hush();const t0=this.gen=(this.gen||0)+1,ok=()=>{if(this.gen===t0)cb()};this.sub.textContent=txt;
+    const tts=()=>{const x=sayText(txt),S=window.speechSynthesis;if(S&&window.SpeechSynthesisUtterance&&S.getVoices().some(v=>/^ja/.test(v.lang))){const q=new SpeechSynthesisUtterance(x);q.lang="ja-JP";q.rate=this.rate;q.onend=ok;q.onerror=ok;S.speak(q)}else this.tm=setTimeout(ok,Math.max(2200,x.length*170/this.rate))};
+    const a=new Audio(`voice/${file}.mp3`);this.au=a;a.playbackRate=this.rate;let f=0;const fb=()=>{if(!f&&this.au===a){f=1;this.au=null;tts()}};a.onended=ok;a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(fb)}
+  step(i){this.manual=false;this.ended=false;this.wait=false;this.started=true;Mv.stopAll(this);if(typeof voStop==="function"&&vo)voClose();
+    if(i>=this.m.steps.length)return this.end();i=Math.max(0,i);const seq=i===this.i+1&&this.ok===this.i,x=this.m.steps[i];
+    if(!seq)this.s=this.at(i);this.i=i;this.ok=-1;this.tw=[];this.ev=(x.a||[]).slice();this.clk=0;this.done=0;this.qa.innerHTML="";
+    if(seq&&x.set)for(const k in x.set)this.tween({[k]:x.set[k]},FADE.includes(k)?.5:0);if(x.set&&"x" in x.set&&"px" in this.s)Object.assign(this.s,{px:this.s.x,cur:0,nd:0});
+    this.play=true;this.tg.textContent="⏸ 一時停止";const b=this.el.querySelector(".mvbig");if(b)b.remove();this.bar();this.labSync();
+    const file=`jm${this.u.no}_${i}`;
+    if(x.q){this.ask(x);this.say(x.q,file,()=>{if(this.m.free){this.wait=true}else this.count(4)})}
+    else this.say(x.say,file,()=>{this.done=this.clk+.55})}
+  ask(x){this.ch=shuffle(x.c);this.qa.innerHTML=`<div class="mvq"><p class="q">🤔 考えてみましょう</p>${this.m.free?`<div class="choices">${this.ch.map((c,j)=>`<button data-mva="${j}"><b>${"アイウ"[j]}</b>${esc(c)}</button>`).join("")}</div>`.replace(/<b>[アイウ]<\/b>/g,"<b>・</b>"):this.ch.map(c=>`<div class="auto">${esc(c)}</div>`).join("")+'<div class="cd"></div>'}</div>`}
+  count(n){const c=this.qa.querySelector(".cd");if(!c)return;if(!n)return this.reveal();c.textContent=`答えまで ${n} 秒`;this.tm=setTimeout(()=>this.count(n-1),1000/this.rate)}
+  reveal(pick){const x=this.m.steps[this.i],A=x.c[0];this.wait=false;this.answered=this.i;this.clk=0;this.qa.querySelectorAll(".auto,[data-mva]").forEach((e,j)=>{e.disabled=true;if(this.ch[j]===A)e.classList.add("ok");else if(this.ch[j]===pick)e.classList.add("ng")});
+    const c=this.qa.querySelector(".cd");if(c)c.textContent="答え："+A;for(const k in x.rev||{})this.tween({[k]:x.rev[k]},FADE.includes(k)?.6:k==="x"?1.6:0);this.play=true;this.tg.textContent="⏸ 一時停止";
+    this.say(`答えは「${A}」です。${x.e}`,`jm${this.u.no}_${this.i}e`,()=>{this.done=this.clk+1})}
+  after(){this.ok=this.i;this.step(this.i+1)}
+  end(){this.hush();this.play=false;this.ended=true;this.i=this.m.steps.length;this.ev=[];this.qa.innerHTML="";this.sub.textContent=this.m.free?"おつかれさまでした。次は、下のつまみで、自分で動かしてみましょう。":"おつかれさまでした。つづけて、下の説明を読んでみましょう。";this.tg.textContent="↻ もう一度見る";this.bar();this.labSync()}
+  bar(){this.el.querySelectorAll("[data-mvs]").forEach((b,j)=>{b.className=j<this.i?"past":j===this.i&&this.started?"now":""})}
+  click(e){const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if(d.mvs!=null)return this.step(+d.mvs);
+    if(d.mva!=null){if(this.answered!==this.i||this.wait){if(!b.disabled){this.hush();this.reveal(this.ch[+d.mva])}}return}
+    if(d.k){this.take();this.s[d.k]=+d.v;if(d.k==="b"||d.k==="I")this.s.w=this.s.w||0;this.labSync();return}
+    if(d.mv==="play")return this.step(0);
+    if(d.mv==="prev")return this.step(Math.min(this.i,this.m.steps.length)-1);
+    if(d.mv==="next")return this.step(this.i+(this.started?1:0));
+    if(d.mv==="rate"){const r=[1,.8,1.25],n=["ふつう","ゆっくり","速い"],k=(r.indexOf(this.rate)+1)%3;this.rate=r[k];b.textContent="速さ："+n[k];if(this.au)this.au.playbackRate=this.rate;return}
+    if(d.mv==="toggle"){if(this.play){this.pause()}else this.step(this.ended?0:this.i)}}
+  take(){if(!this.manual){this.pause();this.manual=true;this.started=true;this.wait=false;this.ev=[];this.tw=[];this.qa.innerHTML="";this.gen=(this.gen||0)+1;Object.assign(this.s,{q:0,lab:1});if("sf" in this.s)Object.assign(this.s,{sf:1,sb:1,tri:1});if("screw" in this.s)Object.assign(this.s,{screw:1,hand:1});const b=this.el.querySelector(".mvbig");if(b)b.remove();this.sub.textContent="自由に動かせます。向きがどう変わるか、確かめてみましょう。"}}
+  labUI(){const g=this.el.querySelector(".labg");g.innerHTML=this.sim.ctl.map(c=>`<div class="lb">${c.l}${c.t==="range"?`<em data-em="${c.k}"></em><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" data-r="${c.k}" aria-label="${c.l}">`:`<div class="seg">${c.o.map(o=>`<button data-k="${c.k}" data-v="${o[0]}">${o[1]}</button>`).join("")}</div>`}</div>`).join("");
+    g.addEventListener("input",e=>{const k=e.target.dataset.r;if(k){this.take();this.s[k]=+e.target.value;this.labSync()}});this.labSync()}
+  labSync(){if(!this.m.free)return;this.sim.ctl.forEach(c=>{const v=this.s[c.k];if(c.t==="range"){const i=this.el.querySelector(`[data-r="${c.k}"]`);if(!i)return;if(document.activeElement!==i||!this.manual)i.value=v;this.el.querySelector(`[data-em="${c.k}"]`).textContent=c.f(Math.round(v))}else this.el.querySelectorAll(`[data-k="${c.k}"]`).forEach(b=>b.classList.toggle("on",Math.round(v)===+b.dataset.v))})}
+  drag(){if(!this.sim.drag)return;const pt=e=>{const r=this.cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*Sims.W,(e.clientY-r.top)/r.height*Sims.H]};let on=0;
+    this.cv.addEventListener("pointerdown",e=>{on=1;try{this.cv.setPointerCapture(e.pointerId)}catch(_){}this.take();this.sim.drag(this.s,...pt(e));this.labSync()});
+    this.cv.addEventListener("pointermove",e=>{if(on)this.sim.drag(this.s,...pt(e))});["pointerup","pointercancel"].forEach(n=>this.cv.addEventListener(n,()=>on=0))}
+}
+/* ----- 向きトレーニング ----- */
+let dr=null;
+function drillNew(u){const k=dr&&dr.no===u.no?dr:{no:u.no,n:0,ok:0};let d,t=0;do{d=u.drill()}while(k.d&&JSON.stringify(d.st)===JSON.stringify(k.d.st)&&++t<9);dr=Object.assign(k,{d,ans:null})}
+function drillView(u){if(!dr||dr.no!==u.no)drillNew(u);const d=dr.d,x=dr.ans,st=x==null?d.st:Object.assign({},d.st,d.rev,{run:0});
+  return head(u)+`<div class="catch">図を見て、向きを答えましょう。問題は毎回変わります。まちがえても大丈夫です。説明を読んで、自分の手で確かめましょう。</div><section class="card"><div class="qhead"><span>${dr.n+(x==null?1:0)}問目</span><span>正解 ${dr.ok} / ${dr.n}</span></div><div class="qfig fig"><canvas class="simfig" style="max-width:600px" data-fig="${d.sim}" data-st='${JSON.stringify(st)}' role="img" aria-label="問題の図"></canvas></div><p class="q">${esc(d.ask)}</p><div class="choices">${d.ch.map((c,j)=>`<button data-dr="${j}" class="${x!=null?(c===d.a?"ok":c===x?"ng":""):""}" ${x!=null?"disabled":""}><b>${j+1}</b>${esc(c)}</button>`).join("")}</div>${x!=null?`<div class="fb ${x===d.a?"ok":"ng"}"><strong>${x===d.a?"⭕ 正解です！":"✖ 正解は「"+esc(d.a)+"」です"}</strong><br>${esc(d.e)}</div><div class="row" style="justify-content:flex-end"><button class="btn fill" data-dr="next">つぎの問題</button></div>`:""}</section>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dr]");if(!b)return;const u=UNITS[st.u];if(b.dataset.dr==="next")drillNew(u);else if(dr.ans==null){dr.ans=dr.d.ch[+b.dataset.dr];dr.n++;if(dr.ans===dr.d.a){dr.ok++;burst(b)}}$("#view").innerHTML=drillView(u)});
+/* ----- 右手と左手のまとめ ----- */
+function openOhm(){$("#popBox").innerHTML=`<span class="chip 法則">法則</span><h4>右手と左手の使い分け</h4><div class="hands">
+  <figure class="fig"><figcaption>① まっすぐな導線：右手（親指＝電流、4本の指＝磁界）</figcaption>${F("line",{I:1,hand:1,screw:1,four:0})}</figure>
+  <figure class="fig"><figcaption>② コイル：右手（4本の指＝電流、親指＝N極）</figcaption>${F("coil",{s:1,hand:1,poles:1})}</figure>
+  <figure class="fig"><figcaption>③ 磁界から受ける力：左手（中指から 電・磁・力）</figcaption>${F("swing",{I:1,tri:1,sf:1,sb:1,dyn:0})}</figure></div>
+  <div class="more">磁界の向きやN極は「右手」、力の向きは「左手」です。</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;$("#pop").classList.add("on");$("#popBox").scrollTop=0}
+
+/* ----- 語句ポップ ----- */
+function popTerm(k){
+  const t=TERMS[k];if(!t)return;
+  $("#popBox").innerHTML=`<span class="chip ${t.c}">${t.c}</span><h4>${esc(k)}</h4><p class="rd">${esc(t.r)}</p><p>${esc(t.d)}</p>${t.tip?`<div class="exam">${esc(t.tip)}</div>`:""}${t.rel?`<div class="dl"><b>あわせて見ましょう</b><div class="rels">${t.rel.filter(x=>TERMS[x]).map(x=>`<button class="relb" data-k="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`:""}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;
+  $("#pop").classList.add("on");
+}
+
+/* ----- 4択テスト・用語 ----- */
+let qz=null;
+function quizStart(){const u=UNITS[st.u];qz={items:shuffle(u.quiz).map(q=>({q,ch:shuffle(q.c),ans:null})),i:0};}
+function quizView(){
+  const u=UNITS[st.u];if(!qz)quizStart();
+  if(qz.i>=qz.items.length){const ok=qz.items.filter(x=>x.ans===ansOf(x.q)).length,n=qz.items.length;
+    return head(u)+`<section class="card" style="text-align:center"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*.7?"よくできました！まちがえたところを見直しましょう。":"説明にもどって、もう一度ためしましょう。"}</p><div class="row" style="justify-content:center"><button class="btn fill" data-act="qretry">もう一度</button><button class="btn" data-m="flow">説明にもどる</button></div></section>`}
+  const x=qz.items[qz.i],q=x.q,A=ansOf(q),d=x.ans!=null,n=qz.items.length;
+  return head(u)+`<section class="card"><div class="qhead"><span>第${qz.i+1}問 / ${n}</span><span>正解 ${qz.items.filter(y=>y.ans===ansOf(y.q)).length}</span></div><div class="bar"><i style="width:${qz.i/n*100}%"></i></div>${q.f?`<div class="qfig fig">${q.f}</div>`:""}<p class="q">${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-q="${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="qnext">${qz.i+1>=n?"結果を見る":"つぎへ"}</button></div>`:""}</section>`;
+}
+function termsView(){const u=UNITS[st.u],ks=unitKeys(u);
+  return head(u)+`<p class="howto">タップすると説明が出ます。この講で出てきた語句です。</p><div class="terms">${ks.map(k=>`<button data-k="${esc(k)}">${esc(k)}<small>${esc(TERMS[k].r)}</small></button>`).join("")}</div>`}
+
+function burst(el){const r=el.getBoundingClientRect();"⚡🎉✨⭐".split("").forEach((c,k)=>{const b=document.createElement("span");b.className="burst";b.textContent=c;b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.top)+"px";b.style.setProperty("--dx",(k-1.5)*50+"px");b.style.setProperty("--dy","-70px");document.body.appendChild(b);setTimeout(()=>b.remove(),950)})}
+
+/* ----- 音声解説 ----- */
+let vo=null,voAudio=null;
+const SYN=window.speechSynthesis;
+function voStop(){if(voAudio){voAudio.onended=voAudio.onerror=null;voAudio.pause();voAudio=null}if(SYN)SYN.cancel();clearTimeout(voStop.t)}
+function voOpen(si){
+  Mv.stopAll();
+  const u=UNITS[st.u],s=u.secs[si];
+  vo={u:u.no,si,sents:sentences(s),i:-1,pops:[],play:true};
+  $("#vo").innerHTML=`<div class="voin"><div class="vohead"><h4>🔊 ${esc(s.h)}</h4><button class="btn fill" data-act="voclose">とじる</button></div><div class="vobar"><i id="vobar" style="width:0"></i></div><div class="vosub" id="vosub"></div><div class="voctl"><button class="btn" data-act="voprev">⏮ もどる</button><button class="btn fill" data-act="voplay" id="voplay">⏸ 一時停止</button><button class="btn" data-act="vonext">つぎへ ⏭</button></div><div class="vopops" id="vopops"></div>${figs(s)}${s.tbl||""}<p class="credit">音声：VOICEVOX:四国めたん　（音声ファイルがないときは、この端末の読み上げ機能を使います）</p></div>`;
+  $("#vo").classList.add("on");voGo(0);
+}
+function voClose(){voStop();$("#vo").classList.remove("on");vo=null}
+function voGo(i){
+  if(!vo)return;voStop();
+  if(i>=vo.sents.length){$("#vosub").innerHTML="🎉 おしまい。つぎは、ミニテストにちょうせんしましょう！";$("#vobar").style.width="100%";vo.play=false;$("#voplay").textContent="▶ もう一度";vo.i=vo.sents.length;return}
+  i=Math.max(0,i);vo.i=i;const s=vo.sents[i];
+  $("#vosub").innerHTML=(s.label?`<span class="chip">${s.label}</span><br>`:"")+fmt(s.t);
+  $("#vobar").style.width=(i/vo.sents.length*100)+"%";
+  (s.t.match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).forEach(m=>{const x=m.slice(2,-2).split("=");const k=x[1]||stripF(x[0]);if(TERMS[k]&&!vo.pops.includes(k)){vo.pops.push(k);const t=TERMS[k];$("#vopops").insertAdjacentHTML("afterbegin",`<div class="vopop"><b>${esc(k)}</b><small>${esc(t.r)}</small><p>${esc(short(t.d))}</p></div>`)}});
+  if(vo.play)voSpeak(s,i);
+}
+function voSpeak(s,i){
+  const txt=sayText(s.t),next=()=>{if(vo&&vo.play)voGo(vo.i+1)};
+  const tts=()=>{
+    if(SYN&&window.SpeechSynthesisUtterance){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=.95;ut.onend=next;ut.onerror=()=>{voStop.t=setTimeout(next,Math.max(2000,txt.length*180))};SYN.cancel();SYN.speak(ut)}
+    else voStop.t=setTimeout(next,Math.max(2000,txt.length*180))};
+  const a=new Audio(`voice/${C.vp}${vo.u}_${vo.si}_${i}.mp3`);voAudio=a;
+  a.onended=next;a.onerror=()=>{if(voAudio===a){voAudio=null;tts()}};
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(voAudio===a){voAudio=null;tts()}});
+}
+
+/* ----- 描画 ----- */
+function render(){
+  const u=UNITS[st.u];if(st.m==="drill"&&!u.drill)st.m="flow";
+  renderTabs();
+  $("#view").innerHTML=st.m==="flow"?flow(u):st.m==="drill"?drillView(u):st.m==="quiz"?quizView():termsView();
+  document.title=`第${u.no}講 ${u.title}｜${C.title}｜江原予備校`;
+  document.body.classList.toggle("sheet",st.sheet&&st.m==="flow");
+  $("#fabSheet").classList.toggle("hide",st.m!=="flow");
+  $("#fabSheet").textContent=st.sheet?"赤シート OFF":"赤シート ON";
+  history.replaceState(null,"","#u"+u.no+"-"+st.m);
+}
+
+function go(u,m){Mv.stopAll();dr=null;st.u=u;st.m=m;qz=null;render();window.scrollTo(0,0)}
+
+document.addEventListener("click",e=>{
+  const t=e.target,c=s=>t.closest(s);
+  let b;
+  if(b=c("[data-u]")){go(+b.dataset.u,st.m);return}
+  if(b=c("[data-m]")){go(st.u,b.dataset.m);return}
+  if(b=c(".wbc")){wbPick(c(".wb"),b);return}
+  if(b=c(".wbs")){wbPut(c(".wb"),b);return}
+  if(b=c("[data-act='wbcheck']")){wbCheck(c(".wb"));return}
+  if(b=c("[data-act='wbreset']")){wbReset(c(".wb"));return}
+  if(b=c(".rs,.gl")){const k=b.dataset.k;if(document.body.classList.contains("sheet")&&b.classList.contains("rs")&&!b.classList.contains("open")){b.classList.add("open");return}if(c("#vosub"))return;popTerm(k);return}
+  if(b=c("[data-k]")){popTerm(b.dataset.k);return}
+  if(b=c("[data-mt]")){const [k,j]=b.dataset.mt.split(":").map(Number),x=mt.items[k];if(x.ans==null){x.ans=x.ch[j];miniRender()}return}
+  if(b=c("[data-q]")){const x=qz.items[qz.i];if(x.ans==null){x.ans=x.ch[+b.dataset.q];$("#view").innerHTML=quizView()}return}
+  if(b=c("[data-act]")){
+    const a=b.dataset.act,u=UNITS[st.u];
+    if(a==="close")$("#pop").classList.remove("on");
+    else if(a==="ohm")openOhm();
+    else if(a==="mini")miniOpen(u,b.dataset.sec!=null?+b.dataset.sec:null);
+    else if(a==="qnext"){qz.i++;$("#view").innerHTML=quizView();window.scrollTo(0,0)}
+    else if(a==="qretry"){quizStart();$("#view").innerHTML=quizView()}
+    else if(a==="voice")voOpen(+b.dataset.sec);
+    else if(a==="voclose")voClose();
+    else if(a==="vonext")voGo(vo.i+1);
+    else if(a==="voprev")voGo(vo.i-1);
+    else if(a==="voplay"){if(vo.i>=vo.sents.length){vo.pops=[];$("#vopops").innerHTML="";vo.play=true;b.textContent="⏸ 一時停止";voGo(0)}else if(vo.play){vo.play=false;voStop();b.textContent="▶ つづき"}else{vo.play=true;b.textContent="⏸ 一時停止";voGo(vo.i)}}
+    return}
+  if(t.id==="pop")$("#pop").classList.remove("on");
+});
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches(".rs,.gl")){e.preventDefault();e.target.click()}
+  if(e.key==="Escape"){$("#pop").classList.remove("on");if(vo)voClose()}
+});
+$("#fabSheet").addEventListener("click",()=>{st.sheet=!st.sheet;if(!st.sheet)document.querySelectorAll(".rs.open").forEach(x=>x.classList.remove("open"));render()});
+if($("#fabOhm")){if(!C.ohm)$("#fabOhm").style.display="none";$("#fabOhm").textContent=C.fab;$("#fabOhm").addEventListener("click",openOhm)}
+render();
+
+
+</script></body></html>

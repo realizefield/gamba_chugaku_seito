@@ -34,7 +34,7 @@ function unhold(){if(!clock)return;if(clock.fake){clock.t0=performance.now();clo
 /* ---- 地図 ---- */
 let vb=[0,0,900,720],anim=0,base=null;const mapEl=$("#map");
 const px=()=>mapEl.clientWidth||360;
-function setMap(m,f){const key=m+(f?"f":"");if(base===key)return;base=key;const F=f||{};
+function setMap(m,f){$("#stage").style.setProperty("--ar",VB[m][0]/VB[m][1]);const key=m+(f?"f":"");if(base===key)return;base=key;const F=f||{};
   mapEl.innerHTML=`<g id="lb">${BASES[m].replace(/data-c="([^"]+)" fill="[^"]+"/g,(x,c)=>`data-c="${c}" fill="${F[c]||x.match(/fill="([^"]+)"/)[1]}"`)}</g><g id="la"></g><g id="lp"></g>`;vb=[0,0,...VB[m]];applyVB()}
 function applyVB(){mapEl.setAttribute("viewBox",vb.map(x=>x.toFixed(1)).join(" "));const z=vb[2]/px();mapEl.querySelectorAll(".sc").forEach(g=>g.setAttribute("transform",`scale(${z.toFixed(4)})`))}
 function cam(to,now){cancelAnimationFrame(anim);const a=vb.slice(),t0=performance.now();if(now||matchMedia("(prefers-reduced-motion:reduce)").matches){vb=to;return applyVB()}
@@ -99,7 +99,7 @@ function step(i,quiet){const s=S(),x=s.steps[i];clearTimeout(step.t);st.quiz=nul
   const sc=$("#scene"),old=sc.dataset.k||"",o={baiu:x.baiu,ty:x.ty},key=x.cut?`cut${x.cut}${x.g}${x.baiu}${x.ty}${i}`:x.sc?x.sc+(x.ty||"")+(x.sn||"")+(s.cl?x.g:""):"";
   $("#stage").classList.toggle("clm",!!s.cl);$("#stage").classList.toggle("all",!!x.gs);
   if(key!==old){sc.innerHTML=x.cut?cutScene(s,x.cut[0],x.cut[1],x.g,o):x.sc?SCENES[x.sc](o,x):"";sc.dataset.k=key}sc.classList.toggle("on",!!key);
-  $("#graph").innerHTML=x.gs?`<div class="three">${s.cl.map(c=>`<div>${climMini(c,s.mx)}${c}</div>`).join("")}</div>`:x.g?climSvg(x.g,{mx:s.mx,hl:x.hl,hT:x.hT}):s.cl?`<div class="three">${s.cl.map(c=>`<div>${climMini(c,s.mx)}${c}</div>`).join("")}</div>`:"";
+  $("#graph").innerHTML=x.gs?`<div class="three">${s.cl.map(c=>`<div>${climMini(c,s.mx)}<span${c.length>5?` class="ln"`:""}>${c}</span></div>`).join("")}</div>`:x.g?climSvg(x.g,{mx:s.mx,hl:x.hl,hT:x.hT}):s.cl?`<div class="three">${s.cl.map(c=>`<div>${climMini(c,s.mx)}<span${c.length>5?` class="ln"`:""}>${c}</span></div>`).join("")}</div>`:"";
   if(!x.gs)drawMap(i);
   if(quiet){finishStep();return}
   const names=[...new Set([...x.t.matchAll(/\[\[(.+?)\]\]/g)].map(m=>m[1]).concat(s.cl?[]:(x.p||[]).map(p=>p[0])))];

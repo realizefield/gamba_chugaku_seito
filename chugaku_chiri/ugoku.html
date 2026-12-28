@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>動く地図 中学地理</title>
-<meta name="claude:search" content="中学地理の「動く地図」。四国めたんの声に合わせて、日本地図に印が落ち、赤シートがはがれ、絵が動きます。日本の7つの地方と、雨温図がなぜその形になるのかの解説、地図をタップして答えるクイズがあります。">
+<meta name="claude:search" content="中学地理の「動く地図」。四国めたんの声に合わせて、地図に印が落ち、赤シートがはがれ、絵が動きます。世界の6つの州と日本の7つの地方、雨温図がなぜその形になるのかの解説、地図をタップして答えるクイズがあります。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -38,6 +38,7 @@ svg text{font-family:inherit;font-weight:900}.ht{paint-order:stroke}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
 .stage.all{display:block}.stage.all .pic{display:none}
 .three button,.three div{border:3px solid #dcd6cc;background:#fff;border-radius:14px;padding:4px;font-weight:900;font-size:clamp(16px,3vw,22px);text-align:center;color:#33313a}
+.three span{display:block;white-space:nowrap}.three .ln{font-size:clamp(11px,2.3vw,19px);letter-spacing:-.03em}
 .three .ok{border-color:#2f9e62;background:#e3f6ea}.three .ng{animation:shake .4s;border-color:#b9b3ad;opacity:.55}
 #card{position:absolute;right:2.5%;bottom:3.5%;width:44%;max-width:330px;border:4px solid #fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(40,20,20,.3);background:#fff;display:none}
 #card.on{display:block;animation:card .55s cubic-bezier(.2,1.5,.4,1)}#card.lt{right:auto;left:2.5%}
@@ -60,6 +61,8 @@ rt{font-size:.5em;font-weight:500;color:var(--sub)}
 footer{padding:0 16px 40px;font-size:13px;line-height:1.7;color:var(--sub)}
 .nb{white-space:nowrap}
 @media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);column-gap:20px;grid-template-rows:auto auto auto auto 1fr;align-items:start}.secs{grid-column:1/-1}.stage{grid-row:2/6}.bar{margin-top:4px}.say{grid-template-columns:minmax(0,1fr);gap:4px;min-height:15em;align-content:start}.me{display:flex;align-items:center;gap:8px;width:auto;font-size:15px}.stage.clm{grid-template-columns:minmax(0,1fr)}.stage.clm #graph>svg{max-width:min(440px,44vh);margin:auto}}
+/* パソコンでは、地図の全体が画面に入る大きさにする */
+@media(min-width:860px){.stage:not(.clm){width:100%;max-width:max(440px,calc((100vh - 200px)*var(--ar,1.3)));justify-self:center}}
 /* 地図の動き */
 .pin .dr{animation:drop .6s cubic-bezier(.3,1.5,.5,1)}.pin.old .dr,.pin.old .lb{animation:none}
 .pin .rp{animation:rip 1.1s .3s 2 both}.pin.old .rp{display:none}
@@ -105,6 +108,7 @@ footer{padding:0 16px 40px;font-size:13px;line-height:1.7;color:var(--sub)}
 <footer>音声：VOICEVOX:四国めたん（音声が出ないときも、字幕と地図は進みます）<br>地図：Natural Earth（パブリックドメイン）のデータをもとに作図。地図の印や断面図は、およその位置と形です。<br>雨温図：気象庁の平年値（1991〜2020年）による。</footer>
 <script>const UGOKU=[];</script>
 <script src="data/base.js"></script><script src="ugoku/icons.js"></script><script src="ugoku/icons2.js"></script><script src="ugoku/rivers.js"></script><script src="ugoku/cities.js"></script><script src="ugoku/ill.js"></script><script src="ugoku/clim.js"></script><script src="ugoku/clim2.js"></script><script src="ugoku/yomi.js"></script><script src="ugoku/yomi2.js"></script><script src="ugoku/hash.js"></script><script src="ugoku/cues.js"></script><script src="ugoku/scenes.js"></script><script src="ugoku/scenes2.js"></script>
+<script src="ugoku/u06.js"></script><script src="ugoku/u07.js"></script><script src="ugoku/u08.js"></script><script src="ugoku/u09.js"></script><script src="ugoku/u10.js"></script><script src="ugoku/u11.js"></script>
 <script src="ugoku/u20.js"></script><script src="ugoku/u21.js"></script><script src="ugoku/u22.js"></script><script src="ugoku/u23.js"></script><script src="ugoku/u24.js"></script><script src="ugoku/u25.js"></script><script src="ugoku/u26.js"></script>
 <script src="ugoku/app.js"></script>
 </body></html>

@@ -4,8 +4,8 @@ const $=s=>document.querySelector(s),N="①②③④⑤⑥⑦⑧⑨";
 const st={u:0,s:0,i:-1,play:false,self:false,rate:1,run:0,op:new Set(),quiz:null,sheet:false};
 const store={get(k){try{return JSON.parse(localStorage.getItem("jchiri:ug:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("jchiri:ug:"+k,JSON.stringify(v))}catch(e){}}};
 const U=()=>UGOKU[st.u],S=()=>U().secs[st.s],plain=t=>t.replace(/\[\[|\]\]/g,"");
-const CITY={松江:["k21",485,130],高松:["k21",624,320],高知:["k21",553,453],福岡:["k20",404,159],鹿児島:["k20",423,498],那覇:["k20o",659,164],舞鶴:["k22",415,124],大阪:["k22",436,287],尾鷲:["k22",554,417],金沢:["k23",331,323],松本:["k23",496,378],静岡:["k23",550,575]};
-const VB={k20:[900,720],k20o:[900,500],k21:[900,656],k22:[900,613],k23:[900,689]};
+const CITY={松江:["k21",485,130],高松:["k21",624,320],高知:["k21",553,453],福岡:["k20",404,159],鹿児島:["k20",423,498],那覇:["k20o",659,164],舞鶴:["k22",415,124],大阪:["k22",436,287],尾鷲:["k22",554,417],金沢:["k23",331,323],松本:["k23",496,378],静岡:["k23",550,575],...CITY2};
+const VB={k20:[900,720],k20o:[900,500],k21:[900,656],k22:[900,613],k23:[900,689],k24:[900,649],k25:[900,628],k26:[900,560],asia:[900,618],tounan:[900,645],eu:[900,804],af:[900,850],na:[900,879],us:[900,584],sa:[900,830],oc:[900,583],au:[900,655]};
 
 /* ---- ふりがな・字幕 ---- */
 const YR=new RegExp(Object.keys(YOMI).sort((a,b)=>b.length-a.length).join("|"),"g");
@@ -59,15 +59,19 @@ function pinHtml(p,i,cls){const s=p.cur?1.15:px()<560?.56:.74,ic=p.ic&&ICON[p.ic
 const ash=()=>Array.from({length:14},(_,i)=>`<circle class="ash" style="--x:${10+i*17%80}px;--y:${-50-i*13%60}px;animation-delay:${i*.14}s" cx="0" cy="-26" r="${8+i%3*4}" fill="${i%3?"#8f8f99":"#f0592a"}"/>`).join("");
 const MT=(x,y,d)=>`<g class="mt" style="animation-delay:${d}s"><path d="M${x-19} ${y+14}L${x} ${y-20}L${x+19} ${y+14}Z" fill="#c98552" stroke="#8a4a1e" stroke-width="1.6"/><path d="M${x} ${y-20}l-7 12l7 -4l7 4z" fill="#fff"/></g>`;
 const prefPath=n=>{const e=[...mapEl.querySelectorAll("[data-c]")].find(x=>x.dataset.c===n);return e?e.getAttribute("d"):""};
+const ARW=`<defs>${["e2384a","1573c9"].map(c=>`<marker id="fa${c}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#${c}"/></marker>`).join("")}</defs>`;
+const FLOW=([d,c])=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/><path class="fl" d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" marker-end="url(#fa${c.slice(1)})"/>`;
 /* i 番目の説明の地図をかく（前の説明の印は、小さくして残す） */
 let PINS=[];
 function drawMap(i,now){const s=S();
-  if(s.cl){const k=s.steps[i].g||s.cl[0],[m]=CITY[k];setMap(m);const L=s.cl.filter(c=>CITY[c][0]===m).map(c=>({k:c,x:CITY[c][1],y:CITY[c][2],cur:c===k?1:0,ic:"",sub:""}));const to=fit([],m);layout(L,to);PINS=L;$("#la").innerHTML="";$("#lp").innerHTML=L.map((p,j)=>pinHtml(p,j,"op old")).join("");return cam(to,now)}
+  if(s.cl){const k=s.steps[i].g||s.cl[0],[m]=CITY[k];setMap(m);const L=s.cl.filter(c=>CITY[c][0]===m).map(c=>({k:c,x:CITY[c][1],y:CITY[c][2],cur:c===k?1:0,ic:"",sub:""}));const to=fit([],m);layout(L,to);PINS=L;$("#la").innerHTML=(s.steps[i].fl||[]).length?ARW+s.steps[i].fl.map(FLOW).join(""):"";$("#lp").innerHTML=L.map((p,j)=>pinHtml(p,j,"op old")).join("");return cam(to,now)}
   setMap(s.m,s.f);const x=s.steps[i],L=[],pos=[];let a="";
-  s.steps.slice(0,i+1).forEach((q,j)=>{const cur=j===i;
+  s.steps.slice(0,i+1).forEach((q,j)=>{const cur=j===i;if(!cur&&(x.so||q.so))return;/* so＝この説明だけの印 */
     if(cur)(q.pr||[]).forEach(n=>{const d=prefPath(n);if(d)a+=`<path class="hi" d="${d}"/>`});
     if(q.ar)a+=`<path class="${cur?"ar":""}" d="${q.ar}" fill="#fff" fill-opacity="${cur?.75:.35}" stroke="#e2384a" stroke-width="${cur?3:1.5}" stroke-dasharray="8 5"/>`;
-    (q.fl||[]).forEach(([d,c])=>a+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/><path class="fl" d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" marker-end="url(#fa${c.slice(1)})"/>`);
+    (q.fl||[]).forEach(f=>a+=FLOW(f));
+    (q.rv||[]).forEach(n=>a+=`<path d="${RIV[n]}" fill="none" stroke="#fff" stroke-width="${cur?11:0}" stroke-linejoin="round" opacity=".8"/><path class="${cur?"br":""}" pathLength="1" d="${RIV[n]}" fill="none" stroke="#1573c9" stroke-width="${cur?6:3}" stroke-linejoin="round" stroke-linecap="round"/>`);
+    (q.ln||[]).forEach(d=>a+=`<path d="${d}" fill="none" stroke="#e2384a" stroke-width="${cur?5:3}" stroke-dasharray="14 8"/>`);
     (q.mt||[]).forEach(([X,Y],n)=>a+=cur&&!now?MT(X,Y,.6+n*.12):MT(X,Y,0).replace('class="mt"',""));
     if(q.br)a+=`<path d="${q.br}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path class="${cur?"br":""}" pathLength="1" d="${q.br}" fill="none" stroke="#e2384a" stroke-width="8" stroke-linecap="round"/>`;
     (q.p||[]).forEach(p=>{const o=L.findIndex(y=>y.x===p[1]&&y.y===p[2]);if(o>=0)L.splice(o,1);L.push({k:p[0],x:p[1],y:p[2],ic:p[3],sub:p[4],cur:cur?1:0,fx:cur&&q.fx})});
@@ -79,7 +83,7 @@ function drawMap(i,now){const s=S();
     const [W,H]=VB[s.m];to[0]=Math.max(0,Math.min(W-to[2],to[0]+to[2]*.17));to[1]=Math.max(0,Math.min(H-to[3],to[1]+to[3]*.17));
     const side=lt=>pos.filter(([X,Y])=>{const a=(X-to[0])/to[2],b=(Y-to[1])/to[3];return b>.45&&(lt?a<.52:a>.48)}).length;$("#card").classList.toggle("lt",side(true)<side(false))}
   else $("#card").classList.remove("lt");
-  layout(L,to);PINS=L;$("#la").innerHTML=`<defs>${["e2384a","1573c9"].map(c=>`<marker id="fa${c}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#${c}"/></marker>`).join("")}</defs>`+a;
+  layout(L,to);PINS=L;$("#la").innerHTML=ARW+a;
   $("#lp").innerHTML=L.map((p,j)=>pinHtml(p,j,p.cur?"wait":"op old")).join("");
   $("#lp").querySelectorAll(".wait").forEach(g=>g.style.display=now?"":"none");cam(to,now)}
 
@@ -92,9 +96,9 @@ function step(i,quiet){const s=S(),x=s.steps[i];clearTimeout(step.t);st.quiz=nul
   $("#sub").innerHTML=cap(x.t);drawBar();
   $("#card").classList.remove("on");if(x.il){const c=$("#card");c.innerHTML=ILL[x.il];void c.offsetWidth;
     c.classList.add("on")}
-  const sc=$("#scene"),old=sc.dataset.k||"",o={baiu:x.baiu,ty:x.ty},key=x.cut?`cut${x.cut}${x.g}${x.baiu}${x.ty}${i}`:x.sc?x.sc+(x.ty||""):"";
+  const sc=$("#scene"),old=sc.dataset.k||"",o={baiu:x.baiu,ty:x.ty},key=x.cut?`cut${x.cut}${x.g}${x.baiu}${x.ty}${i}`:x.sc?x.sc+(x.ty||"")+(x.sn||"")+(s.cl?x.g:""):"";
   $("#stage").classList.toggle("clm",!!s.cl);$("#stage").classList.toggle("all",!!x.gs);
-  if(key!==old){sc.innerHTML=x.cut?cutScene(s,x.cut[0],x.cut[1],x.g,o):x.sc?SCENES[x.sc](o):"";sc.dataset.k=key}sc.classList.toggle("on",!!key);
+  if(key!==old){sc.innerHTML=x.cut?cutScene(s,x.cut[0],x.cut[1],x.g,o):x.sc?SCENES[x.sc](o,x):"";sc.dataset.k=key}sc.classList.toggle("on",!!key);
   $("#graph").innerHTML=x.gs?`<div class="three">${s.cl.map(c=>`<div>${climMini(c,s.mx)}${c}</div>`).join("")}</div>`:x.g?climSvg(x.g,{mx:s.mx,hl:x.hl,hT:x.hT}):s.cl?`<div class="three">${s.cl.map(c=>`<div>${climMini(c,s.mx)}${c}</div>`).join("")}</div>`:"";
   if(!x.gs)drawMap(i);
   if(quiet){finishStep();return}

@@ -1,0 +1,6 @@
+.prt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.prt a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:14px;border:2px solid #ece6dd;background:#fff;color:#6b6570;font-weight:700;font-size:15px;text-decoration:none}
+.prt a.m{border-color:#d6273a;color:#d6273a}
+.chk{background:#FFF3E0;padding:10px 14px;border-radius:8px;color:#5D4037;font-size:15px;border-left:4px solid #FF8C42}
+.figure img[src$=".svg"]{width:100%;max-width:640px}
+@media print{.prt{display:none}}

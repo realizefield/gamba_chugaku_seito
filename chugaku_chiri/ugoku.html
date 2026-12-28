@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>動く地図 中学地理</title>
+<meta name="claude:search" content="中学地理の「動く地図」。四国めたんの声に合わせて、日本地図に印が落ち、赤シートがはがれ、絵が動きます。九州、中国・四国、近畿、中部の4つの地方と、雨温図がなぜその形になるのかの解説、地図をタップして答えるクイズがあります。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#17161a);--paper:light-dark(#fff,#24222a);--ink:light-dark(#24232b,#ecebef);--sub:light-dark(#625f6d,#b2afbc);--line:light-dark(#ecdfca,#3a3742);--red:light-dark(#d6273a,#ff7382);--rb:#d6273a;--sheet:#e2384a;--gold:light-dark(#8f5f00,#f0c060);--blue:light-dark(#1b62b5,#8fb8ff);--pink:light-dark(#ffe3e8,#40232b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--rb);color:#fff;padding:12px 16px 0}
+.in,main,footer{max-width:1200px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:0;font-weight:900}
+header a{color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.units{display:flex;gap:4px;padding-top:10px;overflow-x:auto}
+.units button{flex:none;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.2);color:#fff;font-weight:900;padding:8px 14px;min-height:46px}
+.units [aria-selected=true]{background:var(--bg);color:var(--red)}
+main{padding:12px 16px 30px}
+.secs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.secs button{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;font-weight:700;font-size:15px;padding:5px 14px;min-height:44px}
+.secs button.cl{border-color:var(--blue);color:var(--blue)}
+.secs [aria-selected=true]{background:var(--rb);border-color:var(--rb);color:#fff}
+.secs button.cl[aria-selected=true]{background:#1b62b5;border-color:#1b62b5;color:#fff}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#d3eefb;border:3px solid var(--rb);color:#33313a;user-select:none}
+.stage>svg,.stage svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit;font-weight:900}.ht{paint-order:stroke}
+#map{touch-action:manipulation}
+#scene{position:absolute;inset:0;display:none;background:#cfeefd;align-items:center}#scene.on{display:flex;animation:zin .4s}
+#scene svg{height:100%}.clm #scene svg{height:auto}
+.stage.clm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;background:#fff}
+.stage.clm .pic{position:relative;overflow:hidden}.stage.clm #scene{position:static}.stage.clm #scene.on+#map{display:none}
+@media(max-width:700px){.stage.clm{grid-template-columns:minmax(0,1fr)}.stage.clm #graph>svg{max-width:310px;margin:auto}}
+#graph{display:none}.clm #graph{display:block;padding:4px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
+.stage.all{display:block}.stage.all .pic{display:none}
+.three button,.three div{border:3px solid #dcd6cc;background:#fff;border-radius:14px;padding:4px;font-weight:900;font-size:clamp(16px,3vw,22px);text-align:center;color:#33313a}
+.three .ok{border-color:#2f9e62;background:#e3f6ea}.three .ng{animation:shake .4s;border-color:#b9b3ad;opacity:.55}
+#card{position:absolute;right:2.5%;bottom:3.5%;width:44%;max-width:330px;border:4px solid #fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(40,20,20,.3);background:#fff;display:none}
+#card.on{display:block;animation:card .55s cubic-bezier(.2,1.5,.4,1)}#card.lt{right:auto;left:2.5%}
+#start{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(60,20,28,.28);width:100%}
+#start b{background:var(--rb);color:#fff;border:4px solid #fff;border-radius:999px;font-size:clamp(20px,4.6vw,30px);padding:12px 32px;box-shadow:0 8px 24px rgba(0,0,0,.3)}#start:hover b{transform:scale(1.04)}
+#peel{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;border:4px solid #fff;background:var(--sheet);color:#fff;font-weight:900;font-size:19px;border-radius:999px;padding:8px 24px;min-height:52px;box-shadow:0 6px 18px rgba(0,0,0,.28);display:none;white-space:nowrap}#peel.on{display:block;animation:bob 1s infinite alternate ease-in-out}
+.bar{display:flex;gap:4px;margin:10px 0 8px}.bar button{flex:1;height:22px;border:0;background:none;padding:7px 0}.bar i{display:block;height:8px;border-radius:9px;background:var(--line)}.bar .d i{background:#f0b43c}.bar .n i{background:var(--rb)}
+.say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;min-height:7.2em}
+.me{width:54px;text-align:center;font-size:12px;line-height:1.3;color:var(--sub);font-weight:700}.me svg{width:54px;display:block}.talk .me svg{animation:bob .35s infinite alternate}
+#sub{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:8px 16px 12px;font-size:clamp(18px,2.8vw,22px);font-weight:700;line-height:2.05;position:relative}
+rt{font-size:.5em;font-weight:500;color:var(--sub)}
+.k{position:relative;display:inline-block;color:var(--red);font-weight:900;line-height:1.35;padding:0 3px}
+.k::after{content:"";position:absolute;inset:-1px;border-radius:6px;background:var(--sheet);transform-origin:100% 0}
+.k.op::after{animation:peel .7s forwards ease-in}.k.op{animation:zoomk .5s .25s}.k.was::after{display:none}.k:not(.op):not(.was){cursor:pointer}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.b{border:2px solid var(--rb);background:var(--paper);color:var(--red);border-radius:14px;font-weight:900;padding:8px 16px;min-height:48px}.b.f{background:var(--rb);color:#fff}.b.q{border-color:var(--gold);color:var(--gold)}.b[aria-pressed=true]{background:var(--pink)}
+#play{min-width:9em}#quit,.qz #ctl .b{display:none}.qz #ctl #quit{display:block}
+#end{display:none;background:var(--pink);border-radius:18px;padding:12px 16px;text-align:center;font-weight:700}#end.on{display:block}#end p{margin:0 0 6px;font-size:19px;font-weight:900}#end .ctl{margin:4px 0}
+.star{color:#e8a200;font-size:30px;line-height:1.1;letter-spacing:3px}
+footer{padding:0 16px 40px;font-size:13px;line-height:1.7;color:var(--sub)}
+.nb{white-space:nowrap}
+@media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);column-gap:20px;grid-template-rows:auto auto auto auto 1fr;align-items:start}.secs{grid-column:1/-1}.stage{grid-row:2/6}.bar{margin-top:4px}.say{grid-template-columns:minmax(0,1fr);gap:4px;min-height:15em;align-content:start}.me{display:flex;align-items:center;gap:8px;width:auto;font-size:15px}.stage.clm{grid-template-columns:minmax(0,1fr)}.stage.clm #graph>svg{max-width:min(440px,44vh);margin:auto}}
+/* 地図の動き */
+.pin .dr{animation:drop .6s cubic-bezier(.3,1.5,.5,1)}.pin.old .dr,.pin.old .lb{animation:none}
+.pin .rp{animation:rip 1.1s .3s 2 both}.pin.old .rp{display:none}
+.lb{animation:popin .4s .1s both;transform-box:fill-box;transform-origin:center}
+.sh{transform-box:fill-box;transform-origin:100% 0;cursor:pointer}.pin.op .sh{animation:peel .7s forwards ease-in;pointer-events:none}.pin.old.op .sh{display:none}
+.pin.cov .sh{display:block!important;animation:none}
+.hi{fill:none;stroke:var(--sheet);stroke-width:4;stroke-linejoin:round;animation:hi 1.1s 3 alternate}
+.ar{animation:hi 1s 4 alternate}.mt{animation:popin .4s both;transform-box:fill-box;transform-origin:50% 100%}.br{stroke-dasharray:1;animation:draw 1s both}
+.flow,.fl{animation:fl 1s linear infinite}.fl{stroke-dasharray:16 11}
+.ash{animation:ash 1.9s infinite both;transform-box:fill-box;transform-origin:center}
+.cd{cursor:pointer}.cd circle:last-of-type{animation:none}.cd.sk{animation:shake .4s}
+.grow{animation:popin .7s both;transform-box:fill-box;transform-origin:center}.popin{animation:popin .5s both;transform-box:fill-box;transform-origin:center}
+.fall{animation:fall 1.1s linear infinite}.steam{animation:steam 1.6s infinite both}.wind{stroke-dasharray:26 12;animation:wd .8s linear infinite}
+.spin{animation:rot 14s linear infinite}.spin3{animation:rot 2.4s linear infinite reverse}.typh{animation:typh 4s ease-out both}.hop{animation:hop .6s infinite alternate}
+.bar{transform-box:fill-box;transform-origin:50% 100%}rect.bar{animation:rise .6s both cubic-bezier(.2,1.3,.5,1)}
+.c-peak{animation:sink 1.6s 2.7s both ease-in}.c-magma{transform-box:fill-box;transform-origin:center;animation:drain 2s 1.2s both}.c-bomb{animation:bomb 1.2s 2 both}.c-smoke{animation:gone 1s 2.6s forwards}.c-late{animation:popin .5s 6.4s both;transform-box:fill-box;transform-origin:50% 100%}.c-label{animation:popin .5s 4.8s both;transform-box:fill-box;transform-origin:center}
+.saw{transform-origin:450px 287px;animation:saw 1.6s 1.6s both cubic-bezier(.4,0,.3,1.4)}
+.t-sea rect{transform-box:fill-box;transform-origin:50% 100%;animation:sea 3s infinite alternate ease-in-out}.t-land rect{transform-box:fill-box;transform-origin:50% 100%;animation:land 3s infinite alternate ease-in-out}.winter{animation:fade 3s infinite alternate ease-in-out}.summer{animation:fade 3s infinite alternate-reverse ease-in-out}
+.cf{position:fixed;z-index:9;width:11px;height:16px;border-radius:3px;pointer-events:none;animation:cf 1.3s ease-out forwards}
+@keyframes drop{0%{transform:translateY(-190px)}100%{transform:none}}@keyframes rip{0%{r:6px;opacity:.9}100%{r:46px;opacity:0}}
+@keyframes popin{from{transform:scale(.2);opacity:0}}@keyframes zin{from{opacity:0;transform:scale(.94)}}@keyframes card{from{transform:translateY(60px) rotate(8deg) scale(.6);opacity:0}}
+@keyframes peel{40%{transform:rotate(14deg) translate(4px,-3px);opacity:1}100%{transform:rotate(60deg) translate(70px,60px);opacity:0}}@keyframes zoomk{50%{transform:scale(1.18)}}
+@keyframes bob{to{transform:translateY(-4px)}}#peel.on{animation-name:bobc}@keyframes bobc{to{transform:translate(-50%,-5px)}}
+@keyframes hi{from{opacity:1}to{opacity:.35}}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes fl{to{stroke-dashoffset:-27}}@keyframes wd{to{stroke-dashoffset:-38}}
+@keyframes ash{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.7);opacity:0}}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-5px)}}
+@keyframes fall{from{transform:none;opacity:1}90%{opacity:1}to{transform:translate(-14px,var(--h));opacity:0}}@keyframes steam{0%{transform:translateY(16px);opacity:0}40%{opacity:1}100%{transform:translateY(-80px);opacity:0}}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes typh{from{transform:translate(90px,60px);opacity:0}}@keyframes hop{to{transform:translateY(-7px)}}@keyframes rise{from{transform:scaleY(0)}}
+@keyframes sink{to{transform:translateY(245px)}}@keyframes drain{to{transform:scale(.62,.45)}}@keyframes bomb{0%{transform:none;opacity:1}60%{transform:translate(var(--dx),-70px)}100%{transform:translate(calc(var(--dx)*1.6),60px);opacity:0}}@keyframes gone{to{opacity:0}}
+@keyframes saw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}@keyframes sea{from{transform:scaleY(.72)}to{transform:scaleY(.5)}}@keyframes land{from{transform:scaleY(.93)}to{transform:scaleY(.2)}}@keyframes fade{from{opacity:0}30%{opacity:0}70%{opacity:1}to{opacity:1}}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(500deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.steam,.fall,.ash{animation:none!important}}
+</style></head><body>
+<header><div class="in"><div class="top"><h1>動く地図　中学地理</h1><a id="back" href="index.html">テキストへ</a></div><nav class="units" id="units" role="tablist" aria-label="地方"></nav></div></header>
+<main>
+<div class="secs" id="secs" role="tablist" aria-label="説明"></div>
+<div class="stage" id="stage"><div class="pic"><div id="scene"></div><svg id="map" role="img" aria-label="地図"></svg></div><div id="graph"></div><div id="card"></div><button id="peel">タップでめくる</button><button id="start"><b>▶ はじめる</b></button></div>
+<div class="bar" id="bar"></div>
+<div class="say" id="say"><div class="me"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M30 22Q10 0 4 10Q0 24 6 34Q14 40 30 24Q46 40 54 34Q60 24 56 10Q50 0 30 22Z" fill="#ff8fb0" stroke="#8c2f4c" stroke-width="2.4"/><path d="M27 26L16 46L25 42L30 47L35 42L44 46L33 26Z" fill="#ff8fb0" stroke="#8c2f4c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="23" r="7" fill="#e2384a" stroke="#8c2f4c" stroke-width="2.4"/></svg>めたん</div><div id="sub" aria-live="polite"></div></div>
+<div id="end"></div>
+<div class="ctl" id="ctl"><button class="b" id="prev">もどる</button><button class="b f" id="play">▶ はじめる</button><button class="b" id="next">つぎへ</button><button class="b" id="self" aria-pressed="false">自分でめくる</button><button class="b" id="rate">速さ 1倍</button><button class="b" id="quit">クイズをやめる</button></div>
+</main>
+<footer>音声：VOICEVOX:四国めたん（音声が出ないときも、字幕と地図は進みます）<br>地図：Natural Earth（パブリックドメイン）のデータをもとに作図。地図の印や断面図は、およその位置と形です。<br>雨温図：気象庁の平年値（1991〜2020年）による。</footer>
+<script>const UGOKU=[];</script>
+<script src="data/base.js"></script><script src="ugoku/icons.js"></script><script src="ugoku/ill.js"></script><script src="ugoku/clim.js"></script><script src="ugoku/yomi.js"></script><script src="ugoku/hash.js"></script><script src="ugoku/cues.js"></script><script src="ugoku/scenes.js"></script>
+<script src="ugoku/u20.js"></script><script src="ugoku/u21.js"></script><script src="ugoku/u22.js"></script><script src="ugoku/u23.js"></script>
+<script src="ugoku/app.js"></script>
+</body></html>

@@ -14,7 +14,7 @@
   function bar(n){
     var u='print/u'+(n<10?'0':'')+n+'_', y='../chiri_nyushi/pdf/chiri', d=document.createElement('div');
     d.className='pb';
-    d.innerHTML='<div class="r">'+a(u+'text.pdf','📖 テキスト','m')+a(u+'anaume.pdf','✏️ 穴あきテキスト','m')+a(u+'mondai.pdf','📝 確認問題（A4表裏）','m')+'<button type="button" aria-expanded="false">🏫 入試問題 ▾</button></div>'+
+    d.innerHTML='<div class="r">'+a(u+'text.pdf','📖 テキスト','m')+a(u+'anaume.pdf','✏️ 穴あきテキスト','m')+a(u+'mondai.pdf','📝 確認問題（A4表裏）','m')+(n>=20&&n<=23?a('ugoku.html#u'+n+'-1','🗾 動く地図（めたんの声）','m'):'')+'<button type="button" aria-expanded="false">🏫 入試問題 ▾</button></div>'+
       '<div class="r s">'+a(u+'kaitou.pdf','確認問題の解答','k')+'</div>'+
       '<div class="n" hidden><small style="color:var(--sub)">「入試地理これだけは」の、この講に合う問題です。</small>'+(NYUSHI[n].length>1?'<div><span><b>全部まとめて</b></span>'+a(u+'nyushi_mondai.pdf','問題をまとめて','m')+a(u+'nyushi_kaitou.pdf','解答をまとめて','k')+'</div>':'')+NYUSHI[n].map(function(x){return '<div><span>'+x[1]+'</span>'+a(y+x[0]+'_mondai.pdf','問題')+a(y+x[0]+'_kaitou.pdf','解答・解説','k')+'</div>';}).join('')+'</div>';
     var b=d.querySelector('button'), p=d.querySelector('.n');

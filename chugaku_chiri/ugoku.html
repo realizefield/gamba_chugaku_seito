@@ -15,7 +15,7 @@ header{background:var(--rb);color:#fff;padding:12px 16px 0}
 .in,main,footer{max-width:1200px;margin:0 auto}
 .top{display:flex;align-items:center;gap:12px;justify-content:space-between}
 h1{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:0;font-weight:900}
-header a{color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+header a[hidden]{display:none}header a{color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
 .units{display:flex;gap:4px;padding-top:10px;overflow-x:auto}
 .units button{flex:none;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.2);color:#fff;font-weight:900;padding:8px 14px;min-height:46px}
 .units [aria-selected=true]{background:var(--bg);color:var(--red)}
@@ -97,6 +97,13 @@ footer{padding:0 16px 40px;font-size:13px;line-height:1.7;color:var(--sub)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.steam,.fall,.ash{animation:none!important}}
 </style></head><body>
 <header><div class="in"><div class="top"><h1>動く地図　中学地理</h1><a id="back" href="index.html">テキストへ</a></div><nav class="units" id="units" role="tablist" aria-label="地方"></nav></div></header>
+<script>
+/* 高校の「地理探究」から開いたとき（?from=tankyu&u=単元）は、題名と、もどる先を地理探究に合わせる */
+{const q=new URLSearchParams(location.search);if(q.get("from")==="tankyu"){const u=q.get("u"),b=document.getElementById("back");
+document.title="動く地図 地理探究";document.querySelector("h1").textContent="動く地図　地理探究";
+const a=document.createElement("a");a.id="backT";a.textContent="地理探究へもどる";b.hidden=true;b.after(a);/* #back の行き先は app.js が書きかえるので、別に作る */
+a.href="https://realizefield.github.io/gamba_seito/chiri-tankyu/index.html"+(/^\d{1,2}$/.test(u||"")?"#u"+u+"-flow":"")}}
+</script>
 <main>
 <div class="secs" id="secs" role="tablist" aria-label="説明"></div>
 <div class="stage" id="stage"><div class="pic"><div id="scene"></div><svg id="map" role="img" aria-label="地図"></svg></div><div id="graph"></div><div id="card"></div><button id="peel">タップでめくる</button><button id="start"><b>▶ はじめる</b></button></div>
